@@ -1,0 +1,29 @@
+{
+  "id": "it-rome",
+  "name": "Rome, Italy",
+  "country": "IT",
+  "tz": "Europe/Rome",
+  "lat": 41.8919,
+  "lng": 12.5113,
+  "radius_km": 50,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-11-19",
+  "sources": {
+    "ticketmaster": {},
+    "luma": {
+      "slug": "rome",
+      "countries": [
+        "italy",
+        "italia"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 6,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

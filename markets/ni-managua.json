@@ -20,20 +20,6 @@
         "from": ""
       }
     },
-    "html-cards#vamoseventos": {
-      "urls": [
-        "https://www.vamoseventos.com/managua"
-      ],
-      "href_marker": "/event/",
-      "venue_default": "Managua, Nicaragua",
-      "detail_cap": 20,
-      "_auto": {
-        "adopted": "2026-10-21",
-        "via": "search:Managua Nicaragua events calendar",
-        "probe_events": 20,
-        "from": "https://www.vamoseventos.com/managua"
-      }
-    },
     "jsonld#salsavida": {
       "urls": [
         "https://www.salsavida.com/guides/nicaragua/managua/"

@@ -1,0 +1,27 @@
+{
+  "id": "gi-gibraltar",
+  "name": "Gibraltar",
+  "country": "GI",
+  "tz": "Europe/Gibraltar",
+  "lat": 36.1447,
+  "lng": -5.3526,
+  "radius_km": 25,
+  "currency": "GIP",
+  "auto": true,
+  "created": "2026-11-19",
+  "sources": {
+    "allevents.in": {
+      "city": "gibraltar",
+      "countries": [
+        "gibraltar"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 16,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

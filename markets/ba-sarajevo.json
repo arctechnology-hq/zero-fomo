@@ -1,0 +1,43 @@
+{
+  "id": "ba-sarajevo",
+  "name": "Sarajevo, Bosnia and Herzegovina",
+  "country": "BA",
+  "tz": "Europe/Sarajevo",
+  "lat": 43.8486,
+  "lng": 18.3564,
+  "radius_km": 40,
+  "currency": "BAM",
+  "auto": true,
+  "created": "2026-11-19",
+  "sources": {
+    "allevents.in": {
+      "city": "sarajevo",
+      "countries": [
+        "bosnia and herzegovina",
+        "bosnia",
+        "herzegovina"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 20,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "ba--Sarajevo",
+      "countries": [
+        "bosnia and herzegovina",
+        "bosnia",
+        "herzegovina"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 3,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

@@ -277,10 +277,10 @@
       "kind": "status",
       "url": "https://meetup",
       "alert_when_alive": false,
-      "adopt": "is-reykjavik: meetup {\"location\": \"is--Reykjavik\", \"countries\": [\"iceland\"]}",
+      "adopt": "al-tirana: meetup {\"location\": \"al--Tirana\", \"countries\": [\"albania\"]}",
       "_auto": {
-        "seen": "2026-11-12",
-        "probe_events": 1
+        "seen": "2026-11-19",
+        "probe_events": 2
       }
     },
     {
@@ -314,6 +314,50 @@
       "_auto": {
         "seen": "2026-11-12",
         "probe_events": 2
+      }
+    },
+    {
+      "name": "cr-san-jose html-cards#vamoseventos (retired)",
+      "kind": "status",
+      "url": "https://www.vamoseventos.com/san-jose/esta-semana",
+      "alert_when_alive": true,
+      "adopt": "cr-san-jose: html-cards#vamoseventos {\"urls\": [\"https://www.vamoseventos.com/san-jose/esta-semana\"], \"href_marker\": \"/event/\", \"venue_default\": \"San Jos\\u00e9, Costa Rica\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-11-19",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "ni-managua html-cards#vamoseventos (retired)",
+      "kind": "status",
+      "url": "https://www.vamoseventos.com/managua",
+      "alert_when_alive": true,
+      "adopt": "ni-managua: html-cards#vamoseventos {\"urls\": [\"https://www.vamoseventos.com/managua\"], \"href_marker\": \"/event/\", \"venue_default\": \"Managua, Nicaragua\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-11-19",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "uy-montevideo html-cards#internationalliving (1 upcoming)",
+      "kind": "status",
+      "url": "https://internationalliving.com/countries/uruguay/",
+      "alert_when_alive": false,
+      "adopt": "uy-montevideo: html-cards#internationalliving {\"urls\": [\"https://internationalliving.com/countries/uruguay/\"], \"href_marker\": \"/events/\", \"venue_default\": \"Montevideo, Uruguay\", \"detail_cap\": 20}",
+      "_auto": {
+        "seen": "2026-11-19",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "al-tirana html-cards#visittirana (1 upcoming)",
+      "kind": "status",
+      "url": "https://www.visit-tirana.com/",
+      "alert_when_alive": false,
+      "adopt": "al-tirana: html-cards#visittirana {\"urls\": [\"https://www.visit-tirana.com/\"], \"href_marker\": \"/events/\", \"venue_default\": \"Tirana, Albania\", \"detail_cap\": 20}",
+      "_auto": {
+        "seen": "2026-11-19",
+        "probe_events": 1
       }
     }
   ]

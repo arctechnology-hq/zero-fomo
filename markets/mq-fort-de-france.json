@@ -16,9 +16,9 @@
         "martinique"
       ],
       "_auto": {
-        "adopted": "2026-10-27",
+        "adopted": "2026-11-19",
         "via": "guess",
-        "probe_events": 5,
+        "probe_events": 8,
         "from": ""
       }
     },

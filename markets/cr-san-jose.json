@@ -71,20 +71,6 @@
         "from": "https://agenda.mcj.go.cr/listado-eventos?provincia=san-jose"
       }
     },
-    "html-cards#vamoseventos": {
-      "urls": [
-        "https://www.vamoseventos.com/san-jose/esta-semana"
-      ],
-      "href_marker": "/event/",
-      "venue_default": "San José, Costa Rica",
-      "detail_cap": 20,
-      "_auto": {
-        "adopted": "2026-10-13",
-        "via": "search:San José Costa Rica events calendar",
-        "probe_events": 20,
-        "from": "https://www.vamoseventos.com/san-jose/esta-semana"
-      }
-    },
     "jsonld#starticket": {
       "urls": [
         "https://starticket.cr/en"

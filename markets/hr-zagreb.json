@@ -1,0 +1,39 @@
+{
+  "id": "hr-zagreb",
+  "name": "Zagreb, Croatia",
+  "country": "HR",
+  "tz": "Europe/Zagreb",
+  "lat": 45.8144,
+  "lng": 15.978,
+  "radius_km": 40,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-11-19",
+  "sources": {
+    "allevents.in": {
+      "city": "zagreb",
+      "countries": [
+        "croatia"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 65,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "hr--Zagreb",
+      "countries": [
+        "croatia"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 9,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

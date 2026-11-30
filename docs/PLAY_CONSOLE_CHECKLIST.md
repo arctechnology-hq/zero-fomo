@@ -16,7 +16,7 @@ says **CI** or **done** is automated or already in the repo.
 | Address | #22 Denice Cay, Nassau, New Providence, The Bahamas |
 | Website | `https://arctechnologyhq.com` |
 | Contact email (public) | `info@arctechnologyhq.com` |
-| Phone | +1 242 804 9467 |
+| Phone | +1 242 427 7745 (company number changed 2026-11-30; Play Console developer profile, store listing contact and the D&B record still carry +1 242 804 9467 until changed there - Play needs a code sent to the new number) |
 | App name | `0 FOMO: Local Events` |
 | Package | `com.arctechnology.zerofomo` |
 | Category | Events |

@@ -277,10 +277,10 @@
       "kind": "status",
       "url": "https://meetup",
       "alert_when_alive": false,
-      "adopt": "al-tirana: meetup {\"location\": \"al--Tirana\", \"countries\": [\"albania\"]}",
+      "adopt": "mk-skopje: meetup {\"location\": \"mk--Skopje\", \"countries\": [\"north macedonia\"]}",
       "_auto": {
-        "seen": "2026-11-19",
-        "probe_events": 2
+        "seen": "2026-11-30",
+        "probe_events": 1
       }
     },
     {
@@ -357,6 +357,50 @@
       "adopt": "al-tirana: html-cards#visittirana {\"urls\": [\"https://www.visit-tirana.com/\"], \"href_marker\": \"/events/\", \"venue_default\": \"Tirana, Albania\", \"detail_cap\": 20}",
       "_auto": {
         "seen": "2026-11-19",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "ai-the-valley html-cards#goanguilla (retired)",
+      "kind": "status",
+      "url": "https://goanguilla.ai/events/",
+      "alert_when_alive": true,
+      "adopt": "ai-the-valley: html-cards#goanguilla {\"urls\": [\"https://goanguilla.ai/events/\"], \"href_marker\": \"/events/\", \"venue_default\": \"The Valley, Anguilla\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-11-30",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "cr-san-jose html-cards#cr (retired)",
+      "kind": "status",
+      "url": "https://cr.myticketplus.com/",
+      "alert_when_alive": true,
+      "adopt": "cr-san-jose: html-cards#cr {\"urls\": [\"https://cr.myticketplus.com/\"], \"href_marker\": \"/events/\", \"venue_default\": \"San Jos\\u00e9, Costa Rica\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-11-30",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "ai-the-valley html-cards#anguillaferrytimes (pruned, 0 upcoming)",
+      "kind": "status",
+      "url": "https://www.anguillaferrytimes.com/events",
+      "alert_when_alive": false,
+      "adopt": "ai-the-valley: html-cards#anguillaferrytimes {\"urls\": [\"https://www.anguillaferrytimes.com/events\"], \"href_marker\": \"/events/\", \"venue_default\": \"The Valley, Anguilla\", \"detail_cap\": 20}",
+      "_auto": {
+        "pruned": "2026-11-30",
+        "probe_events": 0
+      }
+    },
+    {
+      "name": "vg-road-town jsonld#tiketcaribbean (1 upcoming)",
+      "kind": "status",
+      "url": "https://www.tiketcaribbean.com/caribbean-events/british-virgin-islands",
+      "alert_when_alive": false,
+      "adopt": "vg-road-town: jsonld#tiketcaribbean {\"urls\": [\"https://www.tiketcaribbean.com/caribbean-events/british-virgin-islands\"], \"venue_default\": \"Road Town, British Virgin Islands\"}",
+      "_auto": {
+        "seen": "2026-11-30",
         "probe_events": 1
       }
     }

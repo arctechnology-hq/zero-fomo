@@ -1,0 +1,39 @@
+{
+  "id": "rs-belgrade",
+  "name": "Belgrade, Serbia",
+  "country": "RS",
+  "tz": "Europe/Belgrade",
+  "lat": 44.804,
+  "lng": 20.4651,
+  "radius_km": 50,
+  "currency": "RSD",
+  "auto": true,
+  "created": "2026-11-30",
+  "sources": {
+    "allevents.in": {
+      "city": "belgrade",
+      "countries": [
+        "serbia"
+      ],
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "guess",
+        "probe_events": 32,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "rs--Belgrade",
+      "countries": [
+        "serbia"
+      ],
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "guess",
+        "probe_events": 12,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

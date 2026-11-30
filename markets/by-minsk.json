@@ -1,0 +1,27 @@
+{
+  "id": "by-minsk",
+  "name": "Minsk, Belarus",
+  "country": "BY",
+  "tz": "Europe/Minsk",
+  "lat": 53.9002,
+  "lng": 27.5665,
+  "radius_km": 50,
+  "currency": "BYN",
+  "auto": true,
+  "created": "2026-11-30",
+  "sources": {
+    "allevents.in": {
+      "city": "minsk",
+      "countries": [
+        "belarus"
+      ],
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "guess",
+        "probe_events": 6,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

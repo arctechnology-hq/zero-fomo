@@ -97,20 +97,6 @@
         "from": "https://www.omticket.com/"
       }
     },
-    "html-cards#cr": {
-      "urls": [
-        "https://cr.myticketplus.com/"
-      ],
-      "href_marker": "/events/",
-      "venue_default": "San José, Costa Rica",
-      "detail_cap": 20,
-      "_auto": {
-        "adopted": "2026-10-13",
-        "via": "search:Costa Rica events tickets",
-        "probe_events": 8,
-        "from": "https://cr.myticketplus.com/"
-      }
-    },
     "jsonld#jambase": {
       "urls": [
         "https://www.jambase.com/venue/estadio-nacional-san-jose"

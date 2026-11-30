@@ -1,0 +1,39 @@
+{
+  "id": "si-ljubljana",
+  "name": "Ljubljana, Slovenia",
+  "country": "SI",
+  "tz": "Europe/Ljubljana",
+  "lat": 46.0511,
+  "lng": 14.5051,
+  "radius_km": 40,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-11-30",
+  "sources": {
+    "allevents.in": {
+      "city": "ljubljana",
+      "countries": [
+        "slovenia"
+      ],
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "guess",
+        "probe_events": 63,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "si--Ljubljana",
+      "countries": [
+        "slovenia"
+      ],
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "guess",
+        "probe_events": 7,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

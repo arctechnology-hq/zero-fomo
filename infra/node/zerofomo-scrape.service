@@ -1,0 +1,16 @@
+[Unit]
+Description=0 FOMO daily scrape, inbox processing and feed publish
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=zerofomo
+Group=zerofomo
+WorkingDirectory=/opt/zerofomo/repo
+# Keys: TICKETMASTER_API_KEY, SEATGEEK_CLIENT_ID/SECRET, GEMINI_API_KEY,
+# DEEPSEEK_API_KEY, OPENROUTER_API_KEY, NVIDIA_API_KEY, FIE_NTFY_TOPIC.
+EnvironmentFile=-/etc/zerofomo-scrape.env
+ExecStart=/usr/bin/bash /opt/zerofomo/repo/infra/node/scrape_and_publish.sh
+TimeoutStartSec=5h
+Nice=10

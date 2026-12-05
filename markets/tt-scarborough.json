@@ -1,0 +1,89 @@
+{
+  "id": "tt-scarborough",
+  "name": "Tobago",
+  "country": "TT",
+  "tz": "America/Port_of_Spain",
+  "lat": 11.18,
+  "lng": -60.735,
+  "radius_km": 30,
+  "currency": "TTD",
+  "sources": {
+    "eventbrite": {
+      "slug": "trinidad-and-tobago--scarborough"
+    },
+    "trinijunglejuice": {
+      "countries": [
+        "trinidad and tobago"
+      ],
+      "cities": [
+        "tobago,",
+        "scarborough",
+        "crown point",
+        "pigeon point",
+        "buccoo",
+        "store bay",
+        "canaan",
+        "bon accord",
+        "plymouth",
+        "roxborough",
+        "speyside",
+        "charlotteville",
+        "castara",
+        "black rock",
+        "lambeau",
+        "signal hill",
+        "mt. irvine",
+        "mount irvine",
+        "lowlands"
+      ]
+    },
+    "islandetickets": {
+      "cities": [
+        "tobago,",
+        "scarborough",
+        "crown point",
+        "pigeon point",
+        "buccoo",
+        "store bay",
+        "canaan",
+        "bon accord",
+        "plymouth",
+        "roxborough",
+        "speyside",
+        "charlotteville",
+        "castara",
+        "black rock",
+        "lambeau",
+        "signal hill",
+        "mt. irvine",
+        "mount irvine",
+        "lowlands"
+      ]
+    },
+    "beatstorapon": {
+      "cc": "tt",
+      "cities": [
+        "tobago,",
+        "scarborough",
+        "crown point",
+        "pigeon point",
+        "buccoo",
+        "store bay",
+        "canaan",
+        "bon accord",
+        "plymouth",
+        "roxborough",
+        "speyside",
+        "charlotteville",
+        "castara",
+        "black rock",
+        "lambeau",
+        "signal hill",
+        "mt. irvine",
+        "mount irvine",
+        "lowlands"
+      ]
+    },
+    "community": {}
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "es-madrid",
+  "name": "Madrid, Spain",
+  "country": "ES",
+  "tz": "Europe/Madrid",
+  "lat": 40.4165,
+  "lng": -3.7026,
+  "radius_km": 50,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-11-30",
+  "sources": {
+    "ticketmaster": {},
+    "luma": {
+      "slug": "madrid",
+      "countries": [
+        "spain",
+        "españa"
+      ],
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "guess",
+        "probe_events": 11,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "es--Madrid",
+      "countries": [
+        "spain",
+        "españa"
+      ],
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "guess",
+        "probe_events": 11,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

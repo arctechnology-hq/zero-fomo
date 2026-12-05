@@ -1,0 +1,48 @@
+{
+  "id": "bb-bridgetown",
+  "name": "Bridgetown",
+  "country": "BB",
+  "tz": "America/Barbados",
+  "lat": 13.097,
+  "lng": -59.617,
+  "radius_km": 30,
+  "currency": "BBD",
+  "sources": {
+    "eventbrite": {
+      "slug": "barbados--bridgetown"
+    },
+    "ticketpal": {
+      "countries": [
+        "barbados"
+      ]
+    },
+    "ticketsplus": {
+      "countries": [
+        "barbados"
+      ]
+    },
+    "islandetickets": {
+      "countries": [
+        "barbados"
+      ]
+    },
+    "trinijunglejuice": {
+      "countries": [
+        "barbados"
+      ]
+    },
+    "community": {},
+    "allevents.in": {
+      "city": "bridgetown",
+      "countries": [
+        "barbados"
+      ],
+      "_auto": {
+        "adopted": "2026-10-27",
+        "via": "guess",
+        "probe_events": 7,
+        "from": ""
+      }
+    }
+  }
+}

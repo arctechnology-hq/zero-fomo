@@ -1,0 +1,53 @@
+# Generated pipeline outputs (recreated by every scrape)
+/status.json
+New_Providence_Events.xlsx
+New_Providence_Events.csv
+New_Providence_Events.json
+New_Providence_Events_2026.*
+smoke_test.*
+*.audit.md
+scrape_and_publish.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local/session junk
+.claude/
+context/
+*.log
+.handoff.md
+device.db*
+screen*.png
+
+# Android build outputs live outside the repo (see zero_fomo/build.gradle.kts),
+# but belt-and-braces:
+zero_fomo/build/
+zero_fomo/app/build/
+zero_fomo/.gradle/
+zero_fomo/local.properties
+
+# FIE bookkeeping (machine-local paths)
+.fie_state.json
+
+# Session checklist, not source
+plan.md
+
+# Per-market feed outputs (built by CI / scrape runs)
+feeds/
+
+# Community inbox runtime data (submissions + images) — never source
+inbox/data/
+inbox/.server.log
+
+# Reviewer output lives in the residential run's feeds (feed-data), never in source
+inbox/approved/
+inbox/telegram.offset*
+inbox/*.state.json
+
+# translate_strings.py scratch replies
+zero_fomo/tools/.translate_*.raw.txt
+
+# machine-local stamp: when scrape_and_publish.ps1 last ran source discovery
+/.last-discovery

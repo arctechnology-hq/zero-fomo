@@ -1,0 +1,65 @@
+{
+  "id": "vg-road-town",
+  "name": "Road Town, British Virgin Islands",
+  "country": "VG",
+  "tz": "America/Tortola",
+  "lat": 18.4269,
+  "lng": -64.6208,
+  "radius_km": 25,
+  "currency": "USD",
+  "auto": true,
+  "created": "2026-10-01",
+  "sources": {
+    "allevents.in": {
+      "city": "road-town",
+      "countries": [
+        "british virgin islands",
+        "virgin islands",
+        "tortola",
+        "virgin gorda"
+      ],
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "search:Road Town British Virgin Islands events calendar",
+        "probe_events": 12,
+        "from": ""
+      }
+    },
+    "community": {},
+    "eventbrite": {
+      "slug": "united-kingdom--british-virgin-islands",
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "search:British Virgin Islands events tickets",
+        "probe_events": 24,
+        "from": ""
+      }
+    },
+    "html-cards#welcometovi": {
+      "urls": [
+        "https://welcometovi.com/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Road Town, British Virgin Islands",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "search:Road Town British Virgin Islands events calendar",
+        "probe_events": 18,
+        "from": "https://welcometovi.com/events"
+      }
+    },
+    "dated-list#concerts": {
+      "urls": [
+        "https://concerts.hypebot.com/cities/popular/road-town-british-virgin-islands"
+      ],
+      "venue_default": "Road Town, British Virgin Islands",
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "search:Road Town British Virgin Islands concerts parties tickets",
+        "probe_events": 13,
+        "from": "https://concerts.hypebot.com/cities/popular/road-town-british-virgin-islands"
+      }
+    }
+  }
+}

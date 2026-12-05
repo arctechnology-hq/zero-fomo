@@ -1,0 +1,39 @@
+{
+  "id": "gr-athens",
+  "name": "Athens, Greece",
+  "country": "GR",
+  "tz": "Europe/Athens",
+  "lat": 37.9838,
+  "lng": 23.7278,
+  "radius_km": 40,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-11-19",
+  "sources": {
+    "allevents.in": {
+      "city": "athens",
+      "countries": [
+        "greece"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 63,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "gr--Athens",
+      "countries": [
+        "greece"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 11,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ai-the-valley",
+  "name": "The Valley, Anguilla",
+  "country": "AI",
+  "tz": "America/Anguilla",
+  "lat": 18.217,
+  "lng": -63.0578,
+  "radius_km": 25,
+  "currency": "XCD",
+  "auto": true,
+  "created": "2026-10-01",
+  "sources": {
+    "community": {},
+    "allevents.in": {
+      "city": "the-valley",
+      "countries": [
+        "anguilla"
+      ],
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "guess",
+        "probe_events": 6,
+        "from": ""
+      }
+    }
+  }
+}

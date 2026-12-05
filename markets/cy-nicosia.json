@@ -1,0 +1,39 @@
+{
+  "id": "cy-nicosia",
+  "name": "Nicosia, Cyprus",
+  "country": "CY",
+  "tz": "Asia/Nicosia",
+  "lat": 35.1728,
+  "lng": 33.354,
+  "radius_km": 40,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-11-19",
+  "sources": {
+    "allevents.in": {
+      "city": "nicosia",
+      "countries": [
+        "cyprus"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 53,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "cy--Nicosia",
+      "countries": [
+        "cyprus"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 3,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

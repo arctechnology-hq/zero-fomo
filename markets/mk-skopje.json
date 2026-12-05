@@ -1,0 +1,27 @@
+{
+  "id": "mk-skopje",
+  "name": "Skopje, North Macedonia",
+  "country": "MK",
+  "tz": "Europe/Skopje",
+  "lat": 41.9965,
+  "lng": 21.4314,
+  "radius_km": 40,
+  "currency": "MKD",
+  "auto": true,
+  "created": "2026-11-30",
+  "sources": {
+    "allevents.in": {
+      "city": "skopje",
+      "countries": [
+        "north macedonia"
+      ],
+      "_auto": {
+        "adopted": "2026-11-30",
+        "via": "guess",
+        "probe_events": 17,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

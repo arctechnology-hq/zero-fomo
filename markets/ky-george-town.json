@@ -1,0 +1,45 @@
+{
+  "id": "ky-george-town",
+  "name": "George Town",
+  "country": "KY",
+  "tz": "America/Cayman",
+  "lat": 19.287,
+  "lng": -81.367,
+  "radius_km": 30,
+  "currency": "KYD",
+  "sources": {
+    "eventbrite": {
+      "slug": "cayman-islands--george-town"
+    },
+    "jsonld": {
+      "urls": [
+        "https://www.visitcaymanislands.com/en-us/events"
+      ],
+      "venue_default": "Cayman Islands"
+    },
+    "ticketsplus": {
+      "countries": [
+        "cayman"
+      ]
+    },
+    "trinijunglejuice": {
+      "countries": [
+        "cayman islands"
+      ]
+    },
+    "community": {},
+    "allevents.in": {
+      "city": "george-town",
+      "countries": [
+        "cayman islands",
+        "cayman"
+      ],
+      "_auto": {
+        "adopted": "2026-11-12",
+        "via": "guess",
+        "probe_events": 16,
+        "from": ""
+      }
+    }
+  }
+}

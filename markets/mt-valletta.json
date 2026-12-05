@@ -1,0 +1,39 @@
+{
+  "id": "mt-valletta",
+  "name": "Valletta, Malta",
+  "country": "MT",
+  "tz": "Europe/Malta",
+  "lat": 35.8997,
+  "lng": 14.5148,
+  "radius_km": 25,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-11-19",
+  "sources": {
+    "allevents.in": {
+      "city": "valletta",
+      "countries": [
+        "malta"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 63,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "mt--Valletta",
+      "countries": [
+        "malta"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "guess",
+        "probe_events": 11,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

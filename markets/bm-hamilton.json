@@ -1,0 +1,96 @@
+{
+  "id": "bm-hamilton",
+  "name": "Hamilton, Bermuda",
+  "country": "BM",
+  "tz": "Atlantic/Bermuda",
+  "lat": 32.294,
+  "lng": -64.782,
+  "radius_km": 25,
+  "currency": "BMD",
+  "sources": {
+    "eventbrite": {
+      "slug": "united-kingdom--hamilton--85669359"
+    },
+    "trinijunglejuice": {
+      "countries": [
+        "bermuda"
+      ]
+    },
+    "community": {},
+    "html-cards#gpass": {
+      "urls": [
+        "https://www.gpass.bm/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Hamilton, Bermuda",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-10-01",
+        "via": "search:Bermuda events tickets",
+        "probe_events": 9,
+        "from": "https://www.gpass.bm/"
+      }
+    },
+    "allevents.in": {
+      "city": "hamilton-bm",
+      "countries": [
+        "bermuda"
+      ],
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "search:Hamilton Bermuda events calendar",
+        "probe_events": 16,
+        "from": ""
+      }
+    },
+    "rss#bermuda": {
+      "urls": [
+        "https://www.bermuda.com/things-to-do/events-calendar/feed/",
+        "https://www.bermuda.com/feed/"
+      ],
+      "venue_default": "Hamilton, Bermuda",
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "search:Hamilton Bermuda events calendar",
+        "probe_events": 4,
+        "from": "https://www.bermuda.com/things-to-do/events-calendar/"
+      }
+    },
+    "ics#thehamiltonprincess": {
+      "urls": [
+        "https://www.thehamiltonprincess.com/?post_type=tribe_events&ical=1"
+      ],
+      "venue_default": "Hamilton, Bermuda",
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "search:Hamilton Bermuda events calendar",
+        "probe_events": 17,
+        "from": "https://www.thehamiltonprincess.com/activities/monthly-offerings/"
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/hamilton-bm"
+      ],
+      "venue_default": "Hamilton, Bermuda",
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "search:Hamilton Bermuda events calendar",
+        "probe_events": 24,
+        "from": "https://stayhappening.com/hamilton-bm"
+      }
+    },
+    "ics#trumba": {
+      "urls": [
+        "https://www.trumba.com/calendars/nothing-to-do-in-bermuda-events-calendar-bermudacom.ics"
+      ],
+      "venue_default": "Hamilton, Bermuda",
+      "_auto": {
+        "adopted": "2026-11-19",
+        "via": "search:Hamilton Bermuda events calendar",
+        "probe_events": 93,
+        "from": "https://www.trumba.com/events-calendar/bermuda-events/events-in-bermuda/things-to-do-in-bermuda/what-to-do-in-bermuda/nothing-to-do-in-bermuda-events-calendar-bermudacom"
+      }
+    }
+  }
+}

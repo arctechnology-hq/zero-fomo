@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="480" height="160" role="img" aria-label="0 FOMO">
+  <title>0 FOMO horizontal lockup (dark)</title>
+  <defs>
+    <style>
+      .word { font-family: 'Space Grotesk','Inter Tight','Inter','Helvetica Neue',Arial,sans-serif; font-weight: 700; font-size: 104px; letter-spacing: 0.02em; fill: #F5F4EF; }
+    </style>
+  </defs>
+  <rect width="480" height="160" fill="#0B0F14"/>
+  <!-- The cancelled zero doubles as the "0" of the wordmark -->
+  <path d="M62.90,33.02 A50,50 0 1 0 112.14,118.30" fill="none" stroke="#C8FF2E" stroke-width="16" stroke-linecap="round"/>
+  <path d="M97.10,33.02 A50,50 0 1 1 47.86,118.30" fill="none" stroke="#19D3C5" stroke-width="16" stroke-linecap="round"/>
+  <path d="M58.8,58.8 L101.2,101.2" fill="none" stroke="#F5F4EF" stroke-width="16" stroke-linecap="round"/>
+  <text class="word" x="158" y="117">FOMO</text>
+</svg>

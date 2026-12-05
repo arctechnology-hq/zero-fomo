@@ -1,0 +1,55 @@
+{
+  "id": "do-santo-domingo",
+  "name": "Santo Domingo",
+  "country": "DO",
+  "tz": "America/Santo_Domingo",
+  "lat": 18.486,
+  "lng": -69.931,
+  "radius_km": 40,
+  "currency": "DOP",
+  "sources": {
+    "ticketmaster": {},
+    "eventbrite": {
+      "slug": "dominican-republic--santo-domingo"
+    },
+    "trinijunglejuice": {
+      "countries": [
+        "dominican republic"
+      ],
+      "cities": [
+        "santo domingo"
+      ]
+    },
+    "community": {},
+    "allevents.in": {
+      "city": "santo-domingo",
+      "countries": [
+        "dominican republic",
+        "república dominicana",
+        "republica dominicana",
+        "rep. dom"
+      ],
+      "_auto": {
+        "adopted": "2026-11-03",
+        "via": "guess",
+        "probe_events": 19,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "do--Santo%20Domingo",
+      "countries": [
+        "dominican republic",
+        "república dominicana",
+        "republica dominicana",
+        "rep. dom"
+      ],
+      "_auto": {
+        "adopted": "2026-11-03",
+        "via": "guess",
+        "probe_events": 3,
+        "from": ""
+      }
+    }
+  }
+}

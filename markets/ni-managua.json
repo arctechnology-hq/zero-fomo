@@ -1,0 +1,74 @@
+{
+  "id": "ni-managua",
+  "name": "Managua, Nicaragua",
+  "country": "NI",
+  "tz": "America/Managua",
+  "lat": 12.1328,
+  "lng": -86.2504,
+  "radius_km": 40,
+  "currency": "NIO",
+  "auto": true,
+  "created": "2026-10-13",
+  "sources": {
+    "community": {},
+    "eventbrite": {
+      "slug": "nicaragua--managua",
+      "_auto": {
+        "adopted": "2026-11-12",
+        "via": "search:Managua Nicaragua events calendar",
+        "probe_events": 9,
+        "from": ""
+      }
+    },
+    "jsonld#salsavida": {
+      "urls": [
+        "https://www.salsavida.com/guides/nicaragua/managua/"
+      ],
+      "venue_default": "Managua, Nicaragua",
+      "_auto": {
+        "adopted": "2026-10-21",
+        "via": "search:Managua Nicaragua events calendar",
+        "probe_events": 8,
+        "from": "https://www.salsavida.com/guides/nicaragua/managua/"
+      }
+    },
+    "html-cards#meticket": {
+      "urls": [
+        "https://me-ticket.com/catalog/nicaragua/managua/music"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Managua, Nicaragua",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-10-21",
+        "via": "search:Managua Nicaragua concerts parties tickets",
+        "probe_events": 3,
+        "from": "https://me-ticket.com/catalog/nicaragua/managua/music"
+      }
+    },
+    "allevents.in": {
+      "city": "managua",
+      "countries": [
+        "nicaragua"
+      ],
+      "_auto": {
+        "adopted": "2026-11-12",
+        "via": "search:Managua Nicaragua events calendar",
+        "probe_events": 8,
+        "from": ""
+      }
+    },
+    "jsonld#happeningnext": {
+      "urls": [
+        "https://happeningnext.com/managua"
+      ],
+      "venue_default": "Managua, Nicaragua",
+      "_auto": {
+        "adopted": "2026-11-12",
+        "via": "search:Managua Nicaragua events calendar",
+        "probe_events": 10,
+        "from": "https://happeningnext.com/managua"
+      }
+    }
+  }
+}

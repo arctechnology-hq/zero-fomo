@@ -47,10 +47,17 @@ VISION_LANES = [
     ("https://openrouter.ai/api/v1", m.strip(), "OPENROUTER_API_KEY")
     for m in os.environ.get(
         "OPENROUTER_VISION_MODELS",
-        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free,qwen/qwen3.8-27b:free").split(",")
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free,nvidia/nemotron-3.5-super-vl:free,"
+        "google/gemma-4-31b-it:free").split(",")
     if m.strip()
 ] + [
-    ("https://integrate.api.nvidia.com/v1", "meta/llama-3.2-11b-vision-instruct", "NVIDIA_API_KEY"),
+    # 2026-12-04: meta/llama-3.2-11b-vision-instruct answers 410 Gone on NIM;
+    # replaced by the models the /v1/models list now offers for images.
+    ("https://integrate.api.nvidia.com/v1", m.strip(), "NVIDIA_API_KEY")
+    for m in os.environ.get(
+        "NVIDIA_VISION_MODELS",
+        "nvidia/nemotron-3.5-super-vl-120b-a12b,google/gemma-3-12b-it").split(",")
+    if m.strip()
 ]
 EXHAUSTED: set[str] = set()   # Gemini models that answered "quota exceeded" this run
 

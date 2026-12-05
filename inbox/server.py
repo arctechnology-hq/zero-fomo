@@ -12,6 +12,7 @@ this process only receives, validates, rate-limits and stores.
 
     POST /submit      JSON body, see MAX_* limits below
     GET  /health      {"ok": true, "pending": n}
+    GET  /export.tgz  the node run's feeds + discovery patch (token required)
 
 Env:  INBOX_DATA_DIR (default ./data)   INBOX_PORT (default 8787)
       INBOX_TOKEN (optional shared secret; app sends X-Inbox-Token)
@@ -32,6 +33,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 DATA_DIR = os.environ.get("INBOX_DATA_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data"))
 PORT = int(os.environ.get("INBOX_PORT", "8787"))
 TOKEN = os.environ.get("INBOX_TOKEN", "").strip()
+EXPORT_FILE = os.environ.get("INBOX_EXPORT_FILE", os.path.join(DATA_DIR, "export", "node-export.tgz"))
 
 MAX_BODY = 6 * 1024 * 1024          # 6 MB: a phone photo re-encoded by the app
 MAX_TEXT = 8000
@@ -88,6 +90,24 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.rstrip("/") in ("", "/health"):
             self._send(200, {"ok": True, "pending": _pending_count()})
+        elif self.path.split("?")[0] == "/export.tgz":
+            # The node's daily run (infra/node/scrape_and_publish.sh) leaves its
+            # feeds and pending discovery patch here; the Pages workflow pulls it.
+            if TOKEN and self.headers.get("X-Inbox-Token", "") != TOKEN:
+                self._send(401, {"ok": False, "error": "bad token"})
+                return
+            try:
+                with open(EXPORT_FILE, "rb") as fh:
+                    blob = fh.read()
+            except OSError:
+                self._send(404, {"ok": False, "error": "no export yet"})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "application/gzip")
+            self.send_header("Content-Length", str(len(blob)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(blob)
         else:
             self._send(404, {"ok": False, "error": "not found"})
 

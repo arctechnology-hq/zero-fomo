@@ -9,7 +9,7 @@ REPO=$ROOT/repo
 
 id -u zerofomo >/dev/null 2>&1 || useradd --system --home /var/lib/zerofomo-inbox --shell /usr/sbin/nologin zerofomo
 install -d -o zerofomo -g zerofomo -m 0755 "$ROOT"
-install -d -o zerofomo -g zerofomo -m 0700 "$ROOT/.ssh"
+install -d -o zerofomo -g zerofomo -m 0750 /var/lib/zerofomo-inbox/export
 [ -d "$REPO/.git" ] || sudo -u zerofomo git clone -q https://github.com/arctechnology-hq/zero-fomo.git "$REPO"
 [ -x "$ROOT/venv/bin/python" ] || sudo -u zerofomo python3 -m venv "$ROOT/venv"
 sudo -u zerofomo "$ROOT/venv/bin/pip" -q install --upgrade pip
@@ -26,4 +26,4 @@ install -m 0644 "$REPO/infra/node/zerofomo-scrape.timer" /etc/systemd/system/zer
 systemctl daemon-reload
 systemctl enable --now zerofomo-scrape.timer
 systemctl list-timers zerofomo-scrape.timer --no-pager | sed -n 1,3p
-[ -f "$ROOT/.ssh/id_ed25519" ] || echo "no deploy key at $ROOT/.ssh/id_ed25519 - the run builds feeds but cannot push them"
+echo "the run serves its result at https://inbox.0fomo.app/export.tgz (inbox/server.py); redeploy the inbox if that route is missing"

@@ -10,14 +10,16 @@
 #      node (no copy step any more), 90-day retention.
 #   2. Every market in markets/*.json -> feeds/<id>/events.json + manifest.
 #   3. Source health roll-up (weekly: watchlist re-probe).
-#   4. Weekly source discovery -> commit to main, bridge maps refreshed locally.
-#   5. feeds/ pushed as the single-commit orphan branch `feed-data`; the Pages
-#      workflow merges it per market (merge_feeds.py).
+#   4. Weekly source discovery; bridge maps refreshed locally.
+#   5. Export: feeds (events.json per market) and the pending discovery changes
+#      (a patch against main) are packed into $EXPORT, which inbox/server.py
+#      serves at GET /export.tgz. The Pages workflow downloads it, merges the
+#      feeds per market (merge_feeds.py) and commits the discovery patch.
 #
-# Pushing needs the deploy key at $KEY (write access to this one repository).
-# Without it every step still runs and the two pushes are logged as skipped.
+# The node holds no GitHub credential: it only reads the public repository.
+# (The organisation has deploy keys disabled, so nothing here pushes.)
 #
-#   scrape_and_publish.sh [--no-publish] [--publish-only] [--discover] [--no-discover]
+#   scrape_and_publish.sh [--no-export] [--export-only] [--discover] [--no-discover]
 #                         [--markets "id id ..."]
 # =============================================================================
 set -uo pipefail
@@ -25,20 +27,19 @@ set -uo pipefail
 ROOT=/opt/zerofomo
 REPO=$ROOT/repo
 PY=$ROOT/venv/bin/python
-KEY=$ROOT/.ssh/id_ed25519
 LOG=$ROOT/scrape.log
 STAMP=$ROOT/.last-discovery
-PUSH_URL=git@github.com:arctechnology-hq/zero-fomo.git
 export HOME=$ROOT
 export INBOX_DATA_DIR=${INBOX_DATA_DIR:-/var/lib/zerofomo-inbox}
+EXPORT=$INBOX_DATA_DIR/export/node-export.tgz
 export PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8
-export GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o BatchMode=yes"
+DISCOVERY_PATHS="markets sources_watchlist.json inbox/bridges"
 
-NO_PUBLISH=0; PUBLISH_ONLY=0; DISCOVER=0; NO_DISCOVER=0; ONLY_MARKETS=""
+NO_EXPORT=0; EXPORT_ONLY=0; DISCOVER=0; NO_DISCOVER=0; ONLY_MARKETS=""
 while [ $# -gt 0 ]; do
   case "$1" in
-    --no-publish) NO_PUBLISH=1 ;;
-    --publish-only) PUBLISH_ONLY=1 ;;
+    --no-export) NO_EXPORT=1 ;;
+    --export-only) EXPORT_ONLY=1 ;;
     --discover) DISCOVER=1 ;;
     --no-discover) NO_DISCOVER=1 ;;
     --markets) ONLY_MARKETS="$2"; shift ;;
@@ -59,26 +60,38 @@ notify() {  # status text only
   curl -fsS -m 15 -H "Title: $1" -H "Priority: ${3:-default}" -d "$2" "https://ntfy.sh/$FIE_NTFY_TOPIC" >/dev/null || true
 }
 fail() { say "=== Scrape FAILED: $* ==="; notify "0 FOMO scrape FAILED" "$*" high; exit 1; }
-can_push() { [ -f "$KEY" ]; }
 
 say "=== Scrape started on $(hostname) ==="
 cd "$REPO" || fail "repository clone missing at $REPO"
 
-# Pipeline code and market files come from main. Local edits are only ever
-# discovery's own files, which are committed below; anything else is dropped.
-git fetch -q origin main || say "fetch failed - running the code already here"
-if ! git merge -q --ff-only origin/main 2>/dev/null; then
-  git rebase -q origin/main 2>/dev/null || { git rebase --abort 2>/dev/null; say "local history diverged from main - continuing on the local copy"; }
+# Pipeline code and market files come from main. The only local edits are
+# discovery's own files that the workflow has not committed yet: they are set
+# aside, the clone is moved to main, and they are put back on top. Once main
+# carries them the put-back is a no-op.
+if git fetch -q origin main; then
+  # shellcheck disable=SC2086
+  if [ -n "$(git status --porcelain -- $DISCOVERY_PATHS)" ]; then
+    git stash push -q -u -- $DISCOVERY_PATHS
+    git reset -q --hard origin/main
+    if ! git stash pop -q; then
+      say "pending discovery changes conflict with main - dropped (rediscovered next week)"
+      git reset -q --hard origin/main; git stash drop -q || true
+    fi
+  else
+    git reset -q --hard origin/main
+  fi
+else
+  say "fetch failed - running the code already here"
 fi
 
-if [ "$PUBLISH_ONLY" -eq 0 ]; then
+if [ "$EXPORT_ONLY" -eq 0 ]; then
   # 1. Community inbox. Best effort: never blocks the scrape.
   say "--- inbox ---"
   "$PY" inbox/extract.py --data "$INBOX_DATA_DIR" || say "extract step failed ($?)"
   "$PY" inbox/review.py auto || say "review step failed ($?)"
   "$PY" inbox/review.py purge --days 90 || say "purge step failed ($?)"
   # Raw submission folders older than 90 days (site/privacy.html). Market
-  # folders only, so bridge maps and state files are never touched.
+  # folders only, so bridge maps, state files and the export are never touched.
   find "$INBOX_DATA_DIR" -mindepth 2 -maxdepth 2 -type d -path "$INBOX_DATA_DIR/[a-z][a-z]-*" -mtime +90 -exec rm -rf {} + || true
 
   # 2. Every market, best effort: one broken city never blocks the rest.
@@ -102,24 +115,13 @@ if [ "$PUBLISH_ONLY" -eq 0 ]; then
   # shellcheck disable=SC2086
   "$PY" source_health.py $health_args || say "source health step failed ($?)"
 
-  # 4. Source discovery (weekly, or --discover).
+  # 4. Source discovery (weekly, or --discover). Its edits stay in the working
+  #    tree; step 5 exports them as a patch for the workflow to commit.
   if [ "$weekly" -eq 1 ] && [ "$NO_DISCOVER" -eq 0 ] && [ -z "$ONLY_MARKETS" ]; then
     say "--- discovery ---"
     date -u +%FT%TZ > "$STAMP"
     "$PY" discover_sources.py --needy --limit "${DISCOVER_LIMIT:-10}" --expand \
       --expand-limit "${EXPAND_LIMIT:-10}" --retire --notify || say "discovery step failed ($?)"
-    paths="markets sources_watchlist.json inbox/bridges"
-    # shellcheck disable=SC2086
-    if [ -n "$(git status --porcelain -- $paths)" ]; then
-      git add -- $paths
-      git -c user.name="0 FOMO discovery" -c user.email="noreply@0fomo.app" commit -q \
-        -m "discovery: sources/markets adopted on $(date -u +%F) (automated weekly run)" -- $paths
-      if can_push; then
-        git push -q "$PUSH_URL" HEAD:main || say "discovery commit not pushed ($?)"
-      else
-        say "discovery commit kept locally - no deploy key at $KEY"
-      fi
-    fi
     # Bridge maps: the bridges re-read them every poll.
     for f in reddit_markets.json telegram_public.json; do
       [ -f "inbox/bridges/$f" ] && install -D -m 0640 "inbox/bridges/$f" "$INBOX_DATA_DIR/bridges/$f"
@@ -127,24 +129,30 @@ if [ "$PUBLISH_ONLY" -eq 0 ]; then
   fi
 fi
 
-# 5. Publish feeds/ as the single-commit orphan branch `feed-data`.
-#    Plumbing only: the working tree and main's index are never touched.
-if [ "$NO_PUBLISH" -eq 0 ]; then
-  [ -d feeds ] || fail "feeds/ missing - nothing to publish"
-  idx=$(mktemp)
-  rm -f "$idx"
-  GIT_INDEX_FILE=$idx git add -f feeds
-  tree=$(GIT_INDEX_FILE=$idx git write-tree)
-  rm -f "$idx"
-  commit=$(git -c user.name="0 FOMO feeds" -c user.email="noreply@0fomo.app" \
-    commit-tree "$tree" -m "feeds: $(date -u +%FT%TZ) from $(hostname)")
-  [ -n "$tree" ] && [ -n "$commit" ] || fail "feed-data tree/commit not produced"
-  if can_push; then
-    git push -q -f "$PUSH_URL" "$commit:refs/heads/feed-data" || fail "git push feed-data failed"
-    say "Pushed feed-data $commit"
-  else
-    say "feed-data $commit built but not pushed - no deploy key at $KEY"
-  fi
+# 5. Export for the Pages workflow.
+if [ "$NO_EXPORT" -eq 0 ]; then
+  [ -d feeds ] || fail "feeds/ missing - nothing to export"
+  stage=$(mktemp -d)
+  mkdir -p "$stage/feeds"
+  n=0
+  for d in feeds/*/; do
+    id=$(basename "$d")
+    [ -f "$d/events.json" ] || continue
+    mkdir -p "$stage/feeds/$id" && cp "$d/events.json" "$stage/feeds/$id/events.json" && n=$((n + 1))
+  done
+  [ "$n" -gt 0 ] || { rm -rf "$stage"; fail "no market feeds to export"; }
+  # shellcheck disable=SC2086
+  git add -A -- $DISCOVERY_PATHS
+  # shellcheck disable=SC2086
+  git diff --cached --binary origin/main -- $DISCOVERY_PATHS > "$stage/discovery.patch"
+  [ -s "$stage/discovery.patch" ] || rm -f "$stage/discovery.patch"
+  printf '{"generated_at":"%s","host":"%s","base":"%s","markets":%d,"discovery_patch":%s}\n' \
+    "$(date -u +%FT%TZ)" "$(hostname)" "$(git rev-parse origin/main)" "$n" \
+    "$([ -f "$stage/discovery.patch" ] && echo true || echo false)" > "$stage/export.json"
+  mkdir -p "$(dirname "$EXPORT")"
+  tar -czf "$EXPORT.tmp" -C "$stage" . && mv -f "$EXPORT.tmp" "$EXPORT" || fail "export archive not written"
+  rm -rf "$stage"
+  say "Exported $n market feed(s) -> $EXPORT ($(stat -c %s "$EXPORT") bytes)"
 fi
 
 say "=== Scrape finished OK ==="

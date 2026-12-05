@@ -28,6 +28,8 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write          # commits the node's discovery patch to main
     steps:
       - uses: actions/checkout@v4
 
@@ -41,6 +43,30 @@ jobs:
           # Bandsintown sits behind Cloudflare — without a real browser the
           # source silently yields zero events.
           playwright install --with-deps chromium
+
+      # Second producer (2026-12-04): the inbox node runs every market daily,
+      # with the community inbox, source health and weekly discovery
+      # (infra/node/scrape_and_publish.sh), and serves the result at
+      # /export.tgz. It holds no GitHub credential; this job pulls from it.
+      # Best effort: when the node is down the job runs on its own scrape.
+      - name: Fetch the node's export
+        continue-on-error: true
+        env:
+          INBOX_TOKEN: ${{ secrets.ZEROFOMO_INBOX_TOKEN }}
+        run: |
+          mkdir -p node-export
+          curl -fsS -m 120 -H "X-Inbox-Token: $INBOX_TOKEN" https://inbox.0fomo.app/export.tgz -o node-export.tgz
+          tar -xzf node-export.tgz -C node-export --no-same-owner
+          rm -f node-export.tgz
+          cat node-export/export.json
+          if [ -f node-export/discovery.patch ]; then
+            if git apply --check --index --include='markets/*' --include='sources_watchlist.json' --include='inbox/bridges/*' node-export/discovery.patch 2>/dev/null; then
+              git apply --index --include='markets/*' --include='sources_watchlist.json' --include='inbox/bridges/*' node-export/discovery.patch
+              echo "discovery patch applied:"; git diff --cached --stat | tail -5
+            else
+              echo "discovery patch does not apply to this commit (already adopted, or main moved) - skipped"
+            fi
+          fi
 
       - name: Run aggregation pipeline (launch market, strict floor)
         run: python comprehensive_bahamas_scraper.py --delay 2.0
@@ -67,18 +93,20 @@ jobs:
             echo "::endgroup::"
           done
 
-      # Residential-IP feeds: RR-002's daily scrape_and_publish.ps1 pushes its
-      # per-market feeds to the orphan `feed-data` branch, because Eventbrite
-      # refuses GitHub's runner IPs (HTTP 405, even rendered). Per market, the
-      # richer / fresher of the two feeds wins.
-      - uses: actions/checkout@v4
-        continue-on-error: true
-        with:
-          ref: feed-data
-          path: feed-data
+      - name: Merge the node's feeds
+        run: python merge_feeds.py node-export/feeds feeds
 
-      - name: Merge residential feeds
-        run: python merge_feeds.py feed-data/feeds feeds
+      # Discovery's market / watchlist / bridge-map changes arrive as a patch
+      # against main (staged by the fetch step above). GITHUB_TOKEN pushes do
+      # not start another run; the next scheduled run uses the committed files.
+      - name: Commit the node's discovery changes
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          if git diff --cached --quiet; then echo "no discovery changes"; exit 0; fi
+          git -c user.name="0 FOMO discovery" -c user.email="noreply@0fomo.app" \
+            commit -q -m "discovery: sources/markets adopted on $(date -u +%F) (automated weekly run)"
+          git push origin HEAD:main || echo "::warning::discovery commit not pushed (main moved); retried next run"
 
       - name: Build markets manifest
         run: python build_markets_manifest.py

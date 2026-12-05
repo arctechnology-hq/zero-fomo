@@ -106,9 +106,11 @@ is involved). GitHub Actions runs every market every 6 hours. The inbox node
 runs `infra/node/scrape_and_publish.sh` daily at 10:00 UTC (systemd timer
 `zerofomo-scrape.timer`, installed by `infra/node/install.sh`): it processes the
 community inbox where the submissions already are, runs the same markets, the
-source health roll-up and the weekly discovery pass, and pushes `feeds/` as the
-single-commit branch `feed-data`; the workflow merges the two per market
-(`merge_feeds.py`: richer and not older than 36 h wins). Eventbrite is read
+source health roll-up and the weekly discovery pass, and serves the result at
+`https://inbox.0fomo.app/export.tgz` (token-protected). The node holds no GitHub
+credential: the workflow downloads the export, merges the feeds per market
+(`merge_feeds.py`: richer and not older than 36 h wins) and commits the
+discovery patch to main. The old `feed-data` branch is no longer read. Eventbrite is read
 through its search endpoint, which answers datacenter IPs (the `/d/<slug>/`
 listing pages return 405 there), so neither producer needs a residential IP.
 `scrape_and_publish.ps1` is the retired Windows version, kept for manual runs;

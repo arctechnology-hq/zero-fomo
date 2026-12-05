@@ -16,6 +16,7 @@ sudo -u zerofomo "$ROOT/venv/bin/pip" -q install --upgrade pip
 sudo -u zerofomo "$ROOT/venv/bin/pip" -q install requests beautifulsoup4 lxml pandas python-dateutil openpyxl rapidfuzz playwright
 # Browser for the sources that sit behind a JavaScript challenge. Best effort:
 # those sources report "failed" without it and every other source still runs.
+apt-get install -y -q libatomic1 >/dev/null 2>&1 || true
 "$ROOT/venv/bin/playwright" install-deps chromium >/dev/null 2>&1 || echo "playwright system packages not installed"
 sudo -u zerofomo env HOME="$ROOT" "$ROOT/venv/bin/playwright" install chromium >/dev/null 2>&1 || echo "playwright chromium not installed"
 

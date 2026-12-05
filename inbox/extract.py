@@ -276,6 +276,8 @@ def main() -> int:
         if args.market and market != args.market:
             continue
         mdir = os.path.join(args.data, market)
+        if not os.path.isdir(mdir):   # bridge state files sit beside the market folders on the node
+            continue
         for sid in sorted(os.listdir(mdir)):
             sdir = os.path.join(mdir, sid)
             if not os.path.exists(os.path.join(sdir, "submission.json")):

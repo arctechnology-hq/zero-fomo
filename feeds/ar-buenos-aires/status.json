@@ -1,0 +1,44 @@
+{
+ "market": "ar-buenos-aires",
+ "generated_at": "2026-12-05T11:15:53Z",
+ "sources_run": [
+  "allevents.in",
+  "luma",
+  "meetup",
+  "community"
+ ],
+ "raw": 85,
+ "unique": 85,
+ "exported": 76,
+ "review": 9,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 65,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "luma",
+   "ok": true,
+   "events": 8,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 12,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

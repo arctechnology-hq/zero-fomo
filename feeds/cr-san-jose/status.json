@@ -1,0 +1,108 @@
+{
+ "market": "cr-san-jose",
+ "generated_at": "2026-12-05T11:27:35Z",
+ "sources_run": [
+  "eventbrite",
+  "allevents.in",
+  "jsonld#whereincostarica",
+  "html-cards#meticket",
+  "html-cards#mcj",
+  "jsonld#starticket",
+  "html-cards#omticket",
+  "jsonld#jambase",
+  "html-cards#goallconcerts",
+  "community",
+  "html-cards#agendaticacr",
+  "jsonld#gamcultural"
+ ],
+ "raw": 279,
+ "unique": 265,
+ "exported": 258,
+ "review": 7,
+ "sources": [
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 31,
+   "pages": 4,
+   "note": ""
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 24,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "jsonld#whereincostarica",
+   "ok": true,
+   "events": 10,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "html-cards#meticket",
+   "ok": true,
+   "events": 15,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "html-cards#mcj",
+   "ok": true,
+   "events": 8,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "jsonld#starticket",
+   "ok": true,
+   "events": 108,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "html-cards#omticket",
+   "ok": true,
+   "events": 12,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "jsonld#jambase",
+   "ok": true,
+   "events": 1,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "html-cards#goallconcerts",
+   "ok": true,
+   "events": 29,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  },
+  {
+   "name": "html-cards#agendaticacr",
+   "ok": true,
+   "events": 21,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "jsonld#gamcultural",
+   "ok": true,
+   "events": 20,
+   "pages": 1,
+   "note": ""
+  }
+ ]
+}

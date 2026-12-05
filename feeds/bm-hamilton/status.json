@@ -1,0 +1,84 @@
+{
+ "market": "bm-hamilton",
+ "generated_at": "2026-12-05T11:20:38Z",
+ "sources_run": [
+  "eventbrite",
+  "trinijunglejuice",
+  "community",
+  "html-cards#gpass",
+  "allevents.in",
+  "rss#bermuda",
+  "ics#thehamiltonprincess",
+  "jsonld#stayhappening",
+  "ics#trumba"
+ ],
+ "raw": 157,
+ "unique": 138,
+ "exported": 134,
+ "review": 4,
+ "sources": [
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 8,
+   "pages": 3,
+   "note": ""
+  },
+  {
+   "name": "trinijunglejuice",
+   "ok": true,
+   "events": 0,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 1,
+   "pages": 0,
+   "note": ""
+  },
+  {
+   "name": "html-cards#gpass",
+   "ok": true,
+   "events": 5,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 16,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "rss#bermuda",
+   "ok": true,
+   "events": 4,
+   "pages": 2,
+   "note": ""
+  },
+  {
+   "name": "ics#thehamiltonprincess",
+   "ok": true,
+   "events": 8,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "jsonld#stayhappening",
+   "ok": true,
+   "events": 23,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "ics#trumba",
+   "ok": true,
+   "events": 92,
+   "pages": 1,
+   "note": ""
+  }
+ ]
+}

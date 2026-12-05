@@ -1,0 +1,28 @@
+{
+ "market": "mk-skopje",
+ "generated_at": "2026-12-05T11:41:14Z",
+ "sources_run": [
+  "allevents.in",
+  "community"
+ ],
+ "raw": 18,
+ "unique": 18,
+ "exported": 18,
+ "review": 0,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 18,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "market": "sv-san-salvador",
+ "generated_at": "2026-12-05T11:45:12Z",
+ "sources_run": [
+  "allevents.in",
+  "community"
+ ],
+ "raw": 17,
+ "unique": 17,
+ "exported": 17,
+ "review": 0,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 17,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

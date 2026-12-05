@@ -1,0 +1,52 @@
+{
+ "market": "gy-georgetown",
+ "generated_at": "2026-12-05T11:36:15Z",
+ "sources_run": [
+  "eventbrite",
+  "tikkets",
+  "trinijunglejuice",
+  "community",
+  "allevents.in"
+ ],
+ "raw": 30,
+ "unique": 30,
+ "exported": 26,
+ "review": 4,
+ "sources": [
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 12,
+   "pages": 3,
+   "note": ""
+  },
+  {
+   "name": "tikkets",
+   "ok": true,
+   "events": 1,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "trinijunglejuice",
+   "ok": true,
+   "events": 0,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 17,
+   "pages": 6,
+   "note": ""
+  }
+ ]
+}

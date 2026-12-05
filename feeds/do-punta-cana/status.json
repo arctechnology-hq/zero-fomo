@@ -1,0 +1,52 @@
+{
+ "market": "do-punta-cana",
+ "generated_at": "2026-12-05T11:32:17Z",
+ "sources_run": [
+  "ticketmaster",
+  "eventbrite",
+  "trinijunglejuice",
+  "community",
+  "allevents.in"
+ ],
+ "raw": 38,
+ "unique": 37,
+ "exported": 35,
+ "review": 2,
+ "sources": [
+  {
+   "name": "ticketmaster",
+   "ok": true,
+   "events": 0,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 22,
+   "pages": 3,
+   "note": ""
+  },
+  {
+   "name": "trinijunglejuice",
+   "ok": true,
+   "events": 0,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 16,
+   "pages": 6,
+   "note": ""
+  }
+ ]
+}

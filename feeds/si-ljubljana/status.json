@@ -1,0 +1,36 @@
+{
+ "market": "si-ljubljana",
+ "generated_at": "2026-12-05T11:44:59Z",
+ "sources_run": [
+  "allevents.in",
+  "meetup",
+  "community"
+ ],
+ "raw": 84,
+ "unique": 83,
+ "exported": 78,
+ "review": 5,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 74,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 10,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

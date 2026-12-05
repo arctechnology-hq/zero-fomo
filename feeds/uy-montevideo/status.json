@@ -1,0 +1,28 @@
+{
+ "market": "uy-montevideo",
+ "generated_at": "2026-12-05T11:53:59Z",
+ "sources_run": [
+  "meetup",
+  "community"
+ ],
+ "raw": 4,
+ "unique": 4,
+ "exported": 4,
+ "review": 0,
+ "sources": [
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 4,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

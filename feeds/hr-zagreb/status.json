@@ -1,0 +1,36 @@
+{
+ "market": "hr-zagreb",
+ "generated_at": "2026-12-05T11:36:59Z",
+ "sources_run": [
+  "allevents.in",
+  "meetup",
+  "community"
+ ],
+ "raw": 85,
+ "unique": 82,
+ "exported": 80,
+ "review": 2,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 76,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 9,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

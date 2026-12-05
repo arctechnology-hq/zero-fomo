@@ -1,0 +1,36 @@
+{
+ "market": "cy-nicosia",
+ "generated_at": "2026-12-05T11:30:42Z",
+ "sources_run": [
+  "allevents.in",
+  "meetup",
+  "community"
+ ],
+ "raw": 63,
+ "unique": 62,
+ "exported": 59,
+ "review": 3,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 61,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 2,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

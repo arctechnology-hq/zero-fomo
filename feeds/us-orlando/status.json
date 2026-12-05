@@ -1,0 +1,44 @@
+{
+ "market": "us-orlando",
+ "generated_at": "2026-12-05T11:53:58Z",
+ "sources_run": [
+  "ticketmaster",
+  "seatgeek",
+  "eventbrite",
+  "community"
+ ],
+ "raw": 2259,
+ "unique": 1251,
+ "exported": 1230,
+ "review": 21,
+ "sources": [
+  {
+   "name": "ticketmaster",
+   "ok": true,
+   "events": 1200,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "seatgeek",
+   "ok": true,
+   "events": 1000,
+   "pages": 10,
+   "note": ""
+  },
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 40,
+   "pages": 4,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 19,
+   "pages": 0,
+   "note": ""
+  }
+ ]
+}

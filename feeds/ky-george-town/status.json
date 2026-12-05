@@ -1,0 +1,60 @@
+{
+ "market": "ky-george-town",
+ "generated_at": "2026-12-05T11:39:46Z",
+ "sources_run": [
+  "eventbrite",
+  "jsonld",
+  "ticketsplus",
+  "trinijunglejuice",
+  "community",
+  "allevents.in"
+ ],
+ "raw": 30,
+ "unique": 29,
+ "exported": 27,
+ "review": 2,
+ "sources": [
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 0,
+   "pages": 2,
+   "note": "rendered via Playwright"
+  },
+  {
+   "name": "jsonld",
+   "ok": true,
+   "events": 3,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "ticketsplus",
+   "ok": true,
+   "events": 2,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "trinijunglejuice",
+   "ok": true,
+   "events": 0,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 25,
+   "pages": 6,
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "market": "ch-bern",
+ "generated_at": "2026-12-05T11:23:29Z",
+ "sources_run": [
+  "ticketmaster",
+  "meetup",
+  "community"
+ ],
+ "raw": 30,
+ "unique": 29,
+ "exported": 29,
+ "review": 0,
+ "sources": [
+  {
+   "name": "ticketmaster",
+   "ok": true,
+   "events": 20,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 10,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

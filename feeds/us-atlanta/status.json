@@ -1,0 +1,44 @@
+{
+ "market": "us-atlanta",
+ "generated_at": "2026-12-05T11:51:29Z",
+ "sources_run": [
+  "ticketmaster",
+  "seatgeek",
+  "eventbrite",
+  "community"
+ ],
+ "raw": 2278,
+ "unique": 1285,
+ "exported": 1271,
+ "review": 14,
+ "sources": [
+  {
+   "name": "ticketmaster",
+   "ok": true,
+   "events": 1200,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "seatgeek",
+   "ok": true,
+   "events": 1000,
+   "pages": 10,
+   "note": ""
+  },
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 65,
+   "pages": 4,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 13,
+   "pages": 0,
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "market": "us-fort-lauderdale",
+ "generated_at": "2026-12-05T11:52:17Z",
+ "sources_run": [
+  "ticketmaster",
+  "seatgeek",
+  "eventbrite",
+  "trinijunglejuice",
+  "caribtix",
+  "community"
+ ],
+ "raw": 2342,
+ "unique": 1829,
+ "exported": 1665,
+ "review": 164,
+ "sources": [
+  {
+   "name": "ticketmaster",
+   "ok": true,
+   "events": 1109,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "seatgeek",
+   "ok": true,
+   "events": 1000,
+   "pages": 10,
+   "note": ""
+  },
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 71,
+   "pages": 4,
+   "note": ""
+  },
+  {
+   "name": "trinijunglejuice",
+   "ok": true,
+   "events": 2,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "caribtix",
+   "ok": true,
+   "events": 13,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 147,
+   "pages": 0,
+   "note": ""
+  }
+ ]
+}

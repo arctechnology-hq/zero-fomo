@@ -1244,8 +1244,15 @@ class EventbriteScraper(BaseScraper):
         if token:
             events.extend(self._scrape_via_api(token))
 
+        # Search endpoint first (2026-12-04): it answers datacenter IPs, where
+        # the /d/<slug>/ listing pages return 405, so cloud runs no longer
+        # depend on a residential machine. When it yields events the HTML
+        # listings below are skipped (same inventory, fewer requests).
+        api_events = self._scrape_via_search()
+        events.extend(api_events)
+
         listing = None
-        for candidate in self.LISTINGS:
+        for candidate in ([] if api_events else self.LISTINGS):
             html = self._fetch_listing_html(candidate)
             if html is not None:
                 listing = candidate
@@ -1267,7 +1274,7 @@ class EventbriteScraper(BaseScraper):
                 if len({e.source_url for e in events}) == before:
                     break
 
-        for extra in self.EXTRA_LISTINGS:
+        for extra in ([] if api_events else self.EXTRA_LISTINGS):
             html = self._fetch_listing_html(extra, referer=self.BASE)
             if html is None:
                 continue
@@ -1281,6 +1288,74 @@ class EventbriteScraper(BaseScraper):
             # names its places keeps only records whose venue text matches.
             events = [e for e in events if keep_for_market(e, self.market, self.params, e.venue)]
         return events
+
+    SEARCH_API = "https://www.eventbrite.com/api/v3/destination/search/"
+    SEARCH_PAGE_SIZE = 50
+
+    def _scrape_via_search(self) -> list[Event]:
+        """The site's own search XHR, by point and radius around the market.
+        Needs only the csrftoken cookie the home page sets; no account, no
+        token. Any failure returns what was gathered so far (possibly nothing)
+        and the caller falls back to the listing pages."""
+        out: list[Event] = []
+        session = self.engine.session
+        ua = random.choice(USER_AGENTS)
+        try:
+            self.engine._throttle(self.BASE)
+            session.get(self.BASE + "/", timeout=self.engine.timeout,
+                        headers={"User-Agent": ua, "Accept-Language": "en-US,en;q=0.9"})
+            csrf = session.cookies.get("csrftoken", domain=".eventbrite.com") or \
+                session.cookies.get("csrftoken")
+        except (requests.RequestException, Exception) as exc:  # cookie conflicts included
+            log.debug("[%s] search bootstrap failed: %s", self.name, exc)
+            return out
+        if not csrf:
+            return out
+        radius = int(self.params.get("radius_km", self.market.radius_km))
+        search = {
+            "dates": "current_future", "dedup": True, "online_events_only": False,
+            "point_radius": {"latitude": self.market.lat, "longitude": self.market.lng,
+                             "radius": f"{radius}km"},
+            "page": 1, "page_size": self.SEARCH_PAGE_SIZE,
+        }
+        headers = {
+            "User-Agent": ua, "Accept": "application/json", "Accept-Language": "en-US,en;q=0.9",
+            "Content-Type": "application/json", "X-CSRFToken": csrf,
+            "X-Requested-With": "XMLHttpRequest", "Origin": self.BASE,
+            "Referer": self.BASE + "/d/online/events/",
+        }
+        for page in range(1, self.max_pages + 1):
+            search["page"] = page
+            body = {"event_search": search,
+                    "expand.destination_event": ["primary_venue", "image",
+                                                 "ticket_availability", "primary_organizer"]}
+            try:
+                self.engine._throttle(self.SEARCH_API)
+                resp = session.post(self.SEARCH_API, json=body, headers=headers,
+                                    timeout=self.engine.timeout)
+                if resp.status_code != 200:
+                    log.debug("[%s] search page %d -> HTTP %s", self.name, page, resp.status_code)
+                    break
+                block = (resp.json().get("events") or {})
+            except (requests.RequestException, ValueError) as exc:
+                log.debug("[%s] search page %d failed: %s", self.name, page, exc)
+                break
+            results = block.get("results") or []
+            for d in results:
+                ev = event_from_mined_dict(d, self.name, self.BASE)
+                if ev.is_plausible():
+                    out.append(ev)
+            self.status.pages_fetched += 1
+            pagination = block.get("pagination") or {}
+            if not results or page >= int(pagination.get("page_count") or 1):
+                break
+            if pagination.get("continuation"):
+                search["continuation"] = pagination["continuation"]
+        if out:
+            self.status.note = self.status.note or "search endpoint"
+            log.info("[%s] search endpoint yielded %d event(s) within %d km of %s",
+                     self.name, len(out), radius, self.market.id)
+        return out
 
     def _fetch_listing_html(self, url: str, referer: Optional[str] = None) -> Optional[str]:
         """Plain GET first; Eventbrite answers datacenter IPs (GitHub runners)

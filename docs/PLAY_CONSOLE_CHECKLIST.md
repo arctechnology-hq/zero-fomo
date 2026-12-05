@@ -306,3 +306,23 @@ exists (internal-track uploads do not generate one).
 questionnaire (answers above); (4) Create a merchant account (bank + tax); (5) Set the price
 US$1.99. Then Production → release 1 draft → Next → Save → Publishing overview → Send app
 for review.
+
+**Status 2026-11-12.** Tester list "First Testers" saved (3 users). App-level trader
+status, Financial features (none) and Content rating (Everyone, "Users Interact")
+submitted with Rhan clicking the declarations; App content has no open declarations.
+Production countries: Bahamas + United States; Production release 1 drafted from
+bundle 15 (0.10.2).
+
+**Status 2026-11-30 — SENT FOR REVIEW.** Merchant payments profile created on the
+existing organisation profile (statement name ARC TECHNOLOGY); payout bank added by
+Rhan under Payments profile -> How you get paid (wire transfer; Google pays in USD).
+App pricing US$1.99 saved for all countries. Production release 1 (bundle 15, 0.10.2,
+full rollout, Bahamas + United States) and ten other changes submitted; Managed
+publishing off.
+
+**Status 2026-12-04 — LIVE.** Console: "Last published on December 3, 2026". Listing:
+https://play.google.com/store/apps/details?id=com.arctechnology.zerofomo (US$1.99).
+Open after launch: the 15 % service fee enrolment (account group + terms, owner),
+confirmation that the payout account accepts USD wires, the contact phone number in
+Play Console and D&B (still the old number), `PLAY_SERVICE_ACCOUNT_JSON` for automatic
+uploads (§3), Crashlytics.

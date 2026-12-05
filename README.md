@@ -6,7 +6,7 @@ covering New Providence, Bahamas (rolling two-year window).
 ```
 comprehensive_bahamas_scraper.py   ETL pipeline: 11 sources -> dedup -> feed
 manual_events.json                 Hand-curated events (social-media-only promos)
-scrape_and_publish.ps1             Daily scheduled scrape (Windows task, 6 AM)
+scrape_and_publish.ps1             Retired Windows scrape (manual runs only; see infra/node/)
 .github/workflows/                 Cloud scrape + GitHub Pages feed publishing
 zero_fomo/                         Android app (Kotlin, Jetpack Compose)
 ```
@@ -101,12 +101,18 @@ and `SEATGEEK_CLIENT_ID` (+ optional `SEATGEEK_CLIENT_SECRET`) and skip cleanly
 when unset. The app fetches `feeds/markets.json` and syncs the nearest markets to
 the user's city; see `docs/GLOBAL_DESIGN.md`.
 
-Two producers feed Pages. GitHub Actions runs every market every 6 hours, but
-Eventbrite refuses runner IPs, so `scrape_and_publish.ps1` (Windows task
-`ZeroFomoFeedScrape`, daily 06:00, `-Register` to install) runs the same markets
-from a residential IP and pushes `feeds/` as the single-commit branch
-`feed-data`; the workflow merges the two per market (`merge_feeds.py`: richer
-and not older than 36 h wins).
+Two producers feed Pages, both in the cloud (since 2026-12-04; no desk machine
+is involved). GitHub Actions runs every market every 6 hours. The inbox node
+runs `infra/node/scrape_and_publish.sh` daily at 10:00 UTC (systemd timer
+`zerofomo-scrape.timer`, installed by `infra/node/install.sh`): it processes the
+community inbox where the submissions already are, runs the same markets, the
+source health roll-up and the weekly discovery pass, and pushes `feeds/` as the
+single-commit branch `feed-data`; the workflow merges the two per market
+(`merge_feeds.py`: richer and not older than 36 h wins). Eventbrite is read
+through its search endpoint, which answers datacenter IPs (the `/d/<slug>/`
+listing pages return 405 there), so neither producer needs a residential IP.
+`scrape_and_publish.ps1` is the retired Windows version, kept for manual runs;
+its scheduled task `ZeroFomoFeedScrape` should stay unregistered.
 
 ### Community inbox ("Share to 0 FOMO")
 

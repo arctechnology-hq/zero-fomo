@@ -1,5 +1,7 @@
 ﻿# =============================================================================
-# scrape_and_publish.ps1 — daily residential-IP scrape for the 0 FOMO app
+# scrape_and_publish.ps1 — RETIRED 2026-12-04: the daily run moved to the inbox
+# node (infra/node/scrape_and_publish.sh, systemd timer). Keep the scheduled
+# task unregistered; this file remains for manual runs only.
 #
 #   1. Nassau pipeline (workbook + New_Providence_Events.json) unless -MarketsOnly
 #   2. Every market in markets/*.json -> feeds/<id>/events.json + feeds/markets.json

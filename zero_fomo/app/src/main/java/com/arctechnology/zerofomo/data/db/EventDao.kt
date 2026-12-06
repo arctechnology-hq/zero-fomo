@@ -30,6 +30,21 @@ interface EventDao {
         fromDay: Long, toDay: Long,
     ): Flow<List<EventEntity>>
 
+    /** A box that grazes Bahamian islands: their island-tagged rows plus any
+     *  row whose own coordinates fall in the box (never one or the other). */
+    @Query(
+        """SELECT * FROM events
+           WHERE (islandTag IN (:islandTags)
+                  OR (lat BETWEEN :minLat AND :maxLat
+                      AND lng BETWEEN :minLng AND :maxLng))
+             AND epochDay BETWEEN :fromDay AND :toDay
+           ORDER BY epochDay, timeStart""")
+    fun byIslandsOrBounds(
+        islandTags: List<String>,
+        minLat: Double, maxLat: Double, minLng: Double, maxLng: Double,
+        fromDay: Long, toDay: Long,
+    ): Flow<List<EventEntity>>
+
     @Query(
         """SELECT * FROM events
            WHERE countryCode = :countryCode

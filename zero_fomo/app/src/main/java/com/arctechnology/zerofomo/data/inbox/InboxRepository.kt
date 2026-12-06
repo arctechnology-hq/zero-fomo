@@ -9,6 +9,7 @@ import android.util.Base64
 import androidx.core.content.edit
 import com.arctechnology.zerofomo.BuildConfig
 import com.arctechnology.zerofomo.R
+import com.arctechnology.zerofomo.data.EventRepository
 import com.arctechnology.zerofomo.data.db.SubmissionDao
 import com.arctechnology.zerofomo.data.db.SubmissionEntity
 import com.arctechnology.zerofomo.data.sync.UploadWorker
@@ -35,14 +36,13 @@ class InboxRepository @Inject constructor(
     private val dao: SubmissionDao,
     private val api: InboxApi,
     private val prefs: SharedPreferences,
+    private val events: EventRepository,
 ) {
     val recent: Flow<List<SubmissionEntity>> get() = dao.recent()
 
     /** Nearest synced market from the last feed refresh; the launch market
      *  when nothing has synced yet. */
-    fun currentMarketId(): String =
-        prefs.getString("synced_markets", "")!!.split(',').firstOrNull { it.isNotBlank() }
-            ?: Market.LAUNCH_ID
+    fun currentMarketId(): String = events.primarySyncedMarket() ?: Market.LAUNCH_ID
 
     /** Anonymous, per-install id for rate limiting (no account, no PII). */
     private fun deviceId(): String {
@@ -56,7 +56,11 @@ class InboxRepository @Inject constructor(
         text: String, url: String, imageUri: Uri?, sourceHint: String,
     ): SubmissionEntity = withContext(Dispatchers.IO) {
         val id = UUID.randomUUID().toString()
-        val imagePath = imageUri?.let { copyDownscaled(it, id) }
+        // An image share whose image cannot be read must fail, not quietly
+        // send only the caption while the user is told the flyer went.
+        val imagePath = imageUri?.let {
+            copyDownscaled(it, id) ?: throw java.io.IOException("Unreadable image: $it")
+        }
         val kind = when {
             imagePath != null -> "image"
             url.isNotBlank() && text.isBlank() -> "url"
@@ -146,7 +150,10 @@ class InboxRepository @Inject constructor(
     private fun copyDownscaled(uri: Uri, id: String): String? {
         val resolver = context.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return null
+        // A bounds-only decode always returns null by design: it just fills
+        // outWidth/outHeight, so success is judged from those.
+        resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
         var sample = 1
         while (bounds.outWidth / sample > MAX_PX * 2 || bounds.outHeight / sample > MAX_PX * 2) sample *= 2
         val opts = BitmapFactory.Options().apply { inSampleSize = sample }

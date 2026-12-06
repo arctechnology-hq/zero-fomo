@@ -5,7 +5,10 @@ import com.arctechnology.zerofomo.data.network.toEntity
 import com.arctechnology.zerofomo.model.BahamianIsland
 import com.arctechnology.zerofomo.model.Event
 import com.arctechnology.zerofomo.model.EventCategory
+import com.arctechnology.zerofomo.model.currencySymbolFor
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -59,11 +62,12 @@ class EventMappingTest {
 
     private fun event(
         priceMin: Double? = null, priceMax: Double? = null, isFree: Boolean = false,
+        countryCode: String = "BS",
     ) = Event(
         id = "x", name = "n", date = LocalDate.of(2026, 7, 26),
         timeStart = LocalTime.of(20, 0), timeEnd = null, venue = "v",
         island = null, lat = null, lng = null,
-        priceMin = priceMin, priceMax = priceMax, isFree = isFree,
+        priceMin = priceMin, priceMax = priceMax, isFree = isFree, countryCode = countryCode,
         category = EventCategory.GENERAL, sourceUrl = "", description = "",
     )
 
@@ -81,6 +85,34 @@ class EventMappingTest {
 
     @Test fun `no price data means blank label`() =
         assertEquals("", event().priceLabel)
+
+    @Test fun `US prices keep the plain dollar`() =
+        assertEquals("$30", event(priceMin = 30.0, countryCode = "US").priceLabel)
+
+    @Test fun `non-dollar markets never show a bare dollar`() {
+        for (cc in listOf("GB", "FR", "JM")) {
+            val label = event(priceMin = 15.0, priceMax = 20.0, countryCode = cc).priceLabel
+            assertFalse("$cc: $label", label.startsWith("$"))
+            assertTrue("$cc: $label", label.contains("15") && label.contains("20"))
+        }
+    }
+
+    @Test fun `unknown country falls back to the dollar`() =
+        assertEquals("$", currencySymbolFor("ZZ"))
+
+    // ── time zone carried from the feed ─────────────────────────────────────
+
+    @Test fun `row tz wins over the market tz`() {
+        val e = EventDto(id = "a", name = "n", date = "2026-07-26", tz = "Europe/London")
+            .toEntity(feedTz = "America/Nassau")
+        assertEquals("Europe/London", e!!.tz)
+    }
+
+    @Test fun `market tz fills in and junk zones are dropped`() {
+        val dto = EventDto(id = "a", name = "n", date = "2026-07-26", tz = "Not/AZone")
+        assertEquals("America/Jamaica", dto.toEntity(feedTz = "America/Jamaica")!!.tz)
+        assertNull(dto.toEntity()!!.tz)
+    }
 
     // ── category slugs (must mirror the ETL pipeline's taxonomy) ────────────
 

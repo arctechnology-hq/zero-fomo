@@ -131,15 +131,34 @@ class ShareActivity : ComponentActivity() {
                             }
                             Spacer(Modifier.width(8.dp))
                             val sentToast = stringResource(R.string.share_sent_toast)
+                            val failedToast = stringResource(R.string.share_failed_toast)
                             Button(enabled = !sending, onClick = {
                                 sending = true
                                 lifecycleScope.launch {
                                     val body = listOf(text, note.trim()).filter { it.isNotBlank() }
                                         .joinToString("\n\n")
-                                    inbox.enqueue(body, url, imageUri, hint)
-                                    Toast.makeText(this@ShareActivity,
-                                        sentToast, Toast.LENGTH_SHORT).show()
-                                    finish()
+                                    // A revoked URI grant, a vanished file or a huge
+                                    // image must not crash the share sheet: say so and
+                                    // let the user retry or cancel.
+                                    val queued = try {
+                                        inbox.enqueue(body, url, imageUri, hint)
+                                        true
+                                    } catch (e: kotlinx.coroutines.CancellationException) {
+                                        throw e
+                                    } catch (e: Exception) {
+                                        false
+                                    } catch (e: OutOfMemoryError) {
+                                        false
+                                    }
+                                    if (queued) {
+                                        Toast.makeText(this@ShareActivity,
+                                            sentToast, Toast.LENGTH_SHORT).show()
+                                        finish()
+                                    } else {
+                                        Toast.makeText(this@ShareActivity,
+                                            failedToast, Toast.LENGTH_LONG).show()
+                                        sending = false
+                                    }
                                 }
                             }) {
                                 Text(stringResource(

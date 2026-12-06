@@ -34,7 +34,9 @@ object AppModule {
     @Singleton
     fun database(@ApplicationContext context: Context): ZeroFomoDatabase =
         Room.databaseBuilder(context, ZeroFomoDatabase::class.java, "zerofomo.db")
-            .fallbackToDestructiveMigration()   // cache DB: feed re-syncs it
+            // favorites and queued shares live here too: migrate, never wipe.
+            .addMigrations(*ZeroFomoDatabase.MIGRATIONS)
+            .fallbackToDestructiveMigrationOnDowngrade()
             .build()
 
     @Provides

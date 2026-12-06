@@ -35,14 +35,19 @@ object CalendarExporter {
         DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'")
     private val ISO_LOCAL: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME
 
+    /** Listed times are local to the event: its own zone from the feed,
+     *  else Nassau (launch-market rows predate per-event zones). */
+    internal fun zoneOf(event: Event): ZoneId =
+        event.timezone?.let { runCatching { ZoneId.of(it) }.getOrNull() } ?: NASSAU
+
     private fun startOf(event: Event): ZonedDateTime =
-        event.date.atTime(event.timeStart ?: LocalTime.of(0, 0)).atZone(NASSAU)
+        event.date.atTime(event.timeStart ?: LocalTime.of(0, 0)).atZone(zoneOf(event))
 
     private fun endOf(event: Event): ZonedDateTime {
         val start = startOf(event)
         val end = event.timeEnd?.let { end ->
             // End times past midnight ("8 PM – 1 AM") roll to the next day.
-            val candidate = event.date.atTime(end).atZone(NASSAU)
+            val candidate = event.date.atTime(end).atZone(zoneOf(event))
             if (candidate <= start) candidate.plusDays(1) else candidate
         }
         return end ?: start.plusHours(3)
@@ -74,10 +79,10 @@ object CalendarExporter {
             putExtra(CalendarContract.Events.TITLE, event.name)
             putExtra(CalendarContract.Events.EVENT_LOCATION, event.venue)
             putExtra(CalendarContract.Events.DESCRIPTION, bodyOf(event, context))
-            putExtra(CalendarContract.Events.EVENT_TIMEZONE, NASSAU.id)
+            putExtra(CalendarContract.Events.EVENT_TIMEZONE, zoneOf(event).id)
             if (event.timeStart == null) {
                 // CalendarProvider reads all-day begin/end as UTC midnights;
-                // Nassau-midnight epochs would land the entry a day off.
+                // local-midnight epochs would land the entry a day off.
                 val dayUtc = event.date.atStartOfDay(ZoneOffset.UTC)
                 putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true)
                 putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME,

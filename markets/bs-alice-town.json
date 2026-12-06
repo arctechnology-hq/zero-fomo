@@ -57,7 +57,56 @@
       "_note": "Resorts World Bimini (WordPress, The Events Calendar iCal export): resort parties, shows, holiday programmes - 7 upcoming when discovery proposed it from the seed list on 2026-10-15 (dry run; adopted by hand the same day). Room offers and packages in the same calendar are dropped by title.",
       "exclude_title": "offer|getaway|package|room-only|promo"
     },
-    "community": {}
+    "community": {},
+    "eventbrite": {
+      "slug": "the-bahamas--alice-town",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Alice Town Bahamas events calendar",
+        "probe_events": 5,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "nassau",
+      "countries": [
+        "bahamas"
+      ],
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Bahamas events tickets",
+        "probe_events": 36,
+        "from": ""
+      }
+    },
+    "html-cards#eticketslive": {
+      "urls": [
+        "https://eticketslive.com/event_loc/bahamas/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Alice Town, Bimini",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Bahamas events tickets",
+        "probe_events": 8,
+        "from": "https://eticketslive.com/event_loc/bahamas/"
+      }
+    },
+    "html-cards#bahamaslocal": {
+      "urls": [
+        "https://www.bahamaslocal.com/events/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Alice Town, Bimini",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Alice Town Bahamas gospel concert",
+        "probe_events": 4,
+        "from": "https://www.bahamaslocal.com/showlisting/13735/Born_Again_Full_Gospel_Baptist_Church.html"
+      }
+    }
   },
   "discovery": {
     "_doc": "Bimini: 50 miles off Miami, boating and fishing inventory; the Tourist Office calendar reaches the web through Waterway Guide; Resorts World and the Big Game Club post on their own sites and Facebook. Seeds are probed every discovery run.",

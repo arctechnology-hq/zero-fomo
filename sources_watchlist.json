@@ -277,10 +277,10 @@
       "kind": "status",
       "url": "https://meetup",
       "alert_when_alive": false,
-      "adopt": "mk-skopje: meetup {\"location\": \"mk--Skopje\", \"countries\": [\"north macedonia\"]}",
+      "adopt": "mc-monaco: meetup {\"location\": \"mc--Monaco\", \"countries\": [\"monaco\"]}",
       "_auto": {
-        "seen": "2026-11-30",
-        "probe_events": 1
+        "seen": "2026-12-05",
+        "probe_events": 2
       }
     },
     {
@@ -299,9 +299,9 @@
       "kind": "status",
       "url": "https://bahamas.tikkets.com/",
       "alert_when_alive": false,
-      "adopt": "bs-governors-harbour: dated-list#bahamas {\"urls\": [\"https://bahamas.tikkets.com/\"], \"venue_default\": \"Governor's Harbour, Eleuthera\"}",
+      "adopt": "bs-alice-town: dated-list#bahamas {\"urls\": [\"https://bahamas.tikkets.com/\"], \"venue_default\": \"Alice Town, Bimini\"}",
       "_auto": {
-        "seen": "2026-11-03",
+        "seen": "2026-12-05",
         "probe_events": 2
       }
     },
@@ -401,6 +401,138 @@
       "adopt": "vg-road-town: jsonld#tiketcaribbean {\"urls\": [\"https://www.tiketcaribbean.com/caribbean-events/british-virgin-islands\"], \"venue_default\": \"Road Town, British Virgin Islands\"}",
       "_auto": {
         "seen": "2026-11-30",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "cu-havana dated-list#cubagrouptour (1 upcoming)",
+      "kind": "status",
+      "url": "https://www.cubagrouptour.com/information/events-in-cuba",
+      "alert_when_alive": false,
+      "adopt": "cu-havana: dated-list#cubagrouptour {\"urls\": [\"https://www.cubagrouptour.com/information/events-in-cuba\"], \"venue_default\": \"Havana\"}",
+      "_auto": {
+        "seen": "2026-12-05",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "py-asuncion rss#asuguide (1 upcoming)",
+      "kind": "status",
+      "url": "https://asuguide.com.py/agenda/",
+      "alert_when_alive": false,
+      "adopt": "py-asuncion: rss#asuguide {\"urls\": [\"https://asuguide.com.py/feed/\", \"https://asuguide.com.py/agenda/feed/\"], \"venue_default\": \"Asunci\\u00f3n, Paraguay\"}",
+      "_auto": {
+        "seen": "2026-12-05",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "py-asuncion rss#jambase (1 upcoming)",
+      "kind": "status",
+      "url": "https://www.jambase.com/concerts/py/~/concerts-in-asuncion",
+      "alert_when_alive": false,
+      "adopt": "py-asuncion: rss#jambase {\"urls\": [\"https://www.jambase.com/feed\"], \"venue_default\": \"Asunci\\u00f3n, Paraguay\"}",
+      "_auto": {
+        "seen": "2026-12-05",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "ve-caracas eventbrite (1 upcoming)",
+      "kind": "status",
+      "url": "https://eventbrite",
+      "alert_when_alive": false,
+      "adopt": "gt-guatemala-city: eventbrite {\"slug\": \"guatemala\"}",
+      "_auto": {
+        "seen": "2026-12-05",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "ve-caracas jsonld#stayhappening (2 upcoming)",
+      "kind": "status",
+      "url": "https://stayhappening.com/caracas",
+      "alert_when_alive": false,
+      "adopt": "ve-caracas: jsonld#stayhappening {\"urls\": [\"https://stayhappening.com/caracas\"], \"venue_default\": \"Caracas, Venezuela\"}",
+      "_auto": {
+        "seen": "2026-12-05",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "bz-belize-city rss#gospelbuzz (1 upcoming)",
+      "kind": "status",
+      "url": "https://gospelbuzz.com/sinach-concert-2026-belize-holy-week-revival-tour/",
+      "alert_when_alive": false,
+      "adopt": "bz-belize-city: rss#gospelbuzz {\"urls\": [\"https://gospelbuzz.com/events/feed/\"], \"venue_default\": \"Belize City\"}",
+      "_auto": {
+        "seen": "2026-12-05",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "ht-port-au-prince dated-list#ticketwaze (2 upcoming)",
+      "kind": "status",
+      "url": "https://ticketwaze.com/en",
+      "alert_when_alive": false,
+      "adopt": "ht-port-au-prince: dated-list#ticketwaze {\"urls\": [\"https://ticketwaze.com/en\"], \"venue_default\": \"Port-au-Prince\"}",
+      "_auto": {
+        "seen": "2026-12-05",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "ht-port-au-prince jsonld#haitiantimes (2 upcoming)",
+      "kind": "status",
+      "url": "https://haitiantimes.com/",
+      "alert_when_alive": false,
+      "adopt": "ht-port-au-prince: jsonld#haitiantimes {\"urls\": [\"https://haitiantimes.com/\"], \"venue_default\": \"Port-au-Prince\"}",
+      "_auto": {
+        "seen": "2026-12-05",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "ht-port-au-prince html-cards#passpam (2 upcoming)",
+      "kind": "status",
+      "url": "https://passpam.com/",
+      "alert_when_alive": false,
+      "adopt": "ht-port-au-prince: html-cards#passpam {\"urls\": [\"https://passpam.com/\"], \"href_marker\": \"/events/\", \"venue_default\": \"Port-au-Prince\", \"detail_cap\": 20}",
+      "_auto": {
+        "seen": "2026-12-05",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "bs-alice-town jsonld#jambase (1 upcoming)",
+      "kind": "status",
+      "url": "https://www.jambase.com/concerts/bs",
+      "alert_when_alive": false,
+      "adopt": "bs-alice-town: jsonld#jambase {\"urls\": [\"https://www.jambase.com/concerts/bs\"], \"venue_default\": \"Alice Town, Bimini\"}",
+      "_auto": {
+        "seen": "2026-12-05",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "uy-montevideo html-cards#eventos (1 upcoming)",
+      "kind": "status",
+      "url": "https://eventos.montevideo.gub.uy/",
+      "alert_when_alive": false,
+      "adopt": "uy-montevideo: html-cards#eventos {\"urls\": [\"https://eventos.montevideo.gub.uy/\"], \"href_marker\": \"/evento/\", \"venue_default\": \"Montevideo, Uruguay\", \"detail_cap\": 20}",
+      "_auto": {
+        "seen": "2026-12-05",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "uy-montevideo html-cards#loveuruguay (1 upcoming)",
+      "kind": "status",
+      "url": "https://loveuruguay.com/events",
+      "alert_when_alive": false,
+      "adopt": "uy-montevideo: html-cards#loveuruguay {\"urls\": [\"https://loveuruguay.com/events\"], \"href_marker\": \"/events/\", \"venue_default\": \"Montevideo, Uruguay\", \"detail_cap\": 20}",
+      "_auto": {
+        "seen": "2026-12-05",
         "probe_events": 1
       }
     }

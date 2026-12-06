@@ -16,6 +16,56 @@
         "cuba"
       ]
     },
-    "community": {}
+    "community": {},
+    "allevents.in": {
+      "city": "havana-ch",
+      "countries": [
+        "cuba"
+      ],
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Havana Cuba events calendar",
+        "probe_events": 14,
+        "from": ""
+      }
+    },
+    "jsonld#salsavida": {
+      "urls": [
+        "https://www.salsavida.com/guides/cuba/havana/"
+      ],
+      "venue_default": "Havana",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Havana Cuba events calendar",
+        "probe_events": 22,
+        "from": "https://www.salsavida.com/guides/cuba/havana/"
+      }
+    },
+    "html-cards#matticket": {
+      "urls": [
+        "https://www.matticket.com/en/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Havana",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Havana Cuba what's on this week",
+        "probe_events": 20,
+        "from": "https://www.matticket.com/en/events"
+      }
+    },
+    "dated-list#jambase": {
+      "urls": [
+        "https://www.jambase.com/concerts/cu/~/concerts-in-havana"
+      ],
+      "venue_default": "Havana",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Havana Cuba concerts parties tickets",
+        "probe_events": 10,
+        "from": "https://www.jambase.com/concerts/cu/~/concerts-in-havana"
+      }
+    }
   }
 }

@@ -16,6 +16,54 @@
         "belize"
       ]
     },
-    "community": {}
+    "community": {},
+    "allevents.in": {
+      "city": "belize",
+      "countries": [
+        "belize"
+      ],
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Belize City Belize what's on this week",
+        "probe_events": 18,
+        "from": ""
+      }
+    },
+    "jsonld#rockhopping": {
+      "urls": [
+        "https://rockhopping.com/belize"
+      ],
+      "venue_default": "Belize City",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Belize City Belize what's on this week",
+        "probe_events": 26,
+        "from": "https://rockhopping.com/belize"
+      }
+    },
+    "jsonld#kwiqpass": {
+      "urls": [
+        "https://kwiqpass.com/"
+      ],
+      "venue_default": "Belize City",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Belize events tickets",
+        "probe_events": 19,
+        "from": "https://kwiqpass.com/"
+      }
+    },
+    "dated-list#ticket": {
+      "urls": [
+        "https://ticket.kwiqpass.com/"
+      ],
+      "venue_default": "Belize City",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Belize events tickets",
+        "probe_events": 4,
+        "from": "https://ticket.kwiqpass.com/"
+      }
+    }
   }
 }

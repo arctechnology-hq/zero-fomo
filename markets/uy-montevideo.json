@@ -16,12 +16,69 @@
         "uruguay"
       ],
       "_auto": {
-        "adopted": "2026-11-19",
+        "adopted": "2026-12-05",
         "via": "guess",
-        "probe_events": 5,
+        "probe_events": 4,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "eventbrite": {
+      "slug": "uruguay--montevideo",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Montevideo Uruguay events calendar",
+        "probe_events": 9,
+        "from": ""
+      }
+    },
+    "jsonld#salsavida": {
+      "urls": [
+        "https://www.salsavida.com/guides/uruguay/montevideo/"
+      ],
+      "venue_default": "Montevideo, Uruguay",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Montevideo Uruguay events calendar",
+        "probe_events": 18,
+        "from": "https://www.salsavida.com/guides/uruguay/montevideo/"
+      }
+    },
+    "jsonld#hostelworld": {
+      "urls": [
+        "https://www.hostelworld.com/events/south-america/uruguay/montevideo/"
+      ],
+      "venue_default": "Montevideo, Uruguay",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Montevideo Uruguay events calendar",
+        "probe_events": 26,
+        "from": "https://www.hostelworld.com/events/south-america/uruguay/montevideo/"
+      }
+    },
+    "jsonld#belong": {
+      "urls": [
+        "https://belong.events/city/montevideo"
+      ],
+      "venue_default": "Montevideo, Uruguay",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Montevideo Uruguay what's on this week",
+        "probe_events": 25,
+        "from": "https://belong.events/city/montevideo"
+      }
+    },
+    "dated-list#jambase": {
+      "urls": [
+        "https://www.jambase.com/concerts/uy/~/concerts-in-montevideo"
+      ],
+      "venue_default": "Montevideo, Uruguay",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Montevideo Uruguay concerts parties tickets",
+        "probe_events": 12,
+        "from": "https://www.jambase.com/concerts/uy/~/concerts-in-montevideo"
+      }
+    }
   }
 }

@@ -1,0 +1,27 @@
+{
+  "id": "bo-sucre",
+  "name": "Sucre, Bolivia",
+  "country": "BO",
+  "tz": "America/La_Paz",
+  "lat": -19.0333,
+  "lng": -65.2627,
+  "radius_km": 40,
+  "currency": "BOB",
+  "auto": true,
+  "created": "2026-12-05",
+  "sources": {
+    "jsonld#salsavida": {
+      "urls": [
+        "https://www.salsavida.com/guides/bolivia/sucre/"
+      ],
+      "venue_default": "Sucre, Bolivia",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Sucre Bolivia what's on this week",
+        "probe_events": 12,
+        "from": "https://www.salsavida.com/guides/bolivia/sucre/"
+      }
+    },
+    "community": {}
+  }
+}

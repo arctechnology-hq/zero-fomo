@@ -84,6 +84,20 @@
         "lowlands"
       ]
     },
-    "community": {}
+    "community": {},
+    "html-cards#nationalgeographic": {
+      "urls": [
+        "https://www.nationalgeographic.com/events/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Tobago",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Tobago Trinidad and Tobago events calendar",
+        "probe_events": 5,
+        "from": "https://www.nationalgeographic.com/travel/topic/explore-tobago"
+      }
+    }
   }
 }

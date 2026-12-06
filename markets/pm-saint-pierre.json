@@ -1,0 +1,29 @@
+{
+  "id": "pm-saint-pierre",
+  "name": "Saint-Pierre, Saint Pierre and Miquelon",
+  "country": "PM",
+  "tz": "America/Miquelon",
+  "lat": 46.7791,
+  "lng": -56.1773,
+  "radius_km": 25,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-12-05",
+  "sources": {
+    "html-cards#skiddle": {
+      "urls": [
+        "https://www.skiddle.com/whats-on/Saint-Pierre-And-Miquelon/"
+      ],
+      "href_marker": "/whats-on/",
+      "venue_default": "Saint-Pierre, Saint Pierre and Miquelon",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Saint Pierre and Miquelon events tickets",
+        "probe_events": 3,
+        "from": "https://www.skiddle.com/whats-on/Saint-Pierre-And-Miquelon/"
+      }
+    },
+    "community": {}
+  }
+}

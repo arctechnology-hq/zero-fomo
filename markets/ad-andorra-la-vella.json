@@ -16,12 +16,36 @@
         "andorra"
       ],
       "_auto": {
-        "adopted": "2026-11-19",
+        "adopted": "2026-12-05",
         "via": "guess",
-        "probe_events": 4,
+        "probe_events": 3,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "dated-list#andorrainsiders": {
+      "urls": [
+        "https://andorrainsiders.com/en/andorra-holidays-holidays-traditions/"
+      ],
+      "venue_default": "Andorra la Vella, Andorra",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Andorra homecoming festival",
+        "probe_events": 44,
+        "from": "https://andorrainsiders.com/en/andorra-holidays-holidays-traditions/"
+      }
+    },
+    "dated-list#festivalabroad": {
+      "urls": [
+        "https://www.festivalabroad.com/festivals-in-andorra"
+      ],
+      "venue_default": "Andorra la Vella, Andorra",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Andorra homecoming festival",
+        "probe_events": 12,
+        "from": "https://www.festivalabroad.com/festivals-in-andorra"
+      }
+    }
   }
 }

@@ -10,18 +10,18 @@
   "auto": true,
   "created": "2026-10-27",
   "sources": {
-    "allevents.in": {
-      "city": "caracas",
-      "countries": [
-        "venezuela"
+    "community": {},
+    "dated-list#cusica": {
+      "urls": [
+        "https://cusica.com/"
       ],
+      "venue_default": "Caracas, Venezuela",
       "_auto": {
-        "adopted": "2026-11-19",
-        "via": "guess",
-        "probe_events": 6,
-        "from": ""
+        "adopted": "2026-12-05",
+        "via": "search:Caracas Venezuela concerts parties tickets",
+        "probe_events": 11,
+        "from": "https://cusica.com/"
       }
-    },
-    "community": {}
+    }
   }
 }

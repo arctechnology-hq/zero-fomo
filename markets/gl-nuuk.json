@@ -1,0 +1,55 @@
+{
+  "id": "gl-nuuk",
+  "name": "Nuuk, Greenland",
+  "country": "GL",
+  "tz": "America/Nuuk",
+  "lat": 64.1835,
+  "lng": -51.7216,
+  "radius_km": 25,
+  "currency": "DKK",
+  "auto": true,
+  "created": "2026-12-05",
+  "sources": {
+    "allevents.in": {
+      "city": "nuuk-gl",
+      "countries": [
+        "greenland"
+      ],
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Nuuk Greenland concerts parties tickets",
+        "probe_events": 5,
+        "from": ""
+      }
+    },
+    "html-cards#visitgreenland": {
+      "urls": [
+        "https://visitgreenland.com/events/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Nuuk, Greenland",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Nuuk Greenland events calendar",
+        "probe_events": 7,
+        "from": "https://visitgreenland.com/destinations/nuuk/"
+      }
+    },
+    "html-cards#greenland": {
+      "urls": [
+        "https://www.greenland.ca/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Nuuk, Greenland",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Greenland events tickets",
+        "probe_events": 27,
+        "from": "https://www.greenland.ca/"
+      }
+    },
+    "community": {}
+  }
+}

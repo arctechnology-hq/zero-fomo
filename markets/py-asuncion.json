@@ -10,6 +10,68 @@
   "auto": true,
   "created": "2026-10-27",
   "sources": {
-    "community": {}
+    "community": {},
+    "allevents.in": {
+      "city": "asuncion",
+      "countries": [
+        "paraguay"
+      ],
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Asunción Paraguay events calendar",
+        "probe_events": 9,
+        "from": ""
+      }
+    },
+    "jsonld#asunciontimes": {
+      "urls": [
+        "https://asunciontimes.com/event-directory/"
+      ],
+      "venue_default": "Asunción, Paraguay",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Asunción Paraguay events calendar",
+        "probe_events": 17,
+        "from": "https://asunciontimes.com/event-directory/"
+      }
+    },
+    "html-cards#asuncioncity": {
+      "urls": [
+        "https://asuncioncity.com/es/agenda/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Asunción, Paraguay",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Asunción Paraguay events calendar",
+        "probe_events": 3,
+        "from": "https://asuncioncity.com/es/agenda/"
+      }
+    },
+    "jsonld#salsavida": {
+      "urls": [
+        "https://www.salsavida.com/guides/paraguay/asuncion/"
+      ],
+      "venue_default": "Asunción, Paraguay",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Asunción Paraguay events calendar",
+        "probe_events": 23,
+        "from": "https://www.salsavida.com/guides/paraguay/asuncion/"
+      }
+    },
+    "jsonld#openasu": {
+      "urls": [
+        "https://openasu.com/around-town/"
+      ],
+      "venue_default": "Asunción, Paraguay",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Asunción Paraguay events calendar",
+        "probe_events": 24,
+        "from": "https://openasu.com/around-town/"
+      }
+    }
   }
 }

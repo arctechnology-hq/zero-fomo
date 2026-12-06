@@ -1,0 +1,89 @@
+{
+  "id": "gt-guatemala-city",
+  "name": "Guatemala City, Guatemala",
+  "country": "GT",
+  "tz": "America/Guatemala",
+  "lat": 14.6407,
+  "lng": -90.5133,
+  "radius_km": 40,
+  "currency": "GTQ",
+  "auto": true,
+  "created": "2026-12-05",
+  "sources": {
+    "allevents.in": {
+      "city": "guatemala",
+      "countries": [
+        "guatemala"
+      ],
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Guatemala City Guatemala what's on this week",
+        "probe_events": 23,
+        "from": ""
+      }
+    },
+    "html-cards#livinginguatemala": {
+      "urls": [
+        "https://livinginguatemala.com/events/things-to-do-this-weekend-guatemala/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Guatemala City, Guatemala",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Guatemala City Guatemala what's on this week",
+        "probe_events": 6,
+        "from": "https://livinginguatemala.com/events/things-to-do-this-weekend-guatemala/"
+      }
+    },
+    "jsonld#eticket": {
+      "urls": [
+        "https://www.eticket.gt/eventos.aspx"
+      ],
+      "venue_default": "Guatemala City, Guatemala",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Guatemala events tickets",
+        "probe_events": 28,
+        "from": "https://www.eticket.gt/eventos.aspx"
+      }
+    },
+    "jsonld#boletiva": {
+      "urls": [
+        "https://boletiva.com/"
+      ],
+      "venue_default": "Guatemala City, Guatemala",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Guatemala events tickets",
+        "probe_events": 12,
+        "from": "https://boletiva.com/"
+      }
+    },
+    "jsonld#jambase": {
+      "urls": [
+        "https://www.jambase.com/concerts/gt/~/concerts-in-guatemala-city"
+      ],
+      "venue_default": "Guatemala City, Guatemala",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Guatemala City Guatemala concerts parties tickets",
+        "probe_events": 4,
+        "from": "https://www.jambase.com/concerts/gt/~/concerts-in-guatemala-city"
+      }
+    },
+    "jsonld#eventos": {
+      "urls": [
+        "https://eventos.guatemala.com/calendario"
+      ],
+      "venue_default": "Guatemala City, Guatemala",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Guatemala City Guatemala agenda de eventos",
+        "probe_events": 7,
+        "from": "https://eventos.guatemala.com/calendario"
+      }
+    },
+    "community": {}
+  }
+}

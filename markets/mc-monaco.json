@@ -1,0 +1,100 @@
+{
+  "id": "mc-monaco",
+  "name": "Monaco",
+  "country": "MC",
+  "tz": "Europe/Monaco",
+  "lat": 43.7372,
+  "lng": 7.4215,
+  "radius_km": 25,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-12-05",
+  "sources": {
+    "eventbrite": {
+      "slug": "monaco--monaco",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Monaco Monaco what's on this week",
+        "probe_events": 99,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "monaco-city",
+      "countries": [
+        "monaco"
+      ],
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Monaco Monaco concerts parties tickets",
+        "probe_events": 17,
+        "from": ""
+      }
+    },
+    "html-cards#monacoeditorial": {
+      "urls": [
+        "https://monacoeditorial.com/whats-on/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Monaco",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Monaco Monaco what's on this week",
+        "probe_events": 6,
+        "from": "https://monacoeditorial.com/whats-on/"
+      }
+    },
+    "jsonld#rockhopping": {
+      "urls": [
+        "https://rockhopping.com/monaco"
+      ],
+      "venue_default": "Monaco",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Monaco Monaco what's on this week",
+        "probe_events": 28,
+        "from": "https://rockhopping.com/monaco"
+      }
+    },
+    "jsonld#theticketers": {
+      "urls": [
+        "https://theticketers.com/monaco"
+      ],
+      "venue_default": "Monaco",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Monaco events tickets",
+        "probe_events": 12,
+        "from": "https://theticketers.com/monaco"
+      }
+    },
+    "html-cards#principocket": {
+      "urls": [
+        "https://www.principocket.com/en/event-categories"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Monaco",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Monaco events tickets",
+        "probe_events": 108,
+        "from": "https://www.principocket.com/en/event-categories"
+      }
+    },
+    "jsonld#teufyparty": {
+      "urls": [
+        "https://teufyparty.com/en/soirees-monaco/"
+      ],
+      "venue_default": "Monaco",
+      "_auto": {
+        "adopted": "2026-12-05",
+        "via": "search:Monaco Monaco concerts parties tickets",
+        "probe_events": 5,
+        "from": "https://teufyparty.com/en/soirees-monaco/"
+      }
+    },
+    "community": {}
+  }
+}

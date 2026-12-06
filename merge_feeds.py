@@ -4,8 +4,11 @@ pushed to the `feed-data` branch) into the CI-built feeds/ tree.
 
     python merge_feeds.py <incoming_feeds_dir> <target_feeds_dir>
 
-Per market: every incoming event whose id is not already in the target feed
-is appended (ids are sha1(title|date), so cross-producer duplicates collapse).
+Per market: every incoming event that the target feed does not already hold
+is appended. Ids are sha1(title|date), but the title behind an id depends on
+which sources a producer reached (the Deduplicator keeps the longest), so a
+same-date event whose title matches fuzzily, as the Deduplicator would match
+it, also counts as already held.
 An incoming feed older than 36 hours is ignored so a stale residential run
 never resurrects events a fresh CI scrape dropped. The merged feed carries the
 newer generated_at."""
@@ -15,6 +18,9 @@ import json
 import os
 import sys
 from datetime import datetime, timedelta, timezone
+
+from comprehensive_bahamas_scraper import (SIMILARITY_THRESHOLD, normalize_title,
+                                           title_similarity)
 
 MAX_AGE = timedelta(hours=36)
 
@@ -36,6 +42,14 @@ def generated_at(feed: dict | None) -> datetime | None:
         return datetime.strptime(feed["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     except (KeyError, ValueError):
         return None
+
+
+def already_held(ev: dict, by_date: dict[str, list[str]], ids: set) -> bool:
+    if ev.get("id") in ids:
+        return True
+    norm = normalize_title(ev.get("name") or "")
+    return any(title_similarity(norm, other) >= SIMILARITY_THRESHOLD
+               for other in by_date.get(ev.get("date") or "", []))
 
 
 def main() -> int:
@@ -63,7 +77,10 @@ def main() -> int:
             tgt = dict(inc, events=[])
         tgt_events = list(tgt.get("events") or [])
         seen = {e.get("id") for e in tgt_events}
-        added = [e for e in inc_events if e.get("id") not in seen]
+        by_date: dict[str, list[str]] = {}
+        for e in tgt_events:
+            by_date.setdefault(e.get("date") or "", []).append(normalize_title(e.get("name") or ""))
+        added = [e for e in inc_events if not already_held(e, by_date, seen)]
         if not added and tgt.get("events"):
             print(f"{market}: CI feed already covers the residential feed ({len(tgt_events)} events)")
             continue

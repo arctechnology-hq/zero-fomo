@@ -101,16 +101,22 @@ def report() -> dict:
     sources: list[dict] = []
     for (market, source), hist in sorted(by_pair.items()):
         hist.sort(key=lambda r: r["generated_at"])
-        recent = hist[-BASELINE_RUNS:]
-        last = recent[-1]
-        counts = [r["events"] for r in recent]
-        baseline = statistics.median(counts[:-1]) if len(counts) > 1 else counts[0]
+        # A source missing from its market's latest run was removed (retired,
+        # pruned, edited out): its frozen history must not alert forever.
+        if hist[-1]["generated_at"] != max(by_market[market]):
+            continue
+        last = hist[-1]
         zero_streak = 0
-        for r in reversed(recent):
+        for r in reversed(hist):
             if r["events"] == 0 and r["ok"]:
                 zero_streak += 1
             else:
                 break
+        # Baseline from the runs before the current zero streak: counting the
+        # streak itself would drag the median to 0 and quietly clear "dead".
+        prior = hist[:len(hist) - max(zero_streak, 1)][-(BASELINE_RUNS - 1):]
+        baseline = statistics.median([r["events"] for r in prior]) if prior else last["events"]
+        recent = hist[-BASELINE_RUNS:]
         fail_streak = 0
         for r in reversed(recent):
             if not r["ok"]:

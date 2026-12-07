@@ -61,6 +61,8 @@ REDDIT_MAP = os.path.join(BRIDGES_DIR, "reddit_markets.json")
 TELEGRAM_MAP = os.path.join(BRIDGES_DIR, "telegram_public.json")
 
 SEARCH_TTL_DAYS = 30
+EMPTY_SEARCH_TTL_DAYS = 2
+PRUNE_AFTER_MISSES = 2       # consecutive healthy re-checks below adopt_min
 REDISCOVER_DAYS = 21          # a market is "due" again after this
 COUNTRY_RETRY_DAYS = 45       # a country that yielded nothing is retried after this
 PROBE_WINDOW_DAYS = 365
@@ -182,8 +184,23 @@ class Templates:
         return list((self.d.get("search") or {}).get("social") or [])
 
     def blocked(self, url: str) -> bool:
+        """Entries match on host-label boundaries, never as bare substrings
+        ('x.com' must not block islandtix.com): 'name.' = that name under any
+        TLD or subdomain, 'a.b' = that domain or a subdomain, 'word' = a whole
+        host label."""
         host = netloc_short(url)
-        return any(b in host for b in self.block)
+        labels = host.split(".")
+        dotted = "." + host
+        for b in self.block:
+            if b.endswith("."):
+                if dotted.find("." + b) != -1:
+                    return True
+            elif "." in b:
+                if host == b or host.endswith("." + b):
+                    return True
+            elif b in labels:
+                return True
+        return False
 
     def country_aliases(self, cc: str, country_name: str) -> list[str]:
         """Lower-case words that prove a page / venue is in this country."""
@@ -262,7 +279,10 @@ class Searcher:
         relevance-filtered and the engines are tried in order with a back-off."""
         key = query.strip().lower()
         hit = self.cache.get(key)
-        if hit and days_since(hit.get("at")) < SEARCH_TTL_DAYS:
+        # An empty result is usually an engine outage (DDG 202s, Bing
+        # timeouts), not a real "nothing": it is trusted only briefly.
+        ttl = SEARCH_TTL_DAYS if hit and hit.get("results") else EMPTY_SEARCH_TTL_DAYS
+        if hit and days_since(hit.get("at")) < ttl:
             results = [tuple(r) for r in hit.get("results") or []]
         else:
             results = []
@@ -375,6 +395,10 @@ class Prober:
                  other_countries: list[tuple[str, str]]) -> None:
         self.engine = engine
         self.market = market
+        self.last_probe_ok = False
+        # Probes read numeric dates in this market's order (05/12 = 5 Dec in
+        # Kingston, 12 May in Miami), as its daily run will.
+        S.DATE_DAYFIRST = market.dayfirst
         self.aliases = aliases
         self.postal = postal
         self.other_countries = other_countries     # (cc, lower-case name) of every other country
@@ -423,10 +447,13 @@ class Prober:
             return 0.0
         foreign = 0
         for ev in events:
+            # Whole words only, as in in_country: "Roman" is not Oman,
+            # "Indiana" is not India, "New Jersey" is not Jersey.
             blob = f"{ev.venue} {ev.country_text}".lower()
-            if any(a in blob for a in self.aliases):
+            if any(_word_count(blob, a) for a in self.aliases):
                 continue
-            if any(n in blob for c, n in self.other_countries if c != self.market.country.upper()):
+            if any(_word_count(blob, n) for c, n in self.other_countries
+                   if c != self.market.country.upper() and n):
                 foreign += 1
         return foreign / len(events)
 
@@ -548,6 +575,7 @@ class Prober:
         """Run the reader. Returns (kept_upcoming, raw_found, note). A result
         whose events mostly name another country counts as zero."""
         clean = {k: v for k, v in params.items() if not k.startswith("_")}
+        self.last_probe_ok = False
         try:
             scraper = S.build_scraper(key, self.engine, self.market, max_pages=2,
                                       fetch_details=False, detail_cap=8, params=clean)
@@ -555,6 +583,10 @@ class Prober:
         except Exception as exc:  # noqa: BLE001
             return 0, 0, f"{type(exc).__name__}: {exc}"
         self.fetched += scraper.status.pages_fetched
+        # Readers isolate their errors: an outage, 429 or timeout looks like
+        # an empty source. Only a run that fetched pages and finished ok says
+        # anything about the source itself.
+        self.last_probe_ok = bool(scraper.status.ok and scraper.status.pages_fetched)
         horizon = (datetime.now() + timedelta(days=PROBE_WINDOW_DAYS)).strftime("%Y-%m-%d")
         kept = [e for e in events if e.date and today_iso() <= e.date <= horizon]
         share = self.foreign_share(kept)
@@ -712,12 +744,25 @@ class Discovery:
                 continue
             kept, raw, note = prober.evaluate(key, params)
             summary["probed"] += 1
+            if not prober.last_probe_ok:
+                # A failed fetch proves nothing: keep it, retry next run.
+                log.info("  %-12s re-check failed (%s) -> kept", key, note)
+                continue
+            if kept < self.t.adopt_min and int(params.get("_misses") or 0) + 1 < PRUNE_AFTER_MISSES:
+                # One weak week can be a quiet calendar: prune only on a repeat.
+                params["_misses"] = int(params.get("_misses") or 0) + 1
+                existing[key] = params
+                log.info("  %-12s re-check kept=%d raw=%d -> miss %d/%d", key, kept, raw,
+                         params["_misses"], PRUNE_AFTER_MISSES)
+                continue
+            if kept >= self.t.adopt_min and params.pop("_misses", None) is not None:
+                existing[key] = params
             if kept < self.t.adopt_min:
                 log.info("  %-12s re-check kept=%d raw=%d -> pruned %s", key, kept, raw, note)
                 self.add_watch({"name": f"{market.id} {key} (pruned, {kept} upcoming)", "kind": "status",
                                 "url": str(params.get("base") or (params.get("urls") or [""])[0] or key),
                                 "alert_when_alive": False,
-                                "adopt": f"{market.id}: {key} {json.dumps({k: v for k, v in params.items() if k != '_auto'})}",
+                                "adopt": f"{market.id}: {key} {json.dumps({k: v for k, v in params.items() if not k.startswith('_')})}",
                                 "_auto": {"pruned": today_iso(), "probe_events": kept}})
                 del existing[key]
                 self.changes.append(f"PRUNE {market.id}: {key} ({kept} upcoming)")

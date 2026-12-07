@@ -73,6 +73,7 @@
 <string name="share_sending_button">Ap voye…</string>
     
 <string name="share_sent_toast">Voye bay 0 FOMO pou revizyon</string>
+<string name="share_failed_toast">Nou pa t kapab voye l bay 0 FOMO. Eseye ankò.</string>
 
     
     

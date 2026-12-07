@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.arctechnology.zerofomo.R
 import java.time.LocalDate
 import java.time.LocalTime
+import java.util.Currency
 import java.util.Locale
 
 /** Canonical domain event — the app's single vocabulary for an event,
@@ -25,6 +26,7 @@ data class Event(
     val sourceUrl: String,
     val description: String,
     val countryCode: String = "BS",
+    val timezone: String? = null,     // IANA zone of the listing; null = market default
     val isSaved: Boolean = false,
 ) {
     /** Localised country name from the ISO code, no gazetteer needed. */
@@ -35,9 +37,13 @@ data class Event(
         get() = when {
             isFree -> "Free"
             priceMin == null -> ""
-            priceMax != null && priceMax > priceMin -> "$${trim(priceMin)} – $${trim(priceMax)}"
-            else -> "$${trim(priceMin)}"
+            priceMax != null && priceMax > priceMin ->
+                "${currencySymbol}${trim(priceMin)} – ${currencySymbol}${trim(priceMax)}"
+            else -> "${currencySymbol}${trim(priceMin)}"
         }
+
+    /** Symbol of the listing country's currency: feed prices are local. */
+    val currencySymbol: String get() = currencySymbolFor(countryCode)
 
     /** @StringRes id for the one piece of natural-language text in price
      *  display ("Free"); null when this event has a real price. Migrate
@@ -57,8 +63,26 @@ data class Event(
 
     private fun trim(v: Double): String =
         if (v == v.toLong().toDouble()) v.toLong().toString()
-        else String.format(Locale.US, "%.2f", v)   // BSD prices: always dot-decimal
+        else String.format(Locale.US, "%.2f", v)   // always dot-decimal, like the feed
 }
+
+/** Plain "$" where the dollar is the everyday local currency the feed is
+ *  priced in (BSD is pegged 1:1 to USD and Bahamians write "$"); elsewhere
+ *  the locale's symbol ("£", "€", "CA$"), or the ISO code plus a space when
+ *  the locale has no distinct symbol ("JMD 2000"), so a price never reads as
+ *  US dollars when it is not. Unknown countries keep "$". */
+fun currencySymbolFor(countryCode: String): String {
+    val currency = try {
+        Currency.getInstance(Locale("", countryCode))
+    } catch (_: IllegalArgumentException) {
+        null
+    } ?: return "$"
+    if (currency.currencyCode in PLAIN_DOLLAR) return "$"
+    val symbol = currency.getSymbol(Locale.getDefault())
+    return if (symbol == currency.currencyCode) "$symbol " else symbol
+}
+
+private val PLAIN_DOLLAR = setOf("USD", "BSD")
 
 /** Mirrors the ETL pipeline's category taxonomy. UNKNOWN absorbs any new
  *  slug the feed introduces before the app is updated — never crash on data. */

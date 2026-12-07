@@ -100,6 +100,7 @@ data class EventDto(
 fun EventDto.toEntity(
     feedMarket: String? = null,
     feedCountry: String? = null,
+    feedTz: String? = null,
 ): EventEntity? {
     val localDate = try {
         LocalDate.parse(date)
@@ -130,5 +131,8 @@ fun EventDto.toEntity(
         description = description,
         countryCode = (country ?: feedCountry)?.trim()?.takeIf { it.length == 2 }?.uppercase() ?: "BS",
         market = (market ?: feedMarket)?.trim()?.ifBlank { null } ?: Market.LAUNCH_ID,
+        tz = listOf(tz, feedTz).firstNotNullOfOrNull { z ->
+            z?.trim()?.takeIf { it.isNotEmpty() && runCatching { java.time.ZoneId.of(it) }.isSuccess }
+        },
     )
 }

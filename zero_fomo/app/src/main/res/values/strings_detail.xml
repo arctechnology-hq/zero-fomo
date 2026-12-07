@@ -40,6 +40,7 @@
     <string name="share_send_button">Send</string>
     <string name="share_sending_button">Sending…</string>
     <string name="share_sent_toast">Sent to 0 FOMO for review</string>
+    <string name="share_failed_toast">Couldn\'t send this to 0 FOMO. Try again.</string>
 
     <!-- ui/calendar/CalendarExporter.kt -->
     <string name="calendar_price_prefix">Price: %1$s</string>

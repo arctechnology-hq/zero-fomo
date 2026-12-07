@@ -73,6 +73,7 @@
 <string name="share_sending_button">Enviando…</string>
     
 <string name="share_sent_toast">Enviado a 0 FOMO para revisión</string>
+<string name="share_failed_toast">No se pudo enviar a 0 FOMO. Inténtalo de nuevo.</string>
 
     
     

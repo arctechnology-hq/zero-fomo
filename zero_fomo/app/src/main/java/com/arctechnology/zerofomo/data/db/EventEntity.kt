@@ -32,6 +32,7 @@ data class EventEntity(
     val description: String,
     val countryCode: String = "BS",   // ISO 3166-1 alpha-2 (feed schema v2)
     val market: String? = null,       // e.g. "bs-nassau" (feed schema v2)
+    val tz: String? = null,           // IANA zone of the listing (DB v4)
 )
 
 @Entity(tableName = "favorites")
@@ -57,5 +58,6 @@ fun EventEntity.toDomain(isSaved: Boolean = false): Event = Event(
     sourceUrl = sourceUrl,
     description = description,
     countryCode = countryCode,
+    timezone = tz,
     isSaved = isSaved,
 )

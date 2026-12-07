@@ -73,6 +73,7 @@
 <string name="share_sending_button">Versturen…</string>
     
 <string name="share_sent_toast">Naar 0 FOMO gestuurd voor review</string>
+<string name="share_failed_toast">Kon dit niet naar 0 FOMO sturen. Probeer het opnieuw.</string>
 
     
     

@@ -22,7 +22,10 @@ import com.arctechnology.zerofomo.data.db.EventDao
 import com.arctechnology.zerofomo.data.db.toDomain
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
+import com.arctechnology.zerofomo.model.Event
+import com.arctechnology.zerofomo.ui.calendar.CalendarExporter
 import java.time.Duration
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -47,8 +50,15 @@ class ReminderWorker @AssistedInject constructor(
             PackageManager.PERMISSION_GRANTED
         ) return Result.success()   // user declined notifications; not an error
 
-        val tomorrow = LocalDate.now().plusDays(1)
-        val events = dao.favoritesOnDay(tomorrow.toEpochDay()).map { it.toDomain(true) }
+        // Dates are local to each event's own city: "tomorrow" is judged in that
+        // zone, not the phone's (a traveller in London saving a Nassau event, or
+        // a 6 PM run that is already past midnight where the event is).
+        val now = Instant.now()
+        val deviceToday = LocalDate.now()
+        val events = dao.favoritesBetween(
+            deviceToday.minusDays(1).toEpochDay(), deviceToday.plusDays(2).toEpochDay())
+            .map { it.toDomain(true) }
+            .filter { isTomorrowWhereItHappens(it, now) }
         if (events.isEmpty()) return Result.success()
 
         val nm = applicationContext.getSystemService(NotificationManager::class.java)
@@ -87,6 +97,10 @@ class ReminderWorker @AssistedInject constructor(
     companion object {
         private const val CHANNEL_ID = "event-reminders"
         private const val UNIQUE_NAME = "saved-event-reminders"
+
+        /** True when [event] falls on the day after [now] in the event's own zone. */
+        internal fun isTomorrowWhereItHappens(event: Event, now: Instant): Boolean =
+            event.date == now.atZone(CalendarExporter.zoneOf(event)).toLocalDate().plusDays(1)
 
         /** Reminders belong in the early evening, not whatever hour the app
          *  first launched — anchor the first run to the next 6 PM local. */

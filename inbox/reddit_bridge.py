@@ -221,8 +221,46 @@ def posts_via_rss(sub: str) -> list[dict]:
     return [atom_to_post(e, sub) for e in root.findall(ATOM + "entry")]
 
 
+# A post names its own image URL, so the node would fetch any address a
+# poster chose (internal services included). Images come only from Reddit's
+# and Imgur's image hosts, over https, without redirects elsewhere, and
+# no larger than the inbox accepts.
+IMAGE_HOSTS = ("i.redd.it", "preview.redd.it", "external-preview.redd.it", "i.imgur.com")
+MAX_IMAGE_BYTES = 4 * 1024 * 1024
+
+
+def image_host_ok(url: str) -> bool:
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        return False
+    host = (parts.hostname or "").lower()
+    return (parts.scheme == "https" and not parts.username and not parts.port
+            and host in IMAGE_HOSTS)
+
+
+class _SameHostsRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not image_host_ok(newurl):
+            raise urllib.error.HTTPError(newurl, code, "redirect off the image hosts", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_image_opener = urllib.request.build_opener(_SameHostsRedirect)
+
+
 def fetch(url: str) -> bytes:
-    return _http(url, timeout=60)
+    if not image_host_ok(url):
+        raise ValueError(f"image host not allowed: {urllib.parse.urlsplit(url).hostname}")
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with _image_opener.open(req, timeout=60) as r:
+        ctype = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        if ctype not in IMAGE_EXT.values():
+            raise ValueError(f"not an image ({ctype or 'no type'})")
+        blob = r.read(MAX_IMAGE_BYTES + 1)
+    if len(blob) > MAX_IMAGE_BYTES:
+        raise ValueError("image too large")
+    return blob
 
 
 # ------------------------------------------------------------------ mapping
@@ -270,16 +308,15 @@ def image_of(post: dict) -> tuple[str, str] | None:
     """(url, mime) for an image post, else None. Galleries take the first item."""
     url = post.get("url_overridden_by_dest") or post.get("url") or ""
     ext = os.path.splitext(urllib.parse.urlparse(url).path)[1].lower()
-    if post.get("post_hint") == "image" and ext in IMAGE_EXT:
-        return url, IMAGE_EXT[ext]
-    if ext in IMAGE_EXT and "i.redd.it" in url:
+    if ext in IMAGE_EXT and image_host_ok(url) and (
+            post.get("post_hint") == "image" or urllib.parse.urlsplit(url).hostname == "i.redd.it"):
         return url, IMAGE_EXT[ext]
     media = post.get("media_metadata") or {}
     for item in media.values():
-        src = (item.get("s") or {}).get("u") or ""
+        src = html.unescape((item.get("s") or {}).get("u") or "")
         mime = item.get("m") or ""
-        if src and mime in IMAGE_EXT.values():
-            return html.unescape(src), mime
+        if src and mime in IMAGE_EXT.values() and image_host_ok(src):
+            return src, mime
     return None
 
 

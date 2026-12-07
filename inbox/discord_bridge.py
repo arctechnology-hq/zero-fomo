@@ -87,9 +87,21 @@ def discord_get(path: str, params: dict | None = None):
     raise RuntimeError(f"rate limited too long on {path}")
 
 
+CDN_HOSTS = ("cdn.discordapp.com", "media.discordapp.net")
+MAX_IMAGE_BYTES = 4 * 1024 * 1024
+
+
 def fetch(url: str) -> bytes:
+    """Attachment bytes, from Discord's CDN only (as the Reddit bridge does
+    for its image hosts), capped at what the inbox accepts."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme != "https" or (parts.hostname or "").lower() not in CDN_HOSTS:
+        raise ValueError(f"attachment host not allowed: {parts.hostname}")
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
-        return r.read()
+        blob = r.read(MAX_IMAGE_BYTES + 1)
+    if len(blob) > MAX_IMAGE_BYTES:
+        raise ValueError("attachment too large")
+    return blob
 
 
 def submit(market: str, kind: str, device: str, text: str = "", url: str = "",

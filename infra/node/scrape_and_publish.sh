@@ -15,6 +15,7 @@
 #      (a patch against main) are packed into $EXPORT, which inbox/server.py
 #      serves at GET /export.tgz. The Pages workflow downloads it, merges the
 #      feeds per market (merge_feeds.py) and commits the discovery patch.
+#      Approved community events travel too (approved/<market>.json).
 #
 # The node holds no GitHub credential: it only reads the public repository.
 # (The organisation has deploy keys disabled, so nothing here pushes.)
@@ -141,6 +142,12 @@ if [ "$NO_EXPORT" -eq 0 ]; then
     mkdir -p "$stage/feeds/$id" && cp "$d/events.json" "$stage/feeds/$id/events.json" && n=$((n + 1))
   done
   [ "$n" -gt 0 ] || { rm -rf "$stage"; fail "no market feeds to export"; }
+  # Approved community events, so the workflow's own scrape lists them too
+  # (community_carry.py restore); before this they reached the feed only
+  # through the node's feeds and dropped out whenever the node was down.
+  if ls inbox/approved/*.json >/dev/null 2>&1; then
+    mkdir -p "$stage/approved" && cp inbox/approved/*.json "$stage/approved/"
+  fi
   # shellcheck disable=SC2086
   git add -A -- $DISCOVERY_PATHS
   # shellcheck disable=SC2086

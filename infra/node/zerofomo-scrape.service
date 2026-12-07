@@ -14,3 +14,27 @@ EnvironmentFile=-/etc/zerofomo-scrape.env
 ExecStart=/usr/bin/bash /opt/zerofomo/repo/infra/node/scrape_and_publish.sh
 TimeoutStartSec=5h
 Nice=10
+
+# Sandbox. The run executes code from main and parses pages from the open
+# web while holding the API keys: it may write only its own folders, gains
+# no privileges and cannot touch the kernel, other users' files or /etc.
+# Tested on fie-worker-2 (7 Dec 2026): headless Chromium (Playwright), git,
+# temp files and outbound https all work under exactly these settings.
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/zerofomo /var/lib/zerofomo-inbox
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+UMask=0027
+MemoryMax=4G

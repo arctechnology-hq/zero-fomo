@@ -87,6 +87,12 @@ interface EventDao {
            WHERE e.epochDay = :day""")
     suspend fun favoritesOnDay(day: Long): List<EventEntity>
 
+    @Query(
+        """SELECT e.* FROM events e
+           INNER JOIN favorites f ON e.id = f.eventId
+           WHERE e.epochDay BETWEEN :fromDay AND :toDay""")
+    suspend fun favoritesBetween(fromDay: Long, toDay: Long): List<EventEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun addFavorite(favorite: FavoriteEntity)
 

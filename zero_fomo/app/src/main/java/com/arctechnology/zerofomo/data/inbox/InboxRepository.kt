@@ -123,8 +123,12 @@ class InboxRepository @Inject constructor(
                 throw e
             } catch (e: retrofit2.HttpException) {
                 // Only a rejection of the payload itself is final. 404/5xx mean
-                // the inbox is not (yet) reachable behind the host: keep trying.
-                if (e.code() in PERMANENT_HTTP || s.attempts + 1 >= MAX_ATTEMPTS) {
+                // the inbox is not (yet) reachable behind the host, and 401/403
+                // mean the server's token or edge rules changed (an app update
+                // or a server fix brings it back): keep trying, with the
+                // worker's backoff, until MAX_ATTEMPTS.
+                val cap = if (e.code() in AUTH_HTTP) MAX_AUTH_ATTEMPTS else MAX_ATTEMPTS
+                if (e.code() in PERMANENT_HTTP || s.attempts + 1 >= cap) {
                     dao.update(s.id, SubmissionEntity.FAILED, s.attempts + 1, null,
                         context.getString(R.string.error_http_format, e.code()))
                     image?.delete()
@@ -175,6 +179,10 @@ class InboxRepository @Inject constructor(
         const val KEY_DEVICE = "inbox_device_id"
         const val MAX_PX = 1600
         const val MAX_ATTEMPTS = 8
-        val PERMANENT_HTTP = setOf(400, 401, 403, 413, 415, 422)
+        val PERMANENT_HTTP = setOf(400, 413, 415, 422)
+        // Token / edge rejections: retried longer (the backoff tops out at
+        // WorkManager's 5 h, so about two days) before the share is parked.
+        val AUTH_HTTP = setOf(401, 403)
+        const val MAX_AUTH_ATTEMPTS = 20
     }
 }

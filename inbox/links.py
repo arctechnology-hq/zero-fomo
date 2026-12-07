@@ -54,6 +54,44 @@ def forwarded_hosts(submission: dict) -> set[str]:
     return {h for h in (_host(u) for u in urls) if h}
 
 
+# Ticketing platforms: a link there is a way to pay.
+TICKET_HOSTS = (
+    "ticketmaster.com", "seatgeek.com", "eventbrite.com", "tikkets.com",
+    "caribtix.com", "islandetickets.com", "ticketpal.com", "ticketsplus.net",
+    "dice.fm", "axs.com", "trinijunglejuice.com",
+)
+
+_FREE_RX = re.compile(r"\b(free|gratis|gratuit[oae]?|kostenlos|grátis|no cover|free entry|"
+                      r"entrada libre|entrée libre|besplatn[oa])\b", re.I)
+_MONEY_RX = re.compile(
+    r"(?:[$€£¥₹]|\b(?:usd|bsd|bds|jmd|ttd|xcd|eur|gbp|cad|kyd|bmd|awg|ang|dop|htg|"
+    r"mxn|brl|cop|pen|clp|ars|uyu|pyg|gtq|bzd|hrk|dkk|nok|sek|chf)\b|\b[a-z]{1,3}\$)"
+    r"\s?[1-9]|\b[1-9]\d*(?:[.,]\d{2})?\s?(?:usd|bsd|eur|gbp|dollars?|euros?)\b", re.I)
+_PAY_RX = re.compile(r"\b(tickets?|admission|entry fee|cover charge|buy now|pay(?:ment)?|"
+                     r"pre-?sale|early bird|vip table|boletos?|entradas?|billets?|ingressos?)\b", re.I)
+
+
+def is_paid(event: dict, submission: dict | None = None) -> bool:
+    """Whether the event costs money, judged on both the model's fields and
+    the forwarded text (a model can write "free" for "$20 at the door").
+    Free events get lighter auto-approval (review.py); paid ones, where a
+    reader may hand over money through the link, keep the strict path."""
+    price = str(event.get("price") or "")
+    if re.search(r"[1-9]", price):          # "$25", "BSD 10-20"; "$0.00" is free
+        return True
+    host = _host(str(event.get("source_url") or ""))
+    if host and any(_matches(host, t) for t in TICKET_HOSTS):
+        return True
+    text = " ".join(str(x or "") for x in (
+        event.get("description"), event.get("name"),
+        (submission or {}).get("text")))
+    if _MONEY_RX.search(text):
+        return True
+    if _PAY_RX.search(text) and not _FREE_RX.search(price + " " + text):
+        return True
+    return False
+
+
 def safe_source_url(url: str, submission: dict) -> str:
     """The link if it may be published, else ""."""
     url = str(url or "").strip()[:500]

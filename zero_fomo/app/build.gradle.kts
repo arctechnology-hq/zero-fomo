@@ -15,8 +15,11 @@ android {
         applicationId = "com.arctechnology.zerofomo"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "0.10.2"
+        // Tagged releases take both from CI (android-ci.yml: the code from the
+        // run number, the name from the tag), so a release can never reuse a
+        // code Play already holds. Local builds fall back to the last shipped pair.
+        versionCode = System.getenv("ZEROFOMO_VERSION_CODE")?.toIntOrNull() ?: 15
+        versionName = System.getenv("ZEROFOMO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.10.2"
 
         // Live feed: GitHub Pages (arctechnology-hq/zero-fomo) on the custom domain 0fomo.app,
         // republished every 6 hours by
@@ -73,6 +76,12 @@ android {
     androidResources {
         localeFilters += listOf("en", "es", "fr", "pt", "ht", "nl")
     }
+}
+
+// Room writes each schema version to app/schemas/ (committed): the record of
+// what every installed database looks like, checked by CI on every change.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {

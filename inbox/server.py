@@ -115,14 +115,21 @@ class Handler(BaseHTTPRequestHandler):
     timeout = 30          # a client trickling its body cannot hold a thread for hours
 
     def _client_ip(self) -> str:
-        """The caller's address. Behind the local Apache proxy that is the last
-        X-Forwarded-For entry (Apache appends the real peer); a local caller
-        with no forwarding header is a bridge on this node ("" = local)."""
+        """The caller's address. inbox.0fomo.app is proxied by Cloudflare and
+        then the local Apache, so Apache's peer (the last X-Forwarded-For
+        entry) is a Cloudflare edge shared by many users: Cloudflare's
+        CF-Connecting-IP names the real client. A caller reaching Apache
+        directly could forge that header, which only moves it between per-IP
+        buckets; the public hourly total still holds. A local caller with no
+        forwarding header is a bridge on this node ("" = local)."""
         peer = self.client_address[0]
+        if peer not in ("127.0.0.1", "::1"):
+            return peer
+        cf = self.headers.get("CF-Connecting-IP", "").strip()
+        if cf:
+            return cf
         fwd = self.headers.get("X-Forwarded-For", "")
-        if peer in ("127.0.0.1", "::1"):
-            return fwd.split(",")[-1].strip() if fwd else ""
-        return peer
+        return fwd.split(",")[-1].strip() if fwd else ""
 
     def log_message(self, fmt, *args):  # quieter default log line
         sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))

@@ -3,25 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>0 FOMO</title>
+<title>0 FOMO: Local Events for Android</title>
+<meta name="description" content="Everything happening near you, before it sells out. Concerts, parties, festivals, regattas and community events in one feed. On Google Play for Android.">
+<link rel="canonical" href="https://0fomo.app/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%230B0F14'/%3E%3Cpath d='M62.90,33.02 A50,50 0 1 0 112.14,118.30' fill='none' stroke='%23C8FF2E' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M97.10,33.02 A50,50 0 1 1 47.86,118.30' fill='none' stroke='%2319D3C5' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M58.8,58.8 L101.2,101.2' fill='none' stroke='%23F5F4EF' stroke-width='16' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="theme-color" content="#0B0F14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="0 FOMO">
+<meta property="og:title" content="0 FOMO: Local Events">
+<meta property="og:description" content="Everything happening near you, before it sells out. On Google Play for Android.">
+<meta property="og:url" content="https://0fomo.app/">
+<meta property="og:image" content="https://0fomo.app/img/og-1024x500.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"0 FOMO: Local Events","operatingSystem":"Android","applicationCategory":"LifestyleApplication","url":"https://0fomo.app/","installUrl":"https://play.google.com/store/apps/details?id=com.arctechnology.zerofomo","offers":{"@type":"Offer","price":"1.99","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ARC Technology","url":"https://arctechnologyhq.com"}}
+</script>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0B0F14; color: #F5F4EF; font: 17px/1.5 Inter, "Helvetica Neue", Arial, sans-serif; padding: 24px; box-sizing: border-box; }
-  main { text-align: center; max-width: 34ch; }
-  h1 { font-size: 40px; margin: 18px 0 6px; letter-spacing: -0.01em; }
-  p { margin: 0 0 18px; color: #C3C8CE; }
-  a { color: #19D3C5; }
+  :root { --ground: #0B0F14; --paper: #F5F4EF; --muted: #C3C8CE; --volt: #C8FF2E; --aqua: #19D3C5; --line: #222A33; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--paper); font: 17px/1.55 Inter, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--aqua); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header.hero { text-align: center; padding: 64px 0 40px; }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin: 18px 0 10px; letter-spacing: -0.02em; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 36ch; margin: 0 auto 28px; }
+  .play { display: inline-block; line-height: 0; }
+  .play img { height: 72px; width: auto; }
+  .price { color: var(--muted); font-size: 15px; margin: 8px 0 0; }
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 24px 0 56px; }
+  .shots img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); display: block; }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 20px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 32px; }
+  .grid h3 { font-size: 17px; margin: 0 0 4px; color: var(--volt); }
+  .grid p { margin: 0; color: var(--muted); font-size: 16px; }
+  ul.where { margin: 0; padding-left: 20px; color: var(--muted); }
+  ul.where li { margin: 0 0 6px; }
+  ul.where strong { color: var(--paper); font-weight: 600; }
+  .note { color: var(--muted); font-size: 16px; margin: 14px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 15px; }
+  footer p { margin: 0 0 6px; }
+  @media (max-width: 760px) {
+    .shots { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+    header.hero { padding-top: 44px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="120" height="120" aria-label="0 FOMO">
-    <path d="M62.90,33.02 A50,50 0 1 0 112.14,118.30" fill="none" stroke="#C8FF2E" stroke-width="16" stroke-linecap="round"/>
-    <path d="M97.10,33.02 A50,50 0 1 1 47.86,118.30" fill="none" stroke="#19D3C5" stroke-width="16" stroke-linecap="round"/>
-    <path d="M58.8,58.8 L101.2,101.2" fill="none" stroke="#F5F4EF" stroke-width="16" stroke-linecap="round"/>
-  </svg>
-  <h1>0 FOMO</h1>
-  <p>Everything happening near you, before it sells out. Android app coming to Google Play.</p>
-  <p><a href="privacy.html">Privacy policy</a> · <a href="https://arctechnologyhq.com">ARC Technology</a></p>
-</main>
+<div class="wrap">
+  <header class="hero">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="104" height="104" role="img" aria-label="0 FOMO logo">
+      <path d="M62.90,33.02 A50,50 0 1 0 112.14,118.30" fill="none" stroke="#C8FF2E" stroke-width="16" stroke-linecap="round"/>
+      <path d="M97.10,33.02 A50,50 0 1 1 47.86,118.30" fill="none" stroke="#19D3C5" stroke-width="16" stroke-linecap="round"/>
+      <path d="M58.8,58.8 L101.2,101.2" fill="none" stroke="#F5F4EF" stroke-width="16" stroke-linecap="round"/>
+    </svg>
+    <h1>0 FOMO</h1>
+    <p class="lede">Everything happening near you, before it sells out.</p>
+    <a class="play" href="https://play.google.com/store/apps/details?id=com.arctechnology.zerofomo">
+      <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="242" height="72">
+    </a>
+    <p class="price">Android · US$1.99, one-time · No ads, no account</p>
+  </header>
+
+  <div class="shots">
+    <img src="img/01-feed.webp" width="540" height="1170" alt="The 0 FOMO feed showing upcoming events in Nassau">
+    <img src="img/02-detail.webp" width="540" height="1170" alt="An event page with date, venue, directions and tickets" loading="lazy">
+    <img src="img/03-weekend.webp" width="540" height="1170" alt="The feed filtered to this weekend" loading="lazy">
+    <img src="img/04-saved.webp" width="540" height="1170" alt="Saved events with reminders" loading="lazy">
+  </div>
+
+  <section>
+    <h2>Everything that's on, in one feed</h2>
+    <div class="grid">
+      <div><h3>Every source, once</h3><p>Ticket sites, venues, tourism calendars, promoters and community pages in one list, refreshed every few hours, with repeats removed.</p></div>
+      <div><h3>Filters that matter</h3><p>Tonight, this weekend, the next 30 days. Near you, by island or city, by region, by category or keyword.</p></div>
+      <div><h3>Save and get reminded</h3><p>Keep the events you care about and get a reminder before they start. Add any event to your calendar.</p></div>
+      <div><h3>Tickets in one tap</h3><p>Go straight to the ticket page, get directions to the venue, or share the event with a friend.</p></div>
+      <div><h3>Send us what we missed</h3><p>Seen a flyer or a post about an event? Share it to 0 FOMO from any app and it goes to our review queue.</p></div>
+      <div><h3>Works offline</h3><p>The feed is kept on your phone, so it still opens on the road or with no signal.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where it works</h2>
+    <ul class="where">
+      <li><strong>The Bahamas:</strong> Nassau and Paradise Island, Grand Bahama, Abaco, Eleuthera and Harbour Island, Exuma, Bimini.</li>
+      <li><strong>The Caribbean:</strong> Jamaica, Trinidad and Tobago, Barbados, Puerto Rico, Cayman, Bermuda, Turks and Caicos, the Virgin Islands, the Dominican Republic, Curaçao and more.</li>
+      <li><strong>Florida and the Southeast:</strong> Miami, Fort Lauderdale, Orlando, Atlanta.</li>
+      <li><strong>Mexico and Central America:</strong> Mexico City, San José, Panama City, San Salvador and more.</li>
+    </ul>
+    <p class="note">New cities open as we find sources. If your area is quiet, the app widens to the nearest city or region on its own. The app is in English, Spanish, French, Portuguese, Haitian Creole and Dutch. It is sold on Google Play in The Bahamas and the United States.</p>
+  </section>
+
+  <section>
+    <h2>What you don't give up</h2>
+    <div class="grid">
+      <div><h3>No account</h3><p>No sign-up and no sign-in. Open it and go.</p></div>
+      <div><h3>Approximate location only</h3><p>Pick your city yourself, or let the app use a rough city-level position that never leaves your phone.</p></div>
+      <div><h3>No ads, no tracking</h3><p>No ad networks, no analytics, no data sold. Read the <a href="privacy.html">privacy policy</a>.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built in Nassau by <a href="https://arctechnologyhq.com">ARC Technology</a>. Something missing, or need help? <a href="mailto:info@arctechnologyhq.com">info@arctechnologyhq.com</a></p>
+    <p><a href="privacy.html">Privacy policy</a> · Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </footer>
+</div>
 </body>
 </html>

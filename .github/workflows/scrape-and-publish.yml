@@ -139,6 +139,7 @@ jobs:
           cp -r feeds _site/feeds
           cp site/privacy.html _site/privacy.html
           cp site/index.html _site/index.html
+          cp -r site/img _site/img
           cp site/assetlinks.json _site/.well-known/assetlinks.json
           python community_carry.py publish _site   # next run's fallback
           touch _site/.nojekyll

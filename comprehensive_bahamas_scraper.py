@@ -150,8 +150,15 @@ class Market:
     radius_km: int = 50
     currency: str = "USD"
     island_filter: bool = False   # Bahamas-only New Providence verdicting
+    date_order: str = ""          # "dmy" | "mdy"; "" = by country
     min_events: int = 0           # dead-man floor for this market
     sources: dict = field(default_factory=dict)   # {source_key: params}
+
+    @property
+    def dayfirst(self) -> bool:
+        if self.date_order in ("dmy", "mdy"):
+            return self.date_order == "dmy"
+        return self.country.upper() not in MONTH_FIRST_COUNTRIES
 
     @property
     def feed_dir(self) -> str:
@@ -180,6 +187,7 @@ def load_market(market_id: str) -> Market:
         lat=float(d["lat"]), lng=float(d["lng"]),
         radius_km=int(d.get("radius_km", 50)), currency=d.get("currency", "USD"),
         island_filter=bool(d.get("island_filter", False)),
+        date_order=str(d.get("date_order") or "").lower(),
         min_events=int(d.get("min_events", 0)),
         sources=dict(d.get("sources") or {}),
     )
@@ -374,6 +382,17 @@ class SourceStatus:
 # REQUEST ENGINEERING
 # =============================================================================
 
+class _CappedRetry(Retry):
+    """Honour Retry-After, but never sleep longer than MAX_RETRY_AFTER: a
+    WordPress site in maintenance (503, Retry-After: 600) or a 429 asking for
+    an hour would otherwise stall the whole run on one URL."""
+    MAX_RETRY_AFTER = 30.0
+
+    def get_retry_after(self, response):
+        after = super().get_retry_after(response)
+        return None if after is None else min(after, self.MAX_RETRY_AFTER)
+
+
 class RequestEngine:
     """
     Polite, ban-resistant HTTP layer.
@@ -390,7 +409,7 @@ class RequestEngine:
         self._last_hit: dict[str, float] = {}
 
         self.session = requests.Session()
-        retry = Retry(
+        retry = _CappedRetry(
             total=3,
             connect=3,
             read=2,
@@ -510,6 +529,16 @@ def strip_html(value: Optional[str]) -> str:
     return re.sub(r"\s*\n\s*", "\n", text).strip()
 
 
+# Countries whose sites write numeric dates month first; everywhere else is
+# day first. A market file can override with "date_order": "dmy" | "mdy".
+MONTH_FIRST_COUNTRIES = {"US", "BS", "PR", "VI", "GU", "AS", "MP", "UM",
+                         "FM", "MH", "PW", "PH"}
+
+# Set per run from the market (run_pipeline, discovery); False = month first,
+# the launch market's convention.
+DATE_DAYFIRST = False
+
+
 def parse_date_iso(text: str) -> tuple[str, str]:
     """Extract the FIRST date in free text. Returns (iso_date, raw_match)."""
     if not text:
@@ -523,7 +552,9 @@ def parse_date_iso(text: str) -> tuple[str, str]:
                 return dt.strftime("%Y-%m-%d"), raw
         except (ValueError, OverflowError):
             pass
-    # Numeric fallbacks: 2026-07-04, 2026-08-15T12:00:00, 07/04/2026 (US order).
+    # Numeric fallbacks: 2026-07-04, 2026-08-15T12:00:00, and N/N/YYYY in the
+    # current market's order (DATE_DAYFIRST: 05/12/2026 is 5 December in
+    # Kingston or London, 12 May in Miami or Nassau).
     # NOTE: no trailing \b — ISO datetimes continue with 'T', a word char.
     m2 = re.search(r"\b(20\d{2})-(\d{1,2})-(\d{1,2})", text)
     if m2:
@@ -534,8 +565,12 @@ def parse_date_iso(text: str) -> tuple[str, str]:
             pass
     m3 = re.search(r"\b(\d{1,2})/(\d{1,2})/(20\d{2})\b", text)
     if m3:
+        a, b = int(m3.group(1)), int(m3.group(2))
+        # A part above 12 settles the order; otherwise the market's convention.
+        dayfirst = a > 12 or (b <= 12 and DATE_DAYFIRST)
+        day, month = (a, b) if dayfirst else (b, a)
         try:
-            dt = datetime(int(m3.group(3)), int(m3.group(1)), int(m3.group(2)))
+            dt = datetime(int(m3.group(3)), month, day)
             return dt.strftime("%Y-%m-%d"), m3.group(0)
         except ValueError:
             pass
@@ -2302,7 +2337,15 @@ def keep_for_market(ev: Event, market: Market, params: dict,
     coordinates fall inside the market radius (x1.5 slack), or — without
     coordinates — when the market file's `countries` / `cities` substrings
     match the record's country / city / venue text; `exclude_title` is a
-    regex that drops records by name. No filters = keep."""
+    regex that drops records by name. No filters = keep. The exclusions run
+    first: they hold for geolocated records too."""
+    exclude = [str(c).lower() for c in (params.get("exclude") or [])]
+    blob = f"{country_text} {city_text} {ev.venue} {ev.country_text}".lower()
+    if exclude and any(c in blob for c in exclude):
+        return False        # "Trinidad and Tobago" must not drag Tobago into Port of Spain
+    title_rx = params.get("exclude_title")
+    if title_rx and re.search(str(title_rx), ev.name or "", re.I):
+        return False        # an organisation's internal calendar (Rotary committee meetings) is not a listing
     if ev.lat is not None and ev.lng is not None and market is not None:
         try:
             return _haversine_km(float(ev.lat), float(ev.lng),
@@ -2311,8 +2354,6 @@ def keep_for_market(ev: Event, market: Market, params: dict,
             pass
     countries = [str(c).lower() for c in (params.get("countries") or [])]
     cities = [str(c).lower() for c in (params.get("cities") or [])]
-    exclude = [str(c).lower() for c in (params.get("exclude") or [])]
-    blob = f"{country_text} {city_text} {ev.venue} {ev.country_text}".lower()
     # A source that states the country as an ISO code ("CA", "BM") is matched
     # on the code alone — two letters must never be substring-matched.
     code_ok = (market is not None and ev.country_text.strip().lower() == market.country.lower())
@@ -2320,11 +2361,6 @@ def keep_for_market(ev: Event, market: Market, params: dict,
         return False
     if cities and not any(c in blob for c in cities):
         return False
-    if exclude and any(c in blob for c in exclude):
-        return False        # "Trinidad and Tobago" must not drag Tobago into Port of Spain
-    title_rx = params.get("exclude_title")
-    if title_rx and re.search(str(title_rx), ev.name or "", re.I):
-        return False        # an organisation's internal calendar (Rotary committee meetings) is not a listing
     return True
 
 
@@ -4405,7 +4441,7 @@ def write_run_status(out_dir: str, market: "Optional[Market]", wanted: list[str]
 
 
 def run_pipeline(args: argparse.Namespace) -> int:
-    global FEED_COUNTRY, FEED_MARKET, FEED_TZ
+    global FEED_COUNTRY, FEED_MARKET, FEED_TZ, DATE_DAYFIRST
     here = os.path.dirname(os.path.abspath(__file__))
     engine = RequestEngine(base_delay=args.delay)
 
@@ -4421,6 +4457,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
                       args.market, ", ".join(list_markets()) or "(none)")
             return 2
         FEED_COUNTRY, FEED_MARKET, FEED_TZ = market.country, market.id, market.tz
+        DATE_DAYFIRST = market.dayfirst
         out_dir = os.path.join(here, market.feed_dir)
         output_basename = "events"
         min_events = args.min_events if args.min_events is not None else market.min_events

@@ -2,13 +2,48 @@ package com.arctechnology.zerofomo.data.db
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [EventEntity::class, FavoriteEntity::class, SubmissionEntity::class],
-    version = 3,   // v2: countryCode + market; v3: submissions (cache DB, destructive migration is fine)
+    // v2: countryCode + market; v3: submissions; v4: events.tz.
+    // favorites and submissions are user data: every bump needs a Migration
+    // in [ZeroFomoDatabase.MIGRATIONS], never a destructive fallback.
+    version = 4,
     exportSchema = true,
 )
 abstract class ZeroFomoDatabase : RoomDatabase() {
     abstract fun eventDao(): EventDao
     abstract fun submissionDao(): SubmissionDao
+
+    companion object {
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `events` ADD COLUMN `countryCode` TEXT NOT NULL DEFAULT 'BS'")
+                db.execSQL("ALTER TABLE `events` ADD COLUMN `market` TEXT")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_events_countryCode` ON `events` (`countryCode`)")
+            }
+        }
+
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `submissions` (`id` TEXT NOT NULL, " +
+                        "`market` TEXT NOT NULL, `kind` TEXT NOT NULL, `text` TEXT NOT NULL, " +
+                        "`url` TEXT NOT NULL, `imagePath` TEXT, `sourceHint` TEXT NOT NULL, " +
+                        "`createdAtEpochMs` INTEGER NOT NULL, `status` TEXT NOT NULL, " +
+                        "`attempts` INTEGER NOT NULL, `remoteId` TEXT, `error` TEXT, " +
+                        "PRIMARY KEY(`id`))")
+            }
+        }
+
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `events` ADD COLUMN `tz` TEXT")
+            }
+        }
+
+        val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+    }
 }

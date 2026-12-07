@@ -172,6 +172,10 @@ class FeedViewModel @Inject constructor(
             else -> ul?.takeIf { it.country.code != "BS" }?.place?.let { it.lat to it.lng }
         }
 
+    // Declared before init: init starts a refresh, and a later initializer
+    // would reset this to null over the running job.
+    private var refreshJob: Job? = null
+
     init {
         refreshIfStale()   // sync on open only when cache is stale
         viewModelScope.launch { countries.value = gazetteer.countries() }
@@ -183,16 +187,21 @@ class FeedViewModel @Inject constructor(
                 nearbyPlaces.value = gazetteer.placesIn(ul.country.code, limit = 8)
                 userRegion.value = gazetteer.regionOf(ul.country.code)
                 if (!locationPinned.value) filters.update { it.copy(location = defaultFilterFor(ul)) }
-                // A new city may map to different market feeds: sync them.
+                // A new city may map to different market feeds: sync them. A
+                // sync already running may have picked its markets before
+                // this location arrived, so let it land and check again.
+                refreshJob?.join()
                 if (repository.needsResyncFor(ul.place?.lat, ul.place?.lng)) refresh()
             }
         }
         viewModelScope.launch {
             // Silent improvements that need no permission prompt: network
             // country while nothing better is known, a coarse fix if the
-            // permission was already granted earlier.
+            // permission was already granted earlier. Both wait for the stored
+            // location: before it is restored a MANUAL pick looks like "none".
+            locationStore.restored()
             device.networkCountryCode()?.let { locationStore.suggestCountry(it) }
-            if (device.hasPermission() && !locationStore.isManual) locate(quiet = true)
+            if (device.hasPermission() && !locationStore.isManual()) locate(quiet = true)
         }
         watchDensity()
     }
@@ -401,8 +410,12 @@ class FeedViewModel @Inject constructor(
         viewModelScope.launch { repository.toggleFavorite(event) }
     }
 
+    /** One sync at a time: init, the resume check and the location collector
+     *  all fire on a cold start, and overlapping runs would race on the same
+     *  tables and clear [isRefreshing] while another is still writing. */
     fun refresh() {
-        viewModelScope.launch {
+        if (refreshJob?.isActive == true) return
+        refreshJob = viewModelScope.launch {
             isRefreshing.value = true
             syncError.value = null
             try {

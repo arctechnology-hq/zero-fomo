@@ -16,6 +16,7 @@ class CalendarExporterTest {
         timeEnd: LocalTime? = null,
         name: String = "Junkanoo Rush",
         venue: String = "Bay Street",
+        timezone: String? = null,
     ) = Event(
         id = "abc123", name = name,
         date = LocalDate.of(2026, 7, 26),
@@ -24,12 +25,19 @@ class CalendarExporterTest {
         priceMin = null, priceMax = null, isFree = false,
         category = EventCategory.CULTURE_HERITAGE,
         sourceUrl = "https://example.com/tix", description = "Big time",
+        timezone = timezone,
     )
 
     @Test fun `timed event renders Nassau time as UTC`() {
         // July = EDT (UTC-4): 20:00 Nassau on the 26th is 00:00Z on the 27th.
         val ics = CalendarExporter.buildIcs(event())
         assertTrue(ics.contains("DTSTART:20260727T000000Z"))
+    }
+
+    @Test fun `timed event uses its own zone when the feed gives one`() {
+        // July = BST (UTC+1): 20:00 London is 19:00Z the same day, not Nassau time.
+        val ics = CalendarExporter.buildIcs(event(timezone = "Europe/London"))
+        assertTrue(ics.contains("DTSTART:20260726T190000Z"))
     }
 
     @Test fun `missing end time defaults to three hours`() {

@@ -26,6 +26,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
@@ -56,6 +58,8 @@ class EventRepository @Inject constructor(
     /** Names of saved events that left the feed and were purged — sticky
      *  across restarts until the user dismisses the Saved-tab notice. */
     val purgedSavedNames: StateFlow<List<String>> = _purgedSavedNames.asStateFlow()
+
+    private val refreshLock = Mutex()
 
     private val manifestJson = Json { ignoreUnknownKeys = true; coerceInputValues = true }
 
@@ -96,13 +100,16 @@ class EventRepository @Inject constructor(
     }
 
     /** Bahamas rows are island-tagged and rarely carry coordinates, so a box
-     *  that touches an island matches that island's tag (the island stands in
-     *  for the missing lat/lng); anywhere else it is a plain range query. */
+     *  that touches an island also matches that island's tag (the island
+     *  stands in for the missing lat/lng). Rows with coordinates inside the
+     *  box always match too, so a Florida or Turks & Caicos circle that grazes
+     *  an island keeps its own events. */
     private fun byBox(box: BoundingBox, from: Long, to: Long): Flow<List<EventEntity>> {
         val islands = BahamianIsland.entries
             .filter { it.bounds.intersects(box) }
             .map { it.name }
-        return if (islands.isNotEmpty()) dao.byIslands(islands, from, to)
+        return if (islands.isNotEmpty())
+            dao.byIslandsOrBounds(islands, box.minLat, box.maxLat, box.minLng, box.maxLng, from, to)
         else dao.byBounds(box.minLat, box.maxLat, box.minLng, box.maxLng, from, to)
     }
 
@@ -120,8 +127,14 @@ class EventRepository @Inject constructor(
     }
 
     /** Market ids synced by the last successful refresh (for change detection). */
-    private val syncedMarkets: Set<String>
-        get() = prefs.getString(KEY_SYNCED_MARKETS, "")!!.split(',').filter { it.isNotBlank() }.toSet()
+    private val syncedMarketList: List<String>
+        get() = prefs.getString(KEY_SYNCED_MARKETS, "")!!.split(',').filter { it.isNotBlank() }
+
+    private val syncedMarkets: Set<String> get() = syncedMarketList.toSet()
+
+    /** The nearest market the last sync covered (selection order is nearest
+     *  first); null before the first sync. Tags "Share to 0 FOMO" posts. */
+    fun primarySyncedMarket(): String? = syncedMarketList.firstOrNull()
 
     // ── Manifest ────────────────────────────────────────────────────────────
 
@@ -160,39 +173,58 @@ class EventRepository @Inject constructor(
 
     /**
      * Pull the feeds for the markets nearest the user and replace those
-     * markets' rows. Throws on network failure; callers decide whether that
-     * is a toast or a silent retry. Falls back to the legacy single feed when
-     * the manifest is unreachable, so an old host layout still works.
+     * markets' rows. One market that fails is skipped and the rest still
+     * land; only when every market fails does this throw, and callers decide
+     * whether that is a toast or a silent retry. Falls back to the legacy
+     * single feed when the manifest is unreachable, so an old host layout
+     * still works. Serialised: the UI and the sync worker never sync at once.
      */
-    suspend fun refresh() {
+    suspend fun refresh() = refreshLock.withLock { refreshLocked() }
+
+    private suspend fun refreshLocked() {
         val manifest = loadMarkets()
         if (manifest.isEmpty()) { refreshLegacy(); return }
 
-        val place = locationStore.state.value?.place
+        // Await the stored location: in a fresh (worker) process it is still
+        // loading, and a null place would select only the launch market.
+        val place = locationStore.restored().place
         val selected = MarketSelector.select(manifest, place?.lat, place?.lng)
         if (selected.isEmpty()) { refreshLegacy(); return }
 
         val savedBefore = dao.favorites().first()
-        var anyWritten = false
+        val synced = ArrayList<String>()
+        var firstFailure: Exception? = null
         val allNewIds = HashSet<String>()
         for (market in selected) {
-            val feed = api.fetchMarketFeed(market.id)
+            // A market listed in the manifest whose feed is missing or failing
+            // (new auto market, publish lag, 5xx) must not sink the others.
+            val feed = try {
+                api.fetchMarketFeed(market.id)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (firstFailure == null) firstFailure = e
+                continue
+            }
             val entities = feed.events.mapNotNull {
                 it.toEntity(feedMarket = feed.market ?: market.id,
-                    feedCountry = feed.country ?: market.country)
+                    feedCountry = feed.country ?: market.country,
+                    feedTz = market.tz)
             }
             // An empty feed for a curated market is a real state (no events
             // listed yet), so it still replaces stale rows.
             dao.replaceMarket(market.id, entities)
             entities.mapTo(allNewIds) { it.id }
-            anyWritten = true
+            synced += market.id
         }
-        if (!anyWritten) return
+        if (synced.isEmpty()) throw firstFailure ?: IllegalStateException("no market synced")
         dao.deletePastOutsideMarkets(selected.map { it.id }, LocalDate.now().toEpochDay())
         if (dao.purgeOrphanFavorites() > 0) {
             recordPurgedSaved(savedBefore.filter { it.id !in allNewIds }.map { it.name })
         }
-        markSynced(selected.map { it.id }.toSet())
+        // Only what landed counts as synced, so a failed market is retried on
+        // the next location change instead of being recorded as fresh.
+        markSynced(synced)
     }
 
     /** True when the user's location now maps to a different market set than
@@ -217,11 +249,11 @@ class EventRepository @Inject constructor(
                 recordPurgedSaved(savedBefore.filter { it.id !in newIds }
                     .map { it.name })
             }
-            markSynced(setOf(Market.LAUNCH_ID))
+            markSynced(listOf(Market.LAUNCH_ID))
         }
     }
 
-    private fun markSynced(markets: Set<String>) {
+    private fun markSynced(markets: List<String>) {
         val now = System.currentTimeMillis()
         prefs.edit {
             putLong(KEY_LAST_SYNC, now)

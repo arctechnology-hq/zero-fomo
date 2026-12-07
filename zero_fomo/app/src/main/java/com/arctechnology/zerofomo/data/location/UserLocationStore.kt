@@ -10,6 +10,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -44,6 +46,11 @@ class UserLocationStore @Inject constructor(
 
     init { scope.launch { restore() } }
 
+    /** The location once restored from prefs. Anything that decides on the
+     *  stored location (sync market choice, "is this a manual pick?") must
+     *  await this: [state] reads null until the gazetteer has loaded. */
+    suspend fun restored(): UserLocation = state.filterNotNull().first()
+
     private suspend fun restore() {
         val cc = prefs.getString(KEY_CC, null)
         val source = prefs.getString(KEY_SOURCE, null)
@@ -57,10 +64,12 @@ class UserLocationStore @Inject constructor(
             else Place(name, country.code, lat.toDouble(), lng.toDouble(),
                 population = 0, timezone = prefs.getString(KEY_TZ, "") ?: "")
         } ?: gazetteer.anchorOf(country.code)
-        _state.value = UserLocation(country, place, if (cc == null) LocationSource.DEFAULT else source)
+        // A pick made while the gazetteer was loading wins over the stored one.
+        _state.compareAndSet(null,
+            UserLocation(country, place, if (cc == null) LocationSource.DEFAULT else source))
     }
 
-    val isManual: Boolean get() = _state.value?.source == LocationSource.MANUAL
+    suspend fun isManual(): Boolean = restored().source == LocationSource.MANUAL
 
     suspend fun setPlace(place: Place, source: LocationSource) {
         val country = gazetteer.country(place.countryCode) ?: Country.BAHAMAS
@@ -74,10 +83,10 @@ class UserLocationStore @Inject constructor(
     /** Provisional update (network/locale): only applied while nothing
      *  better is known. */
     suspend fun suggestCountry(code: String) {
-        val current = _state.value
-        if (current != null && current.source != LocationSource.DEFAULT) return
+        val current = restored()
+        if (current.source != LocationSource.DEFAULT) return
         val country = gazetteer.country(code) ?: return
-        if (current?.country?.code == country.code) return
+        if (current.country.code == country.code) return
         persist(country, gazetteer.anchorOf(country.code), LocationSource.NETWORK)
     }
 

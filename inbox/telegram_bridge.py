@@ -11,8 +11,11 @@ Env:
   TELEGRAM_BOT_TOKEN     required (BotFather)
   INBOX_URL              default http://127.0.0.1:8787  (same host as server.py)
   INBOX_TOKEN            optional, sent as X-Inbox-Token
-  TELEGRAM_CHAT_MARKETS  "chat_id=market,chat_id=market,..." — chats not listed
-                         fall back to TELEGRAM_DEFAULT_MARKET (default bs-nassau)
+  TELEGRAM_CHAT_MARKETS  "chat_id=market,chat_id=market,..." — chats neither
+                         listed here nor set with /market are ignored, and so
+                         are private chats (anyone can DM a bot or add it to a
+                         group they made). TELEGRAM_ALLOW_UNMAPPED=1 restores the
+                         old fallback to TELEGRAM_DEFAULT_MARKET (bs-nassau).
   TELEGRAM_STATE         path for the last update offset (default ./telegram.offset)
 
 Commands understood in a group:  /market <id>   (admins only) sets the chat's
@@ -34,6 +37,7 @@ TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 INBOX_URL = os.environ.get("INBOX_URL", "http://127.0.0.1:8787").rstrip("/")
 INBOX_TOKEN = os.environ.get("INBOX_TOKEN", "").strip()
 DEFAULT_MARKET = os.environ.get("TELEGRAM_DEFAULT_MARKET", "bs-nassau")
+ALLOW_UNMAPPED = os.environ.get("TELEGRAM_ALLOW_UNMAPPED", "") == "1"
 STATE = os.environ.get("TELEGRAM_STATE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "telegram.offset"))
 MAP_FILE = STATE + ".markets.json"
 API = f"https://api.telegram.org/bot{TOKEN}"
@@ -94,7 +98,11 @@ def message_to_submission(msg: dict, markets: dict[str, str]) -> dict | None:
     None when the message is not worth forwarding."""
     chat = msg.get("chat") or {}
     chat_id = str(chat.get("id"))
-    market = markets.get(chat_id, DEFAULT_MARKET)
+    if chat.get("type") == "private":
+        return None
+    market = markets.get(chat_id) or (DEFAULT_MARKET if ALLOW_UNMAPPED else None)
+    if not market:
+        return None
     text = (msg.get("text") or msg.get("caption") or "").strip()
     device = f"tg:{chat_id}"
     title = chat.get("title") or chat.get("username") or ""
@@ -133,7 +141,7 @@ def handle_command(msg: dict, markets: dict[str, str]) -> bool:
     if len(parts) == 2:
         try:
             member = tg("getChatMember", chat_id=chat_id, user_id=msg["from"]["id"])
-            if member.get("status") in ("creator", "administrator") or msg["chat"].get("type") == "private":
+            if member.get("status") in ("creator", "administrator") and msg["chat"].get("type") != "private":
                 saved = load_json(MAP_FILE, {})
                 saved[chat_id] = parts[1].lower()
                 save_json(MAP_FILE, saved)
@@ -144,7 +152,9 @@ def handle_command(msg: dict, markets: dict[str, str]) -> bool:
         except Exception as exc:  # noqa: BLE001
             print(f"/market failed: {exc}", file=sys.stderr)
     else:
-        tg("sendMessage", chat_id=chat_id, text=f"0 FOMO: this chat posts to market {markets.get(chat_id, DEFAULT_MARKET)}. Use /market <id> to change.")
+        tg("sendMessage", chat_id=chat_id, text=(f"0 FOMO: this chat posts to market {markets[chat_id]}. Use /market <id> to change."
+                                                if chat_id in markets else
+                                                "0 FOMO: this chat is not linked to a market yet. An admin can run /market <id>."))
     return True
 
 

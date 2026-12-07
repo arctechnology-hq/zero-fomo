@@ -33,6 +33,9 @@ from datetime import date
 
 import requests
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from links import safe_source_url  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
 MODELS = [MODEL] + [m.strip() for m in
@@ -198,7 +201,7 @@ def deepseek_text(prompt_text: str, api_key: str) -> dict:
     return json.loads(r.json()["choices"][0]["message"]["content"])
 
 
-def normalise(ev: dict) -> dict:
+def normalise(ev: dict, submission: dict | None = None) -> dict:
     cat = str(ev.get("category") or "GENERAL").upper()
     if cat == "JUNKANOO_CULTURAL":
         cat = "CULTURE_HERITAGE"
@@ -217,7 +220,9 @@ def normalise(ev: dict) -> dict:
         "venue": str(ev.get("venue") or "").strip()[:200],
         "price": str(ev.get("price") or "").strip()[:60],
         "category": cat,
-        "source_url": str(ev.get("source_url") or "").strip()[:500],
+        # The post is untrusted: keep only a web link the sharer forwarded or
+        # a known ticketing host (inbox/links.py), never what the text asks for.
+        "source_url": safe_source_url(ev.get("source_url"), submission or {}),
         "description": str(ev.get("description") or "").strip()[:600],
         "confidence": round(conf, 2),
     }
@@ -260,7 +265,7 @@ def extract_one(sdir: str, api_key: str) -> dict:
             model = f"deepseek (gemini: {type(exc).__name__})"
         else:
             raise
-    events = [normalise(e) for e in (out.get("events") or []) if isinstance(e, dict)]
+    events = [normalise(e, sub) for e in (out.get("events") or []) if isinstance(e, dict)]
     events = [e for e in events if e["name"]]
     return {"submission": sub["id"], "market": sub["market"], "model": model,
             "events": events, "notes": str(out.get("notes") or "")[:300]}

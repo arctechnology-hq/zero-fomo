@@ -1802,7 +1802,7 @@ def _next_weekday_date(names: str) -> str:
               if n.strip().lower() in _WEEKDAYS}
     if not wanted:
         return ""
-    today = datetime.now().date()
+    today = market_now().date()
     for delta in range(7):
         d = today + timedelta(days=delta)
         if d.weekday() in wanted:
@@ -1833,7 +1833,7 @@ def span_dates(text: str) -> tuple[str, str]:
     matches = list(DATE_NOYEAR_RX.finditer(text))
     if not matches:
         return parse_date_iso(text)
-    today = datetime.now()
+    today = market_now().replace(hour=0, minute=0, second=0, microsecond=0)
     first, last = matches[0], matches[-1]
     year_hint = int(last.group(1)) if last.group(1) else (
         int(first.group(1)) if first.group(1) else None)
@@ -1845,15 +1845,15 @@ def span_dates(text: str) -> tuple[str, str]:
     if len(matches) > 1:
         end = _parse_noyear(last.group(0), year_hint) or start
         if end < start:                      # "Dec 30 - Jan 2"
-            end = end.replace(year=end.year + 1)
+            end = _plus_year(end)
         if not explicit_year and (today - end).days > 0:
-            start = start.replace(year=start.year + 1)
-            end = end.replace(year=end.year + 1)
+            start = _plus_year(start)
+            end = _plus_year(end)
         if start < today <= end:
             return today.strftime("%Y-%m-%d"), raw
         return start.strftime("%Y-%m-%d"), raw
     if not explicit_year and (today - start).days > 45:
-        start = start.replace(year=start.year + 1)
+        start = _plus_year(start)
     return start.strftime("%Y-%m-%d"), raw
 
 
@@ -1926,7 +1926,7 @@ class BahamasComScraper(BaseScraper):
                     ev.date = nxt
                 ev.raw_date = ev.raw_date or f"weekly {clean_text(r.get('recurrent_date'))}".strip()
             elif rtype == "daily" and not ev.date:
-                ev.date = datetime.now().strftime("%Y-%m-%d")
+                ev.date = market_now().strftime("%Y-%m-%d")
                 ev.raw_date = "daily"
             elif rtype == "yearly" and not ev.raw_date:
                 ev.raw_date = f"annually {start_raw}".strip()
@@ -2305,6 +2305,21 @@ def _to_local(dt: datetime, tz_name: str) -> datetime:
         return dt.astimezone(timezone(timedelta(hours=hours)))
 
 
+def market_now() -> datetime:
+    """Wall-clock time (naive) in the market being scraped. The runner's clock
+    is UTC: at the 00:00 UTC run it is already "tomorrow" in Nassau, and a
+    naive datetime.now() dropped tonight's events from the feed."""
+    return _to_local(datetime.now(timezone.utc), FEED_TZ).replace(tzinfo=None)
+
+
+def _plus_year(d: datetime) -> datetime:
+    """Same day next year; 29 Feb becomes 28 Feb instead of raising."""
+    try:
+        return d.replace(year=d.year + 1)
+    except ValueError:
+        return d.replace(year=d.year + 1, day=28)
+
+
 def _iso_local(value: str, tz_name: str) -> tuple[str, str, Optional[datetime]]:
     """ISO timestamp -> (date, time_label, local_dt) in the venue zone."""
     if not value:
@@ -2390,7 +2405,7 @@ class TribeEventsScraper(BaseScraper):
         if not base:
             self.status.note = "params.base required (site root)"
             return []
-        start = datetime.now().strftime("%Y-%m-%d")
+        start = market_now().strftime("%Y-%m-%d")
         events: list[Event] = []
         for page in range(1, self.max_pages + 1):
             url = (f"{base}/wp-json/tribe/events/v1/events?per_page=50&page={page}"
@@ -3381,8 +3396,8 @@ MASTER_COLUMNS = ["Event Name", "Date", "Time", "Venue/Location",
 class TransformEngine:
     def __init__(self, horizon_days: int, strict_island_filter: bool,
                  market: Optional[Market] = None):
-        self.window_start = datetime.now().strftime("%Y-%m-%d")
-        self.window_end = (datetime.now()
+        self.window_start = market_now().strftime("%Y-%m-%d")
+        self.window_end = (market_now()
                            + pd.Timedelta(days=horizon_days)).strftime("%Y-%m-%d")
         self.strict_island_filter = strict_island_filter
         self.market = market or DEFAULT_MARKET
@@ -3600,7 +3615,7 @@ class Exporter:
 # =============================================================================
 
 def _today_iso() -> str:
-    return datetime.now().strftime("%Y-%m-%d")
+    return market_now().strftime("%Y-%m-%d")
 
 
 def _unfold_ics(text: str) -> list[str]:
@@ -3794,7 +3809,7 @@ class RssFeedScraper(BaseScraper):
                 # which is right for a listing and wrong for an archive. Without
                 # an explicit year, only the next few months count as an event.
                 if not re.search(r"\b20\d{2}\b", raw or "") and date > (
-                        datetime.now() + timedelta(days=self.NOYEAR_HORIZON_DAYS)).strftime("%Y-%m-%d"):
+                        market_now() + timedelta(days=self.NOYEAR_HORIZON_DAYS)).strftime("%Y-%m-%d"):
                     continue
                 ev = Event(source_name=self.name, name=title[:200], date=date, raw_date=raw)
                 ev.time = parse_time(blob[:1500])
@@ -3963,13 +3978,13 @@ def _dl_resolve(m1, d1: str, m2: str, d2: str, year: str, hint: int) -> str:
         if end < start:
             if (mon2 or mon1) == mon1:
                 return ""           # "Oct 31-27": a calendar grid, not a range
-            end = end.replace(year=end.year + 1)
-    today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+            end = _plus_year(end)
+    today = market_now().replace(hour=0, minute=0, second=0, microsecond=0)
     if not year:
         if d2 and (today - end).days > 0:
-            start, end = start.replace(year=start.year + 1), end.replace(year=end.year + 1)
+            start, end = _plus_year(start), _plus_year(end)
         elif not d2 and (today - start).days > 45:
-            start = start.replace(year=start.year + 1)
+            start = _plus_year(start)
     if start < today <= end:
         return today.strftime("%Y-%m-%d")
     return start.strftime("%Y-%m-%d")
@@ -3983,7 +3998,7 @@ def _dl_next_weekday(day: str, ordinals: str) -> str:
         return ""
     ords = {_DL_ORDINALS[o] for o in re.findall(r"1st|2nd|3rd|4th|5th|first|second|third|fourth|last",
                                                  ordinals or "", re.I) if o.lower() in _DL_ORDINALS}
-    today = datetime.now().date()
+    today = market_now().date()
     for delta in range(70):
         d = today + timedelta(days=delta)
         if d.weekday() != wanted:

@@ -176,11 +176,15 @@ fun DetailScreen(
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.detail_add_to_calendar_button))
                 }
-                if (ev.sourceUrl.isNotBlank()) {
+                // Feed links come from scraped pages and forwarded posts: only
+                // an ordinary web link gets a button (no tel:, sms:, file:,
+                // intent: or app deep links from feed data).
+                val sourceUri = webUriOrNull(ev.sourceUrl)
+                if (sourceUri != null) {
                     OutlinedButton(
                         onClick = {
-                            context.startSafely(Intent(Intent.ACTION_VIEW,
-                                Uri.parse(ev.sourceUrl)))
+                            context.startSafely(Intent(Intent.ACTION_VIEW, sourceUri)
+                                .addCategory(Intent.CATEGORY_BROWSABLE))
                         },
                         modifier = Modifier.weight(1f),
                     ) { Text(stringResource(sourceActionLabelRes(ev.sourceUrl))) }
@@ -388,5 +392,20 @@ private fun Context.startSafely(intent: Intent) {
     } catch (_: ActivityNotFoundException) {
         Toast.makeText(this, getString(R.string.detail_no_app_toast),
             Toast.LENGTH_SHORT).show()
+    } catch (_: RuntimeException) {
+        // SecurityException, FileUriExposedException and friends: a bad link
+        // in the feed must never crash the detail screen.
+        Toast.makeText(this, getString(R.string.detail_no_app_toast),
+            Toast.LENGTH_SHORT).show()
     }
+}
+
+/** The feed's source link as a Uri when it is a plain http(s) web link with
+ *  a host, else null (the button is hidden). */
+internal fun webUriOrNull(url: String): Uri? {
+    val uri = runCatching { Uri.parse(url.trim()) }.getOrNull() ?: return null
+    val scheme = uri.scheme?.lowercase()
+    if (scheme != "https" && scheme != "http") return null
+    if (uri.host.isNullOrBlank() || !uri.userInfo.isNullOrEmpty()) return null
+    return uri
 }

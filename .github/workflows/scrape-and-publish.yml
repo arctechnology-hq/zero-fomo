@@ -52,7 +52,9 @@ jobs:
       - name: Fetch the node's export
         continue-on-error: true
         env:
-          INBOX_TOKEN: ${{ secrets.ZEROFOMO_INBOX_TOKEN }}
+          # Own secret for the export (the app token ships in every APK);
+          # falls back until ZEROFOMO_EXPORT_TOKEN is set from the node.
+          INBOX_TOKEN: ${{ secrets.ZEROFOMO_EXPORT_TOKEN || secrets.ZEROFOMO_INBOX_TOKEN }}
         run: |
           mkdir -p node-export
           curl -fsS -m 120 -H "X-Inbox-Token: $INBOX_TOKEN" https://inbox.0fomo.app/export.tgz -o node-export.tgz
@@ -68,8 +70,10 @@ jobs:
             fi
           fi
 
-      - name: Run aggregation pipeline (launch market, strict floor)
-        run: python comprehensive_bahamas_scraper.py --delay 2.0
+      # The Nassau floor is checked after the node merge (guard step below):
+      # a datacentre-blocked CI scrape must not fail a publish the node covers.
+      - name: Run aggregation pipeline (launch market)
+        run: python comprehensive_bahamas_scraper.py --delay 2.0 --min-events 0
 
       # Every other market is best-effort: a broken city never blocks the
       # Nassau feed. Keys are optional; keyed sources skip cleanly without them.
@@ -96,6 +100,12 @@ jobs:
       - name: Merge the node's feeds
         run: python merge_feeds.py node-export/feeds feeds
 
+      # Keeps the live feed when a market collapses (a failed scrape would
+      # wipe users' saved events), carries live ids across title changes,
+      # and enforces the Nassau floor on the merged feed.
+      - name: Guard feeds against the live site
+        run: python guard_feeds.py feeds --live https://0fomo.app/ --floor bs-nassau=15
+
       # Discovery's market / watchlist / bridge-map changes arrive as a patch
       # against main (staged by the fetch step above). GITHUB_TOKEN pushes do
       # not start another run; the next scheduled run uses the committed files.
@@ -114,7 +124,7 @@ jobs:
       - name: Stage feed for Pages
         run: |
           mkdir -p _site/.well-known
-          cp New_Providence_Events.json _site/events.json
+          cp feeds/bs-nassau/events.json _site/events.json   # merged + guarded, for v1 clients
           cp -r feeds _site/feeds
           cp site/privacy.html _site/privacy.html
           cp site/index.html _site/index.html

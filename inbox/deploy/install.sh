@@ -50,7 +50,14 @@ else
   systemctl disable --now zerofomo-telegram-public >/dev/null 2>&1 || true
   echo "zerofomo-telegram-public staged; add TELEGRAM_PUBLIC_CHANNELS=channel=market,... or let discover_sources.py write bridges/telegram_public.json"
 fi
-[ -f /etc/zerofomo-inbox.env ] || { echo "INBOX_TOKEN=$(head -c 24 /dev/urandom | base64 | tr -d '/+=' )" > /etc/zerofomo-inbox.env; chmod 0600 /etc/zerofomo-inbox.env; }
+# Upsert each token when missing (Set-BridgeSecret.ps1 may have created the
+# file first with bridge secrets only). The server refuses to start without
+# INBOX_TOKEN. INBOX_EXPORT_TOKEN guards /export.tgz: copy it into the repo
+# secret ZEROFOMO_EXPORT_TOKEN (read it on the node; never echoed here).
+touch /etc/zerofomo-inbox.env; chmod 0600 /etc/zerofomo-inbox.env
+for key in INBOX_TOKEN INBOX_EXPORT_TOKEN; do
+  grep -q "^$key=." /etc/zerofomo-inbox.env || echo "$key=$(head -c 24 /dev/urandom | base64 | tr -d '/+=')" >> /etc/zerofomo-inbox.env
+done
 install -m 0644 "$SRC/deploy/zerofomo-inbox.service" /etc/systemd/system/zerofomo-inbox.service
 systemctl daemon-reload
 systemctl enable --now zerofomo-inbox
@@ -87,4 +94,4 @@ else
   echo "apache config test FAILED - not reloaded" >&2
   exit 1
 fi
-echo "token: $(grep INBOX_TOKEN /etc/zerofomo-inbox.env | cut -d= -f2)"
+echo "tokens are in /etc/zerofomo-inbox.env (not printed)"

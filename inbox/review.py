@@ -22,6 +22,9 @@ import sys
 import time
 from datetime import datetime, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from links import safe_source_url  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get("INBOX_DATA_DIR", os.path.join(HERE, "data"))
 APPROVED = os.path.join(HERE, "approved")
@@ -139,20 +142,47 @@ def cmd_reject(args):
     print("rejected")
 
 
+def auto_approved_today(market: str) -> int:
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    rows = load(os.path.join(APPROVED, f"{market}.json")) or []
+    return sum(1 for r in rows if r.get("auto") and str(r.get("approved_at", "")).startswith(today))
+
+
 def cmd_auto(args):
+    """Confidence is the model's own score and a post can talk it up, so it
+    is never enough alone: links are re-checked against what was actually
+    forwarded (inbox/links.py), past dates are refused, and each market takes
+    at most --daily-cap automatic approvals a day; the rest wait for a person."""
     n = 0
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    used: dict[str, int] = {}
     for market, sid, sdir in submissions(args.market):
         if load(os.path.join(sdir, "review.json")):
             continue
         ext = load(os.path.join(sdir, "extracted.json"))
         if not ext:
             continue
-        good = [e for e in ext.get("events") or []
-                if e.get("confidence", 0) >= args.min_confidence and e.get("date") and e.get("venue")]
+        sub = load(os.path.join(sdir, "submission.json")) or {}
+        good = []
+        for e in ext.get("events") or []:
+            if not (e.get("confidence", 0) >= args.min_confidence and e.get("date") and e.get("venue")):
+                continue
+            if str(e["date"]) < today:
+                continue
+            e = dict(e)
+            e["source_url"] = safe_source_url(e.get("source_url"), sub)
+            good.append(e)
         if not good:
             continue
+        if market not in used:
+            used[market] = auto_approved_today(market)
+        if used[market] + len(good) > args.daily_cap:
+            print(f"{market}/{sid}: daily auto cap ({args.daily_cap}) reached - left for review")
+            continue
         for e in good:
+            e["auto"] = True
             append_approved(market, e, sid)
+        used[market] += len(good)
         write_review(sdir, {"decision": "approved", "auto": True, "events": [e["name"] for e in good]})
         n += len(good)
         print(f"{market}/{sid}: auto-approved {len(good)}")
@@ -181,7 +211,7 @@ def main() -> int:
     p = sp.add_parser("show"); p.add_argument("id"); p.set_defaults(fn=cmd_show)
     p = sp.add_parser("approve"); p.add_argument("id"); p.add_argument("--event", type=int); p.add_argument("--set", action="append"); p.set_defaults(fn=cmd_approve)
     p = sp.add_parser("reject"); p.add_argument("id"); p.add_argument("--reason", default=""); p.set_defaults(fn=cmd_reject)
-    p = sp.add_parser("auto"); p.add_argument("--market", default=""); p.add_argument("--min-confidence", type=float, default=0.85); p.set_defaults(fn=cmd_auto)
+    p = sp.add_parser("auto"); p.add_argument("--market", default=""); p.add_argument("--min-confidence", type=float, default=0.85); p.add_argument("--daily-cap", type=int, default=15); p.set_defaults(fn=cmd_auto)
     p = sp.add_parser("purge"); p.add_argument("--market", default=""); p.add_argument("--days", type=int, default=90); p.set_defaults(fn=cmd_purge)
     for stream in (sys.stdout, sys.stderr):   # cp1252 console/pipe cannot print event names
         stream.reconfigure(encoding="utf-8", errors="replace")

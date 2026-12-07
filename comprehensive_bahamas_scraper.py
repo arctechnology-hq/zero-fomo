@@ -543,6 +543,7 @@ def parse_date_iso(text: str) -> tuple[str, str]:
     """Extract the FIRST date in free text. Returns (iso_date, raw_match)."""
     if not text:
         return "", ""
+    text = english_dates(text)
     m = DATE_RX.search(text)
     if m:
         raw = m.group(0)
@@ -561,6 +562,14 @@ def parse_date_iso(text: str) -> tuple[str, str]:
         try:
             dt = datetime(int(m2.group(1)), int(m2.group(2)), int(m2.group(3)))
             return dt.strftime("%Y-%m-%d"), m2.group(0)
+        except ValueError:
+            pass
+    # 07.12.2026: dotted numeric dates are day first wherever they are used.
+    m4 = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b", text)
+    if m4:
+        try:
+            dt = datetime(int(m4.group(3)), int(m4.group(2)), int(m4.group(1)))
+            return dt.strftime("%Y-%m-%d"), m4.group(0)
         except ValueError:
             pass
     m3 = re.search(r"\b(\d{1,2})/(\d{1,2})/(20\d{2})\b", text)
@@ -684,11 +693,51 @@ def extract_json_ld_events(soup: BeautifulSoup) -> list[dict]:
     return found
 
 
+_ZONED_ISO_RX = re.compile(
+    r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(?:Z|[+-]\d{2}:?\d{2})$", re.I)
+
+
+def zoned_start_local(value) -> tuple[str, str] | None:
+    """(date, time label) in the market's wall clock for an ISO timestamp that
+    carries a zone ("2026-12-07T01:00:00Z" is 6 December, 8:00 PM in Nassau).
+    None when the value has no zone (already local) or does not parse, so the
+    caller keeps its own reading. Midnight UTC exactly is how many sites write
+    a bare date: kept as that date, with no time."""
+    s = str(value or "").strip()
+    if not _ZONED_ISO_RX.match(s):
+        return None
+    try:
+        dt = dateparser.isoparse(s)
+    except (ValueError, OverflowError):
+        return None
+    if dt.tzinfo is None:
+        return None
+    if dt.utcoffset() == timedelta(0) and (dt.hour, dt.minute, dt.second) == (0, 0, 0):
+        return dt.strftime("%Y-%m-%d"), ""
+    local = _to_local(dt, FEED_TZ)
+    label = local.strftime("%I:%M %p").lstrip("0") if (local.hour or local.minute) else ""
+    return local.strftime("%Y-%m-%d"), label
+
+
+def local_wall(dt: Optional[datetime]) -> Optional[datetime]:
+    """A parsed timestamp as naive market wall-clock time (aware -> FEED_TZ).
+    Midnight UTC exactly stays as is: it is how many sites write a bare date."""
+    if dt is not None and dt.tzinfo is not None:
+        if dt.utcoffset() == timedelta(0) and (dt.hour, dt.minute, dt.second) == (0, 0, 0):
+            return dt.replace(tzinfo=None)
+        return _to_local(dt, FEED_TZ).replace(tzinfo=None)
+    return dt
+
+
 def event_from_json_ld(node: dict, source_name: str, fallback_url: str) -> Event:
     ev = Event(source_name=source_name)
     ev.name = clean_text(node.get("name"))
     start = node.get("startDate") or node.get("startTime") or ""
-    if start:
+    zoned = zoned_start_local(start)
+    if zoned:
+        ev.date, ev.time = zoned
+        ev.raw_date = str(start)
+    elif start:
         ev.date, ev.raw_date = parse_date_iso(str(start))
         try:
             dt = dateparser.parse(str(start))
@@ -804,9 +853,17 @@ def event_from_mined_dict(d: dict, source_name: str, base_url: str) -> Event:
                  or d.get("event_date") or d.get("start") or d.get("when") or "")
     if isinstance(raw_start, dict):
         raw_start = raw_start.get("date") or raw_start.get("utc") or ""
-    ev.date, ev.raw_date = parse_date_iso(str(raw_start))
-    raw_time = str(d.get("start_time") or d.get("startTime") or raw_start)
-    ev.time = parse_time(raw_time) or _fmt_24h(d.get("start_time"))
+    zoned = zoned_start_local(raw_start)
+    if zoned:
+        ev.date, ev.raw_date = zoned[0], str(raw_start)
+    else:
+        ev.date, ev.raw_date = parse_date_iso(str(raw_start))
+    raw_time = str(d.get("start_time") or d.get("startTime") or "")
+    if zoned and not raw_time:
+        ev.time = zoned[1]
+    else:
+        raw_time = raw_time or str(raw_start)
+        ev.time = parse_time(raw_time) or _fmt_24h(d.get("start_time"))
     if ev.time and _fmt_24h(d.get("end_time")):
         ev.time = f"{ev.time} - {_fmt_24h(d.get('end_time'))}"
     if not ev.time:
@@ -1787,9 +1844,64 @@ class ReggaevilleScraper(BaseScraper):
 # "Sunday, October 11", "October 21 – 25") and for recurring weekday events.
 # -----------------------------------------------------------------------------
 
+_EN_MONTH = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|"
+             r"Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)")
+# Month first ("Oct 21", "October 21st, 2026"; year in group 1) or day first
+# ("21 Oct", "21st October 2026"; year in group 2), as most markets outside
+# the US and the Bahamas write it.
 DATE_NOYEAR_RX = re.compile(
-    r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+"
-    r"\d{1,2}(?:st|nd|rd|th)?\b(?:,?\s*(20\d{2}))?", re.IGNORECASE)
+    rf"\b{_EN_MONTH}\b\.?\s+"
+    r"\d{1,2}(?:st|nd|rd|th)?\b(?:,?\s*(20\d{2}))?"
+    rf"|\b\d{{1,2}}(?:st|nd|rd|th)?\s+{_EN_MONTH}\b\.?(?:,?\s*(20\d{{2}}))?", re.IGNORECASE)
+
+
+def _noyear_year(m: re.Match) -> Optional[str]:
+    return m.group(1) or m.group(2)
+
+
+# Month names in the markets' other languages -> English, so one parser reads
+# "7 de diciembre de 2026", "Samstag, 7. Dezember", "7 décembre", "7. prosinca".
+# Only rewritten next to a day number, and words that are also common English
+# words ("ago", "out", "set", "me") are left out.
+_FOREIGN_MONTHS = {
+    "Jan": "enero ene janeiro janvier janv januar jänner jaenner januari gennaio siječanj siječnja sijecanj sijecnja janvye",
+    "Feb": "febrero febr fevereiro fev février fevrier févr fevr februar februari febbraio veljača veljače veljaca veljace fevriye",
+    "Mar": "marzo março marco mars märz maerz maart mrt ožujak ožujka ozujak ozujka",
+    "Apr": "abril abr avril avr aprile travanj travnja",
+    "May": "mayo maio mai mei maggio svibanj svibnja",
+    "Jun": "junio junho juin juni giugno lipanj lipnja jen",
+    "Jul": "julio julho juillet juil juli luglio srpanj srpnja jiyè jiye",
+    "Aug": "agosto août aout augustus kolovoz kolovoza",
+    "Sep": "septiembre setiembre setembro septembre settembre rujan rujna septanm",
+    "Oct": "octubre outubro octobre oktober okt ottobre listopad listopada oktòb oktob",
+    "Nov": "noviembre novembro novembre november studeni studenoga studenog novanm",
+    "Dec": "diciembre dic dezembro dez décembre decembre déc dezember december dicembre prosinac prosinca desanm",
+}
+_FOREIGN_TO_EN = {w: en for en, words in _FOREIGN_MONTHS.items() for w in words.split()}
+_FOREIGN_RX = re.compile(
+    r"\b(\d{1,2})(?:\.|º|°|er)?\s*(?:de\s+)?(" + "|".join(
+        sorted((re.escape(w) for w in _FOREIGN_TO_EN), key=len, reverse=True))
+    + r")\b\.?(?:,?\s*(?:de\s+|del\s+)?(20\d{2}))?", re.IGNORECASE)
+_EN_DOTTED_RX = re.compile(rf"\b(\d{{1,2}})\.\s*({_EN_MONTH})\b", re.IGNORECASE)
+_DAY_RANGE_RX = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s*-\s*(\d{{1,2}})(?:st|nd|rd|th)?\s+({_EN_MONTH})\b",
+                           re.IGNORECASE)
+_MONTH_RANGE_RX = re.compile(rf"\b({_EN_MONTH})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?\s*-\s*(\d{{1,2}})\b"
+                             r"(?!\s*(?:[ap]\.?m\b|:|\d))", re.IGNORECASE)
+
+
+def english_dates(text: str) -> str:
+    """Rewrite foreign month names and day-first punctuation into the forms
+    the English parsers read; ranges "7 - 9 Dec" / "Dec 7 - 9" get the month
+    on both ends."""
+    if not text:
+        return text
+    text = _FOREIGN_RX.sub(
+        lambda m: f"{m.group(1)} {_FOREIGN_TO_EN[m.group(2).lower()]}" + (f" {m.group(3)}" if m.group(3) else ""),
+        text)
+    text = _EN_DOTTED_RX.sub(r"\1 \2", text)
+    text = _DAY_RANGE_RX.sub(r"\1 \3 - \2 \3", text)
+    text = _MONTH_RANGE_RX.sub(r"\1 \2 - \1 \3", text)
+    return text
 
 _WEEKDAYS = {"monday": 0, "tuesday": 1, "wednesday": 2, "thursday": 3,
              "friday": 4, "saturday": 5, "sunday": 6}
@@ -1829,19 +1941,19 @@ def span_dates(text: str) -> tuple[str, str]:
     Returns (iso_date, raw_match)."""
     if not text:
         return "", ""
-    text = text.replace("–", "-").replace("—", "-")
+    text = english_dates(text.replace("–", "-").replace("—", "-"))
     matches = list(DATE_NOYEAR_RX.finditer(text))
     if not matches:
         return parse_date_iso(text)
     today = market_now().replace(hour=0, minute=0, second=0, microsecond=0)
     first, last = matches[0], matches[-1]
-    year_hint = int(last.group(1)) if last.group(1) else (
-        int(first.group(1)) if first.group(1) else None)
+    fy, ly = _noyear_year(first), _noyear_year(last)
+    year_hint = int(ly) if ly else (int(fy) if fy else None)
     start = _parse_noyear(first.group(0), year_hint)
     if start is None:
         return "", ""
     raw = text[first.start():last.end()].strip()
-    explicit_year = bool(first.group(1) or last.group(1))
+    explicit_year = bool(fy or ly)
     if len(matches) > 1:
         end = _parse_noyear(last.group(0), year_hint) or start
         if end < start:                      # "Dec 30 - Jan 2"
@@ -2432,8 +2544,10 @@ class TribeEventsScraper(BaseScraper):
         ev.date, ev.raw_date = parse_date_iso(start)
         if not r.get("all_day"):
             try:
-                sdt = dateparser.parse(start)
-                edt = dateparser.parse(end) if end else None
+                sdt = local_wall(dateparser.parse(start))
+                edt = local_wall(dateparser.parse(end)) if end else None
+                if sdt and _ZONED_ISO_RX.match(start.strip()):
+                    ev.date = sdt.strftime("%Y-%m-%d")
                 if sdt and (sdt.hour or sdt.minute):
                     ev.time = sdt.strftime("%I:%M %p").lstrip("0")
                     if edt and edt.date() == sdt.date() and (edt.hour or edt.minute):
@@ -2915,8 +3029,10 @@ class IslandETicketsScraper(BaseScraper):
             ev.date, ev.raw_date = parse_date_iso(field("startDate"))
             start_dt = None
             try:
-                start_dt = dateparser.parse(field("startDate"))
-                end_dt = dateparser.parse(field("endDate")) if field("endDate") else None
+                start_dt = local_wall(dateparser.parse(field("startDate")))
+                end_dt = local_wall(dateparser.parse(field("endDate"))) if field("endDate") else None
+                if start_dt and _ZONED_ISO_RX.match(field("startDate").strip()):
+                    ev.date = start_dt.strftime("%Y-%m-%d")
                 if start_dt and (start_dt.hour or start_dt.minute):
                     ev.time = start_dt.strftime("%I:%M %p").lstrip("0")
                     if end_dt and (end_dt - start_dt) <= timedelta(hours=18) and (end_dt.hour or end_dt.minute):

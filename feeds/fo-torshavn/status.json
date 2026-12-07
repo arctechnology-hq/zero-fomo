@@ -1,0 +1,28 @@
+{
+ "market": "fo-torshavn",
+ "generated_at": "2026-12-07T11:35:24Z",
+ "sources_run": [
+  "allevents.in",
+  "community"
+ ],
+ "raw": 16,
+ "unique": 16,
+ "exported": 16,
+ "review": 0,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 16,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

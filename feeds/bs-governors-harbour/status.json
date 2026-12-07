@@ -1,0 +1,60 @@
+{
+ "market": "bs-governors-harbour",
+ "generated_at": "2026-12-07T11:23:32Z",
+ "sources_run": [
+  "bahamas.com",
+  "tourismtoday",
+  "dated-list#waterwayguide",
+  "community",
+  "eventbrite",
+  "allevents.in"
+ ],
+ "raw": 84,
+ "unique": 69,
+ "exported": 65,
+ "review": 4,
+ "sources": [
+  {
+   "name": "bahamas.com",
+   "ok": true,
+   "events": 15,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "tourismtoday",
+   "ok": true,
+   "events": 16,
+   "pages": 3,
+   "note": ""
+  },
+  {
+   "name": "dated-list#waterwayguide",
+   "ok": true,
+   "events": 2,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  },
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 18,
+   "pages": 4,
+   "note": ""
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 33,
+   "pages": 6,
+   "note": ""
+  }
+ ]
+}

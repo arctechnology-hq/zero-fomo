@@ -1,0 +1,20 @@
+{
+ "market": "py-asuncion",
+ "generated_at": "2026-12-07T11:45:40Z",
+ "sources_run": [
+  "community"
+ ],
+ "raw": 0,
+ "unique": 0,
+ "exported": 0,
+ "review": 0,
+ "sources": [
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

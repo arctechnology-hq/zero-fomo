@@ -1,0 +1,36 @@
+{
+ "market": "it-rome",
+ "generated_at": "2026-12-07T11:39:26Z",
+ "sources_run": [
+  "ticketmaster",
+  "luma",
+  "community"
+ ],
+ "raw": 92,
+ "unique": 92,
+ "exported": 92,
+ "review": 0,
+ "sources": [
+  {
+   "name": "ticketmaster",
+   "ok": true,
+   "events": 84,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "luma",
+   "ok": true,
+   "events": 8,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "market": "nl-amsterdam",
+ "generated_at": "2026-12-07T11:44:48Z",
+ "sources_run": [
+  "ticketmaster",
+  "allevents.in",
+  "luma",
+  "meetup",
+  "community"
+ ],
+ "raw": 1062,
+ "unique": 981,
+ "exported": 757,
+ "review": 224,
+ "sources": [
+  {
+   "name": "ticketmaster",
+   "ok": true,
+   "events": 952,
+   "pages": 5,
+   "note": ""
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 80,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "luma",
+   "ok": true,
+   "events": 20,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 10,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

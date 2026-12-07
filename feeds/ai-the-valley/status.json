@@ -1,0 +1,28 @@
+{
+ "market": "ai-the-valley",
+ "generated_at": "2026-12-07T11:16:58Z",
+ "sources_run": [
+  "community",
+  "allevents.in"
+ ],
+ "raw": 7,
+ "unique": 7,
+ "exported": 7,
+ "review": 0,
+ "sources": [
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 7,
+   "pages": 6,
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "market": "de-berlin",
+ "generated_at": "2026-12-07T11:32:32Z",
+ "sources_run": [
+  "ticketmaster",
+  "allevents.in",
+  "luma",
+  "meetup",
+  "community"
+ ],
+ "raw": 979,
+ "unique": 851,
+ "exported": 849,
+ "review": 2,
+ "sources": [
+  {
+   "name": "ticketmaster",
+   "ok": true,
+   "events": 831,
+   "pages": 5,
+   "note": ""
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 116,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "luma",
+   "ok": true,
+   "events": 20,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 12,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

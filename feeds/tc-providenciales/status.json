@@ -1,0 +1,44 @@
+{
+ "market": "tc-providenciales",
+ "generated_at": "2026-12-07T11:47:13Z",
+ "sources_run": [
+  "eventbrite",
+  "caribtix",
+  "trinijunglejuice",
+  "community"
+ ],
+ "raw": 9,
+ "unique": 8,
+ "exported": 3,
+ "review": 5,
+ "sources": [
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 8,
+   "pages": 3,
+   "note": ""
+  },
+  {
+   "name": "caribtix",
+   "ok": true,
+   "events": 1,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "trinijunglejuice",
+   "ok": true,
+   "events": 0,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

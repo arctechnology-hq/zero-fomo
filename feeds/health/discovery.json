@@ -1,0 +1,1415 @@
+{
+  "markets": {
+    "bm-hamilton": {
+      "last": "2026-11-19T15:49:53Z",
+      "adopted": [
+        "allevents.in (16)",
+        "rss#bermuda (4)",
+        "ics#thehamiltonprincess (17)",
+        "jsonld#stayhappening (24)",
+        "ics#trumba (93)"
+      ],
+      "watch": [],
+      "probed": 11
+    },
+    "cu-havana": {
+      "last": "2026-12-07T12:04:37Z",
+      "adopted": [
+        "allevents.in (12)"
+      ],
+      "watch": [
+        "dated-list#cubagrouptour (1)"
+      ],
+      "probed": 7
+    },
+    "tc-providenciales": {
+      "last": "2026-11-19T16:18:09Z",
+      "adopted": [],
+      "watch": [
+        "meetup (1)"
+      ],
+      "probed": 3
+    },
+    "lc-castries": {
+      "last": "2026-11-19T16:23:31Z",
+      "adopted": [
+        "allevents.in (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "ai-the-valley": {
+      "last": "2026-11-30T15:29:10Z",
+      "adopted": [
+        "allevents.in (6)"
+      ],
+      "watch": [],
+      "probed": 4
+    },
+    "vg-road-town": {
+      "last": "2026-11-30T15:37:27Z",
+      "adopted": [
+        "eventbrite (24)",
+        "allevents.in (12)",
+        "html-cards#welcometovi (18)",
+        "dated-list#concerts (13)"
+      ],
+      "watch": [
+        "jsonld#tiketcaribbean (1)"
+      ],
+      "probed": 11
+    },
+    "mq-fort-de-france": {
+      "last": "2026-11-19T16:16:37Z",
+      "adopted": [
+        "allevents.in (8)"
+      ],
+      "watch": [],
+      "probed": 4
+    },
+    "bs-nassau": {
+      "last": "2026-10-06T17:54:51Z",
+      "adopted": [
+        "r/Bahamas"
+      ],
+      "watch": [],
+      "probed": 20
+    },
+    "cr-san-jose": {
+      "last": "2026-10-13T15:46:34Z",
+      "adopted": [
+        "eventbrite (31)",
+        "allevents.in (32)",
+        "html-cards#agendaticacr (20)",
+        "jsonld#gamcultural (20)"
+      ],
+      "watch": [
+        "ics#culturacr (2)"
+      ],
+      "probed": 21
+    },
+    "kn-basseterre": {
+      "last": "2026-11-30T16:03:20Z",
+      "adopted": [
+        "allevents.in (7)"
+      ],
+      "watch": [],
+      "probed": 4
+    },
+    "hn-tegucigalpa": {
+      "last": "2026-11-12T12:29:08Z",
+      "adopted": [
+        "eventbrite (9)",
+        "allevents.in (7)",
+        "jsonld#eticket (5)",
+        "jsonld#happeningnext (8)",
+        "jsonld#salsavida (24)",
+        "jsonld#bmticket (3)",
+        "jsonld#jambase (5)"
+      ],
+      "watch": [
+        "jsonld#gcbtickets (2)"
+      ],
+      "probed": 19
+    },
+    "ni-managua": {
+      "last": "2026-12-07T12:47:32Z",
+      "adopted": [],
+      "watch": [
+        "meetup (1)"
+      ],
+      "probed": 7
+    },
+    "bz-belize-city": {
+      "last": "2026-12-07T12:13:36Z",
+      "adopted": [
+        "allevents.in (17)",
+        "dated-list#belizewithalvin (22)",
+        "jsonld#rockhopping (30)",
+        "html-cards#skiddle (3)",
+        "jsonld#kwiqpass (19)",
+        "dated-list#kwiqpass (5)",
+        "dated-list#ticket (5)"
+      ],
+      "watch": [],
+      "probed": 18
+    },
+    "gd-st-georges": {
+      "last": "2026-12-07T12:32:37Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "ky-george-town": {
+      "last": "2026-11-12T12:48:06Z",
+      "adopted": [
+        "allevents.in (16)"
+      ],
+      "watch": [
+        "meetup (1)"
+      ],
+      "probed": 4
+    },
+    "vc-kingstown": {
+      "last": "2026-10-21T11:19:17Z",
+      "adopted": [
+        "allevents.in (6)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "ag-st-johns": {
+      "last": "2026-12-07T12:41:41Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "sx-philipsburg": {
+      "last": "2026-12-07T12:45:24Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "aw-oranjestad": {
+      "last": "2026-12-07T12:40:18Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "cw-willemstad": {
+      "last": "2026-10-21T11:25:38Z",
+      "adopted": [
+        "allevents.in (17)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "sv-san-salvador": {
+      "last": "2026-12-07T12:43:46Z",
+      "adopted": [
+        "allevents.in (11)"
+      ],
+      "watch": [],
+      "probed": 4
+    },
+    "gt-guatemala-city": {
+      "last": "2026-12-07T12:51:08Z",
+      "adopted": [],
+      "watch": [
+        "meetup (1)"
+      ],
+      "probed": 3
+    },
+    "ca-ottawa": {
+      "last": "2026-10-21T11:29:55Z",
+      "adopted": [
+        "allevents.in (85)",
+        "meetup (12)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "gl-nuuk": {
+      "last": "2026-12-07T12:52:34Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "pm-saint-pierre": {
+      "last": "2026-12-07T12:54:24Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "ar-buenos-aires": {
+      "last": "2026-10-21T11:35:01Z",
+      "adopted": [
+        "allevents.in (63)",
+        "luma (11)",
+        "meetup (12)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "bo-sucre": {
+      "last": "2026-12-07T12:56:20Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "br-brasilia": {
+      "last": "2026-12-07T12:49:15Z",
+      "adopted": [
+        "allevents.in (17)"
+      ],
+      "watch": [
+        "meetup (2)"
+      ],
+      "probed": 5
+    },
+    "cl-santiago": {
+      "last": "2026-10-21T11:41:43Z",
+      "adopted": [
+        "allevents.in (48)",
+        "meetup (10)",
+        "dated-list#chile (4)"
+      ],
+      "watch": [],
+      "probed": 9
+    },
+    "co-bogota": {
+      "last": "2026-10-21T11:43:31Z",
+      "adopted": [
+        "allevents.in (15)",
+        "luma (7)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "ec-quito": {
+      "last": "2026-10-21T11:45:19Z",
+      "adopted": [
+        "allevents.in (40)",
+        "meetup (7)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "bs-freeport": {
+      "last": "2026-11-19T16:22:46Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "ht-port-au-prince": {
+      "last": "2026-11-19T16:20:04Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 4
+    },
+    "bs-george-town": {
+      "last": "2026-10-27T14:13:11Z",
+      "adopted": [
+        "eventbrite (21)",
+        "allevents.in (20)"
+      ],
+      "watch": [
+        "dated-list#bahamas (1)"
+      ],
+      "probed": 6
+    },
+    "bb-bridgetown": {
+      "last": "2026-10-27T14:17:52Z",
+      "adopted": [
+        "allevents.in (7)"
+      ],
+      "watch": [],
+      "probed": 5
+    },
+    "ms-brades": {
+      "last": "2026-11-30T15:56:10Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "fk-stanley": {
+      "last": "2026-10-27T14:20:40Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "py-asuncion": {
+      "last": "2026-11-19T15:50:44Z",
+      "adopted": [],
+      "watch": [
+        "meetup (1)"
+      ],
+      "probed": 4
+    },
+    "pe-lima": {
+      "last": "2026-11-19T16:20:10Z",
+      "adopted": [
+        "meetup (10)"
+      ],
+      "watch": [],
+      "probed": 4
+    },
+    "uy-montevideo": {
+      "last": "2026-11-19T15:52:06Z",
+      "adopted": [
+        "meetup (5)"
+      ],
+      "watch": [
+        "html-cards#internationalliving (1)"
+      ],
+      "probed": 7
+    },
+    "ve-caracas": {
+      "last": "2026-11-19T15:52:22Z",
+      "adopted": [
+        "allevents.in (6)"
+      ],
+      "watch": [],
+      "probed": 4
+    },
+    "at-vienna": {
+      "last": "2026-10-27T14:30:49Z",
+      "adopted": [
+        "allevents.in (64)",
+        "luma (12)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "be-brussels": {
+      "last": "2026-10-27T14:33:07Z",
+      "adopted": [
+        "allevents.in (67)",
+        "luma (18)",
+        "meetup (12)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "fr-paris": {
+      "last": "2026-10-27T14:35:04Z",
+      "adopted": [
+        "allevents.in (71)",
+        "luma (20)",
+        "meetup (9)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "de-berlin": {
+      "last": "2026-10-27T14:37:00Z",
+      "adopted": [
+        "allevents.in (79)",
+        "luma (20)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "li-vaduz": {
+      "last": "2026-10-27T14:38:41Z",
+      "adopted": [
+        "allevents.in (20)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "bs-marsh-harbour": {
+      "last": "2026-11-03T15:35:06Z",
+      "adopted": [
+        "eventbrite (26)",
+        "jsonld#242whatshappening (16)",
+        "html-cards#bahamaslocal (6)"
+      ],
+      "watch": [
+        "dated-list#bahamas (2)"
+      ],
+      "probed": 13
+    },
+    "tt-scarborough": {
+      "last": "2026-11-30T15:29:19Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "gy-georgetown": {
+      "last": "2026-11-03T15:55:44Z",
+      "adopted": [
+        "allevents.in (13)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "dm-roseau": {
+      "last": "2026-11-30T16:03:30Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "pa-panama-city": {
+      "last": "2026-11-03T15:59:08Z",
+      "adopted": [
+        "allevents.in (21)"
+      ],
+      "watch": [],
+      "probed": 4
+    },
+    "do-punta-cana": {
+      "last": "2026-11-30T16:03:55Z",
+      "adopted": [
+        "allevents.in (14)"
+      ],
+      "watch": [],
+      "probed": 4
+    },
+    "bq-kralendijk": {
+      "last": "2026-11-30T16:03:38Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "do-santo-domingo": {
+      "last": "2026-11-03T16:04:16Z",
+      "adopted": [
+        "allevents.in (19)",
+        "meetup (3)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "bs-governors-harbour": {
+      "last": "2026-11-03T16:10:13Z",
+      "adopted": [
+        "eventbrite (19)",
+        "allevents.in (18)"
+      ],
+      "watch": [
+        "dated-list#bahamas (2)"
+      ],
+      "probed": 5
+    },
+    "lu-luxembourg": {
+      "last": "2026-11-03T16:12:03Z",
+      "adopted": [
+        "allevents.in (61)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "mc-monaco": {
+      "last": "2026-11-03T16:13:52Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "ch-bern": {
+      "last": "2026-11-03T16:15:36Z",
+      "adopted": [
+        "meetup (12)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "nl-amsterdam": {
+      "last": "2026-11-03T16:17:09Z",
+      "adopted": [
+        "allevents.in (59)",
+        "luma (20)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "ax-mariehamn": {
+      "last": "2026-11-03T16:18:33Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "dk-copenhagen": {
+      "last": "2026-11-03T16:19:51Z",
+      "adopted": [
+        "allevents.in (63)",
+        "luma (18)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "ee-tallinn": {
+      "last": "2026-11-03T16:21:11Z",
+      "adopted": [
+        "allevents.in (66)",
+        "meetup (7)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "fo-torshavn": {
+      "last": "2026-11-30T15:56:26Z",
+      "adopted": [
+        "allevents.in (16)"
+      ],
+      "watch": [],
+      "probed": 4
+    },
+    "fi-helsinki": {
+      "last": "2026-11-03T16:24:03Z",
+      "adopted": [
+        "allevents.in (64)",
+        "luma (20)",
+        "meetup (10)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "gg-saint-peter-port": {
+      "last": "2026-11-03T16:25:28Z",
+      "adopted": [
+        "allevents.in (29)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "is-reykjavik": {
+      "last": "2026-11-12T13:01:19Z",
+      "adopted": [
+        "allevents.in (39)"
+      ],
+      "watch": [
+        "meetup (1)"
+      ],
+      "probed": 3
+    },
+    "ie-dublin": {
+      "last": "2026-11-12T13:03:06Z",
+      "adopted": [
+        "allevents.in (62)",
+        "luma (12)",
+        "meetup (12)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "im-douglas": {
+      "last": "2026-11-12T13:04:29Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "je-saint-helier": {
+      "last": "2026-11-12T13:05:50Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "lv-riga": {
+      "last": "2026-12-07T12:41:47Z",
+      "adopted": [
+        "meetup (8)"
+      ],
+      "watch": [],
+      "probed": 4
+    },
+    "lt-vilnius": {
+      "last": "2026-11-12T13:08:39Z",
+      "adopted": [
+        "allevents.in (62)",
+        "meetup (12)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "no-oslo": {
+      "last": "2026-11-12T13:09:56Z",
+      "adopted": [
+        "luma (14)",
+        "meetup (12)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "sj-longyearbyen": {
+      "last": "2026-11-12T13:11:17Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "se-stockholm": {
+      "last": "2026-11-12T13:12:28Z",
+      "adopted": [
+        "allevents.in (64)",
+        "luma (20)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "gb-london": {
+      "last": "2026-11-12T13:13:55Z",
+      "adopted": [
+        "allevents.in (89)",
+        "luma (20)",
+        "meetup (10)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "al-tirana": {
+      "last": "2026-11-19T16:26:44Z",
+      "adopted": [],
+      "watch": [
+        "meetup (2)",
+        "html-cards#visittirana (1)"
+      ],
+      "probed": 7
+    },
+    "ad-andorra-la-vella": {
+      "last": "2026-11-19T16:28:07Z",
+      "adopted": [
+        "meetup (4)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "ba-sarajevo": {
+      "last": "2026-11-19T16:29:30Z",
+      "adopted": [
+        "allevents.in (20)",
+        "meetup (3)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "hr-zagreb": {
+      "last": "2026-11-19T16:30:52Z",
+      "adopted": [
+        "allevents.in (65)",
+        "meetup (9)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "cy-nicosia": {
+      "last": "2026-11-19T16:32:10Z",
+      "adopted": [
+        "allevents.in (53)",
+        "meetup (3)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "gi-gibraltar": {
+      "last": "2026-11-19T16:33:33Z",
+      "adopted": [
+        "allevents.in (16)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "gr-athens": {
+      "last": "2026-11-19T16:34:54Z",
+      "adopted": [
+        "allevents.in (63)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "it-rome": {
+      "last": "2026-11-19T16:38:13Z",
+      "adopted": [
+        "luma (6)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "xk-pristina": {
+      "last": "2026-11-19T16:39:41Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "mt-valletta": {
+      "last": "2026-11-19T16:40:54Z",
+      "adopted": [
+        "allevents.in (63)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "bs-alice-town": {
+      "last": "2026-11-30T16:06:04Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 5
+    },
+    "me-podgorica": {
+      "last": "2026-11-30T16:07:28Z",
+      "adopted": [],
+      "watch": [
+        "meetup (1)"
+      ],
+      "probed": 3
+    },
+    "mk-skopje": {
+      "last": "2026-11-30T16:08:52Z",
+      "adopted": [
+        "allevents.in (17)"
+      ],
+      "watch": [
+        "meetup (1)"
+      ],
+      "probed": 3
+    },
+    "pt-lisbon": {
+      "last": "2026-11-30T16:10:38Z",
+      "adopted": [
+        "allevents.in (63)",
+        "luma (15)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "sm-san-marino": {
+      "last": "2026-11-30T16:12:30Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "rs-belgrade": {
+      "last": "2026-11-30T16:13:55Z",
+      "adopted": [
+        "allevents.in (32)",
+        "meetup (12)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "si-ljubljana": {
+      "last": "2026-11-30T16:15:15Z",
+      "adopted": [
+        "allevents.in (63)",
+        "meetup (7)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "es-madrid": {
+      "last": "2026-11-30T16:17:28Z",
+      "adopted": [
+        "luma (11)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "va-vatican-city": {
+      "last": "2026-11-30T16:19:10Z",
+      "adopted": [],
+      "watch": [],
+      "probed": 3
+    },
+    "by-minsk": {
+      "last": "2026-11-30T16:20:37Z",
+      "adopted": [
+        "allevents.in (6)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "bg-sofia": {
+      "last": "2026-12-07T12:57:42Z",
+      "adopted": [
+        "allevents.in (77)",
+        "meetup (7)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "cz-prague": {
+      "last": "2026-12-07T12:59:07Z",
+      "adopted": [
+        "allevents.in (76)",
+        "luma (15)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "hu-budapest": {
+      "last": "2026-12-07T13:03:24Z",
+      "adopted": [
+        "allevents.in (78)",
+        "luma (9)",
+        "meetup (12)"
+      ],
+      "watch": [
+        "html-cards#budapest (1)"
+      ],
+      "probed": 6
+    },
+    "md-chisinau": {
+      "last": "2026-12-07T13:04:43Z",
+      "adopted": [
+        "allevents.in (52)"
+      ],
+      "watch": [
+        "meetup (1)"
+      ],
+      "probed": 3
+    },
+    "pl-warsaw": {
+      "last": "2026-12-07T13:06:03Z",
+      "adopted": [
+        "allevents.in (73)",
+        "luma (11)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    },
+    "ro-bucharest": {
+      "last": "2026-12-07T13:07:19Z",
+      "adopted": [
+        "allevents.in (74)",
+        "meetup (11)"
+      ],
+      "watch": [],
+      "probed": 3
+    }
+  },
+  "countries": {
+    "AI": {
+      "last": "2026-10-01T17:28:56Z",
+      "result": "market ai-the-valley",
+      "sources": [
+        "html-cards#anguillaferrytimes",
+        "html-cards#goanguilla",
+        "community"
+      ]
+    },
+    "VG": {
+      "last": "2026-10-01T17:38:35Z",
+      "result": "market vg-road-town",
+      "sources": [
+        "allevents.in"
+      ]
+    },
+    "MQ": {
+      "last": "2026-10-01T18:35:10Z",
+      "result": "market mq-fort-de-france",
+      "sources": [
+        "allevents.in"
+      ]
+    },
+    "CR": {
+      "last": "2026-10-13T15:12:37Z",
+      "result": "market cr-san-jose",
+      "sources": [
+        "eventbrite",
+        "allevents.in",
+        "jsonld#whereincostarica",
+        "html-cards#meticket",
+        "html-cards#mcj",
+        "html-cards#vamoseventos",
+        "jsonld#starticket",
+        "html-cards#omticket",
+        "html-cards#cr",
+        "jsonld#jambase",
+        "html-cards#goallconcerts"
+      ]
+    },
+    "GT": {
+      "last": "2026-12-07T12:51:08Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "CA": {
+      "last": "2026-10-21T11:29:55Z",
+      "result": "market ca-ottawa",
+      "sources": [
+        "ticketmaster",
+        "seatgeek",
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "GL": {
+      "last": "2026-12-07T12:52:34Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "PM": {
+      "last": "2026-12-07T12:54:24Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "AR": {
+      "last": "2026-10-21T11:35:01Z",
+      "result": "market ar-buenos-aires",
+      "sources": [
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "BO": {
+      "last": "2026-12-07T12:56:20Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "BR": {
+      "last": "2026-10-21T11:38:27Z",
+      "result": "market br-brasilia",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "CL": {
+      "last": "2026-10-21T11:41:43Z",
+      "result": "market cl-santiago",
+      "sources": [
+        "allevents.in",
+        "meetup",
+        "dated-list#chile"
+      ]
+    },
+    "CO": {
+      "last": "2026-10-21T11:43:31Z",
+      "result": "market co-bogota",
+      "sources": [
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "EC": {
+      "last": "2026-10-21T11:45:19Z",
+      "result": "market ec-quito",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "FK": {
+      "last": "2026-10-27T14:20:40Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "PY": {
+      "last": "2026-10-27T14:22:32Z",
+      "result": "market py-asuncion",
+      "sources": [
+        "meetup"
+      ]
+    },
+    "PE": {
+      "last": "2026-10-27T14:24:20Z",
+      "result": "market pe-lima",
+      "sources": [
+        "meetup"
+      ]
+    },
+    "UY": {
+      "last": "2026-10-27T14:27:21Z",
+      "result": "market uy-montevideo",
+      "sources": [
+        "meetup"
+      ]
+    },
+    "VE": {
+      "last": "2026-10-27T14:29:14Z",
+      "result": "market ve-caracas",
+      "sources": [
+        "allevents.in"
+      ]
+    },
+    "AT": {
+      "last": "2026-10-27T14:30:49Z",
+      "result": "market at-vienna",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "BE": {
+      "last": "2026-10-27T14:33:07Z",
+      "result": "market be-brussels",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "FR": {
+      "last": "2026-10-27T14:35:04Z",
+      "result": "market fr-paris",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "DE": {
+      "last": "2026-10-27T14:37:00Z",
+      "result": "market de-berlin",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "LI": {
+      "last": "2026-10-27T14:38:41Z",
+      "result": "market li-vaduz",
+      "sources": [
+        "allevents.in"
+      ]
+    },
+    "LU": {
+      "last": "2026-11-03T16:12:03Z",
+      "result": "market lu-luxembourg",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "MC": {
+      "last": "2026-11-03T16:13:52Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "CH": {
+      "last": "2026-11-03T16:15:36Z",
+      "result": "market ch-bern",
+      "sources": [
+        "ticketmaster",
+        "meetup"
+      ]
+    },
+    "NL": {
+      "last": "2026-11-03T16:17:09Z",
+      "result": "market nl-amsterdam",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "AX": {
+      "last": "2026-11-03T16:18:33Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "DK": {
+      "last": "2026-11-03T16:19:51Z",
+      "result": "market dk-copenhagen",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "EE": {
+      "last": "2026-11-03T16:21:11Z",
+      "result": "market ee-tallinn",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "FO": {
+      "last": "2026-11-03T16:22:41Z",
+      "result": "market fo-torshavn",
+      "sources": [
+        "allevents.in"
+      ]
+    },
+    "FI": {
+      "last": "2026-11-03T16:24:03Z",
+      "result": "market fi-helsinki",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "GG": {
+      "last": "2026-11-03T16:25:28Z",
+      "result": "market gg-saint-peter-port",
+      "sources": [
+        "allevents.in"
+      ]
+    },
+    "IS": {
+      "last": "2026-11-12T13:01:19Z",
+      "result": "market is-reykjavik",
+      "sources": [
+        "allevents.in"
+      ]
+    },
+    "IE": {
+      "last": "2026-11-12T13:03:06Z",
+      "result": "market ie-dublin",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "IM": {
+      "last": "2026-11-12T13:04:29Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "JE": {
+      "last": "2026-11-12T13:05:50Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "LV": {
+      "last": "2026-11-12T13:07:16Z",
+      "result": "market lv-riga",
+      "sources": [
+        "meetup"
+      ]
+    },
+    "LT": {
+      "last": "2026-11-12T13:08:39Z",
+      "result": "market lt-vilnius",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "NO": {
+      "last": "2026-11-12T13:09:56Z",
+      "result": "market no-oslo",
+      "sources": [
+        "ticketmaster",
+        "luma",
+        "meetup"
+      ]
+    },
+    "SJ": {
+      "last": "2026-11-12T13:11:17Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "SE": {
+      "last": "2026-11-12T13:12:28Z",
+      "result": "market se-stockholm",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "GB": {
+      "last": "2026-11-12T13:13:55Z",
+      "result": "market gb-london",
+      "sources": [
+        "ticketmaster",
+        "seatgeek",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "AL": {
+      "last": "2026-11-19T16:26:44Z",
+      "result": "no sources yet",
+      "probed": 7
+    },
+    "AD": {
+      "last": "2026-11-19T16:28:07Z",
+      "result": "market ad-andorra-la-vella",
+      "sources": [
+        "meetup"
+      ]
+    },
+    "BA": {
+      "last": "2026-11-19T16:29:30Z",
+      "result": "market ba-sarajevo",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "HR": {
+      "last": "2026-11-19T16:30:52Z",
+      "result": "market hr-zagreb",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "CY": {
+      "last": "2026-11-19T16:32:10Z",
+      "result": "market cy-nicosia",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "GI": {
+      "last": "2026-11-19T16:33:33Z",
+      "result": "market gi-gibraltar",
+      "sources": [
+        "allevents.in"
+      ]
+    },
+    "GR": {
+      "last": "2026-11-19T16:34:54Z",
+      "result": "market gr-athens",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "IT": {
+      "last": "2026-11-19T16:38:14Z",
+      "result": "market it-rome",
+      "sources": [
+        "ticketmaster",
+        "luma"
+      ]
+    },
+    "XK": {
+      "last": "2026-11-19T16:39:41Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "MT": {
+      "last": "2026-11-19T16:40:54Z",
+      "result": "market mt-valletta",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "ME": {
+      "last": "2026-11-30T16:07:28Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "MK": {
+      "last": "2026-11-30T16:08:52Z",
+      "result": "market mk-skopje",
+      "sources": [
+        "allevents.in"
+      ]
+    },
+    "PT": {
+      "last": "2026-11-30T16:10:38Z",
+      "result": "market pt-lisbon",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "SM": {
+      "last": "2026-11-30T16:12:30Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "RS": {
+      "last": "2026-11-30T16:13:55Z",
+      "result": "market rs-belgrade",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "CS": {
+      "last": "2026-11-30T16:13:55Z",
+      "result": "no gazetteer city"
+    },
+    "SI": {
+      "last": "2026-11-30T16:15:15Z",
+      "result": "market si-ljubljana",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "ES": {
+      "last": "2026-11-30T16:17:28Z",
+      "result": "market es-madrid",
+      "sources": [
+        "ticketmaster",
+        "luma",
+        "meetup"
+      ]
+    },
+    "VA": {
+      "last": "2026-11-30T16:19:10Z",
+      "result": "no sources yet",
+      "probed": 3
+    },
+    "BY": {
+      "last": "2026-11-30T16:20:37Z",
+      "result": "market by-minsk",
+      "sources": [
+        "allevents.in"
+      ]
+    },
+    "BG": {
+      "last": "2026-12-07T12:57:42Z",
+      "result": "market bg-sofia",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    },
+    "CZ": {
+      "last": "2026-12-07T12:59:07Z",
+      "result": "market cz-prague",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "HU": {
+      "last": "2026-12-07T13:03:24Z",
+      "result": "market hu-budapest",
+      "sources": [
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "MD": {
+      "last": "2026-12-07T13:04:43Z",
+      "result": "market md-chisinau",
+      "sources": [
+        "allevents.in"
+      ]
+    },
+    "PL": {
+      "last": "2026-12-07T13:06:03Z",
+      "result": "market pl-warsaw",
+      "sources": [
+        "ticketmaster",
+        "allevents.in",
+        "luma",
+        "meetup"
+      ]
+    },
+    "RO": {
+      "last": "2026-12-07T13:07:19Z",
+      "result": "market ro-bucharest",
+      "sources": [
+        "allevents.in",
+        "meetup"
+      ]
+    }
+  }
+}

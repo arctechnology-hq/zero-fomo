@@ -1,0 +1,52 @@
+{
+ "market": "kn-basseterre",
+ "generated_at": "2026-12-07T11:40:26Z",
+ "sources_run": [
+  "eventbrite",
+  "ticketpal",
+  "trinijunglejuice",
+  "community",
+  "allevents.in"
+ ],
+ "raw": 18,
+ "unique": 17,
+ "exported": 13,
+ "review": 4,
+ "sources": [
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 10,
+   "pages": 3,
+   "note": ""
+  },
+  {
+   "name": "ticketpal",
+   "ok": true,
+   "events": 0,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "trinijunglejuice",
+   "ok": true,
+   "events": 2,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 6,
+   "pages": 6,
+   "note": ""
+  }
+ ]
+}

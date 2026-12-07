@@ -1,0 +1,28 @@
+{
+ "market": "is-reykjavik",
+ "generated_at": "2026-12-07T11:39:23Z",
+ "sources_run": [
+  "allevents.in",
+  "community"
+ ],
+ "raw": 44,
+ "unique": 44,
+ "exported": 43,
+ "review": 1,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 44,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

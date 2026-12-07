@@ -1,0 +1,28 @@
+{
+ "market": "bq-kralendijk",
+ "generated_at": "2026-12-07T11:22:03Z",
+ "sources_run": [
+  "tribe",
+  "community"
+ ],
+ "raw": 20,
+ "unique": 20,
+ "exported": 20,
+ "review": 0,
+ "sources": [
+  {
+   "name": "tribe",
+   "ok": true,
+   "events": 20,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

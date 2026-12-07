@@ -1,0 +1,60 @@
+{
+ "market": "tt-port-of-spain",
+ "generated_at": "2026-12-07T11:49:48Z",
+ "sources_run": [
+  "eventbrite",
+  "trinijunglejuice",
+  "islandetickets",
+  "beatstorapon",
+  "tikkets",
+  "community"
+ ],
+ "raw": 164,
+ "unique": 152,
+ "exported": 141,
+ "review": 11,
+ "sources": [
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 19,
+   "pages": 4,
+   "note": ""
+  },
+  {
+   "name": "trinijunglejuice",
+   "ok": true,
+   "events": 75,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "islandetickets",
+   "ok": true,
+   "events": 58,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "beatstorapon",
+   "ok": true,
+   "events": 11,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "tikkets",
+   "ok": true,
+   "events": 1,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

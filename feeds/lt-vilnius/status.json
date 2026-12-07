@@ -1,0 +1,36 @@
+{
+ "market": "lt-vilnius",
+ "generated_at": "2026-12-07T11:42:10Z",
+ "sources_run": [
+  "allevents.in",
+  "meetup",
+  "community"
+ ],
+ "raw": 81,
+ "unique": 79,
+ "exported": 75,
+ "review": 4,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 74,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 7,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

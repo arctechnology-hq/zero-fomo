@@ -1,0 +1,28 @@
+{
+ "market": "gi-gibraltar",
+ "generated_at": "2026-12-07T11:37:02Z",
+ "sources_run": [
+  "allevents.in",
+  "community"
+ ],
+ "raw": 12,
+ "unique": 12,
+ "exported": 11,
+ "review": 1,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 12,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

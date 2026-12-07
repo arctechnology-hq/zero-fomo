@@ -1,0 +1,28 @@
+{
+ "market": "ad-andorra-la-vella",
+ "generated_at": "2026-12-07T11:16:32Z",
+ "sources_run": [
+  "meetup",
+  "community"
+ ],
+ "raw": 3,
+ "unique": 3,
+ "exported": 3,
+ "review": 0,
+ "sources": [
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 3,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

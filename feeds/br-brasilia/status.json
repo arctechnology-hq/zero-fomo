@@ -1,0 +1,36 @@
+{
+ "market": "br-brasilia",
+ "generated_at": "2026-12-07T11:22:20Z",
+ "sources_run": [
+  "allevents.in",
+  "meetup",
+  "community"
+ ],
+ "raw": 24,
+ "unique": 22,
+ "exported": 20,
+ "review": 2,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 22,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 2,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "market": "bs-alice-town",
+ "generated_at": "2026-12-07T11:22:25Z",
+ "sources_run": [
+  "bahamas.com",
+  "dated-list#waterwayguide",
+  "ics#rwbimini",
+  "community"
+ ],
+ "raw": 20,
+ "unique": 20,
+ "exported": 20,
+ "review": 0,
+ "sources": [
+  {
+   "name": "bahamas.com",
+   "ok": true,
+   "events": 1,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "dated-list#waterwayguide",
+   "ok": true,
+   "events": 16,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "ics#rwbimini",
+   "ok": true,
+   "events": 3,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

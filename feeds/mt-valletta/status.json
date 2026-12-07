@@ -1,0 +1,36 @@
+{
+ "market": "mt-valletta",
+ "generated_at": "2026-12-07T11:43:15Z",
+ "sources_run": [
+  "allevents.in",
+  "meetup",
+  "community"
+ ],
+ "raw": 73,
+ "unique": 72,
+ "exported": 68,
+ "review": 4,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 61,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 12,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

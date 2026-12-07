@@ -1,0 +1,28 @@
+{
+ "market": "pa-panama-city",
+ "generated_at": "2026-12-07T11:45:08Z",
+ "sources_run": [
+  "allevents.in",
+  "community"
+ ],
+ "raw": 26,
+ "unique": 26,
+ "exported": 22,
+ "review": 4,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 26,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

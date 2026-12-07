@@ -1,0 +1,52 @@
+{
+ "market": "cw-willemstad",
+ "generated_at": "2026-12-07T11:31:45Z",
+ "sources_run": [
+  "eventbrite",
+  "islandetickets",
+  "trinijunglejuice",
+  "community",
+  "allevents.in"
+ ],
+ "raw": 32,
+ "unique": 31,
+ "exported": 25,
+ "review": 6,
+ "sources": [
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 16,
+   "pages": 4,
+   "note": ""
+  },
+  {
+   "name": "islandetickets",
+   "ok": true,
+   "events": 0,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "trinijunglejuice",
+   "ok": true,
+   "events": 0,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 16,
+   "pages": 6,
+   "note": ""
+  }
+ ]
+}

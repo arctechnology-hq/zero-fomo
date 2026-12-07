@@ -1,0 +1,44 @@
+{
+ "market": "no-oslo",
+ "generated_at": "2026-12-07T11:44:54Z",
+ "sources_run": [
+  "ticketmaster",
+  "luma",
+  "meetup",
+  "community"
+ ],
+ "raw": 300,
+ "unique": 283,
+ "exported": 282,
+ "review": 1,
+ "sources": [
+  {
+   "name": "ticketmaster",
+   "ok": true,
+   "events": 275,
+   "pages": 2,
+   "note": ""
+  },
+  {
+   "name": "luma",
+   "ok": true,
+   "events": 14,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 11,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

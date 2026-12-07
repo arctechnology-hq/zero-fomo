@@ -1,0 +1,44 @@
+{
+ "market": "cl-santiago",
+ "generated_at": "2026-12-07T11:25:12Z",
+ "sources_run": [
+  "allevents.in",
+  "meetup",
+  "dated-list#chile",
+  "community"
+ ],
+ "raw": 50,
+ "unique": 48,
+ "exported": 48,
+ "review": 0,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 40,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 6,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "dated-list#chile",
+   "ok": true,
+   "events": 4,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

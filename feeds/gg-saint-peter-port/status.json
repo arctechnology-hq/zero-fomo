@@ -1,0 +1,28 @@
+{
+ "market": "gg-saint-peter-port",
+ "generated_at": "2026-12-07T11:36:50Z",
+ "sources_run": [
+  "allevents.in",
+  "community"
+ ],
+ "raw": 43,
+ "unique": 43,
+ "exported": 39,
+ "review": 4,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 43,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

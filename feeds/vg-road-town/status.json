@@ -1,0 +1,52 @@
+{
+ "market": "vg-road-town",
+ "generated_at": "2026-12-07T11:57:23Z",
+ "sources_run": [
+  "allevents.in",
+  "community",
+  "eventbrite",
+  "html-cards#welcometovi",
+  "dated-list#concerts"
+ ],
+ "raw": 52,
+ "unique": 48,
+ "exported": 43,
+ "review": 5,
+ "sources": [
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 11,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  },
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 12,
+   "pages": 3,
+   "note": ""
+  },
+  {
+   "name": "html-cards#welcometovi",
+   "ok": true,
+   "events": 16,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "dated-list#concerts",
+   "ok": true,
+   "events": 13,
+   "pages": 1,
+   "note": ""
+  }
+ ]
+}

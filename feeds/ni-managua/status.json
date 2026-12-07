@@ -1,0 +1,60 @@
+{
+ "market": "ni-managua",
+ "generated_at": "2026-12-07T11:44:19Z",
+ "sources_run": [
+  "community",
+  "eventbrite",
+  "jsonld#salsavida",
+  "html-cards#meticket",
+  "allevents.in",
+  "jsonld#happeningnext"
+ ],
+ "raw": 22,
+ "unique": 21,
+ "exported": 16,
+ "review": 5,
+ "sources": [
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  },
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 10,
+   "pages": 4,
+   "note": ""
+  },
+  {
+   "name": "jsonld#salsavida",
+   "ok": true,
+   "events": 8,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "html-cards#meticket",
+   "ok": true,
+   "events": 2,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 0,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "jsonld#happeningnext",
+   "ok": true,
+   "events": 2,
+   "pages": 1,
+   "note": ""
+  }
+ ]
+}

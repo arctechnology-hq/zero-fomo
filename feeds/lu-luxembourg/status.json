@@ -1,0 +1,44 @@
+{
+ "market": "lu-luxembourg",
+ "generated_at": "2026-12-07T11:42:27Z",
+ "sources_run": [
+  "ticketmaster",
+  "allevents.in",
+  "meetup",
+  "community"
+ ],
+ "raw": 86,
+ "unique": 85,
+ "exported": 83,
+ "review": 2,
+ "sources": [
+  {
+   "name": "ticketmaster",
+   "ok": true,
+   "events": 2,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 75,
+   "pages": 6,
+   "note": ""
+  },
+  {
+   "name": "meetup",
+   "ok": true,
+   "events": 9,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "market": "bs-george-town",
+ "generated_at": "2026-12-07T11:23:06Z",
+ "sources_run": [
+  "bahamas.com",
+  "community",
+  "eventbrite",
+  "allevents.in"
+ ],
+ "raw": 63,
+ "unique": 59,
+ "exported": 54,
+ "review": 5,
+ "sources": [
+  {
+   "name": "bahamas.com",
+   "ok": true,
+   "events": 14,
+   "pages": 1,
+   "note": ""
+  },
+  {
+   "name": "community",
+   "ok": true,
+   "events": 0,
+   "pages": 0,
+   "note": "no approved submissions yet"
+  },
+  {
+   "name": "eventbrite",
+   "ok": true,
+   "events": 16,
+   "pages": 3,
+   "note": ""
+  },
+  {
+   "name": "allevents.in",
+   "ok": true,
+   "events": 33,
+   "pages": 6,
+   "note": ""
+  }
+ ]
+}

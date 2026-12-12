@@ -1,0 +1,29 @@
+{
+  "id": "ax-mariehamn",
+  "name": "Mariehamn, Aland Islands",
+  "country": "AX",
+  "tz": "Europe/Mariehamn",
+  "lat": 60.0973,
+  "lng": 19.9348,
+  "radius_km": 25,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-12-11",
+  "sources": {
+    "html-cards#ticketfairy": {
+      "urls": [
+        "https://www.ticketfairy.com/events/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Mariehamn, Aland Islands",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Aland Islands events tickets",
+        "probe_events": 12,
+        "from": "https://www.ticketfairy.com/events-in-sund"
+      }
+    },
+    "community": {}
+  }
+}

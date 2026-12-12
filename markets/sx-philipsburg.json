@@ -20,6 +20,21 @@
         "st. martin"
       ]
     },
-    "community": {}
+    "community": {},
+    "allevents.in": {
+      "city": "philipsburg-sm",
+      "countries": [
+        "sint maarten",
+        "st. maarten",
+        "st maarten",
+        "saint-martin"
+      ],
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Philipsburg Sint Maarten what's on this week",
+        "probe_events": 13,
+        "from": ""
+      }
+    }
   }
 }

@@ -1,0 +1,88 @@
+{
+  "id": "je-saint-helier",
+  "name": "Saint Helier, Jersey",
+  "country": "JE",
+  "tz": "Europe/Jersey",
+  "lat": 49.188,
+  "lng": -2.1049,
+  "radius_km": 25,
+  "currency": "GBP",
+  "auto": true,
+  "created": "2026-12-11",
+  "sources": {
+    "eventbrite": {
+      "slug": "jersey--jersey",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Saint Helier Jersey what's on this week",
+        "probe_events": 100,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "st-helier",
+      "countries": [
+        "jersey"
+      ],
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Saint Helier Jersey concerts parties tickets",
+        "probe_events": 18,
+        "from": ""
+      }
+    },
+    "html-cards#jersey": {
+      "urls": [
+        "https://www.jersey.com/things-to-do/events/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Saint Helier, Jersey",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Saint Helier Jersey events calendar",
+        "probe_events": 43,
+        "from": "https://www.jersey.com/things-to-do/events/"
+      }
+    },
+    "jsonld#stnj": {
+      "urls": [
+        "https://www.stnj.org/events/all"
+      ],
+      "venue_default": "Saint Helier, Jersey",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Jersey events tickets",
+        "probe_events": 7,
+        "from": "https://www.stnj.org/events/all"
+      }
+    },
+    "html-cards#loewsjersey": {
+      "urls": [
+        "https://loewsjersey.com/events"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Saint Helier, Jersey",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Jersey events tickets",
+        "probe_events": 11,
+        "from": "https://loewsjersey.com/events"
+      }
+    },
+    "rss#vibrantjersey": {
+      "urls": [
+        "https://www.vibrantjersey.je/events/feed/"
+      ],
+      "venue_default": "Saint Helier, Jersey",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Saint Helier Jersey church festival fun fair",
+        "probe_events": 6,
+        "from": "https://www.vibrantjersey.je/event/fete-de-st-helier-2026/"
+      }
+    },
+    "community": {}
+  }
+}

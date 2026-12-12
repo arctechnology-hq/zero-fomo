@@ -16,6 +16,74 @@
         "aruba"
       ]
     },
-    "community": {}
+    "community": {},
+    "allevents.in": {
+      "city": "oranjestad-aw",
+      "countries": [
+        "aruba"
+      ],
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Oranjestad Aruba what's on this week",
+        "probe_events": 22,
+        "from": ""
+      }
+    },
+    "html-cards#arubaparty": {
+      "urls": [
+        "https://arubaparty.com/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Oranjestad, Aruba",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Oranjestad Aruba what's on this week",
+        "probe_events": 22,
+        "from": "https://arubaparty.com/events"
+      }
+    },
+    "html-cards#destinito": {
+      "urls": [
+        "https://destinito.com/aruba/Events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Oranjestad, Aruba",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Oranjestad Aruba what's on this week",
+        "probe_events": 20,
+        "from": "https://destinito.com/aruba/Events"
+      }
+    },
+    "html-cards#arubadiscovery": {
+      "urls": [
+        "https://arubadiscovery.com/events/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Oranjestad, Aruba",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Oranjestad Aruba what's on this week",
+        "probe_events": 16,
+        "from": "https://arubadiscovery.com/events/"
+      }
+    },
+    "html-cards#visitaruba365": {
+      "urls": [
+        "https://visitaruba365.com/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Oranjestad, Aruba",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Aruba events tickets",
+        "probe_events": 8,
+        "from": "https://visitaruba365.com/events"
+      }
+    }
   }
 }

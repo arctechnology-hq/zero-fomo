@@ -1,0 +1,71 @@
+{
+  "id": "sj-longyearbyen",
+  "name": "Longyearbyen, Svalbard and Jan Mayen",
+  "country": "SJ",
+  "tz": "Arctic/Longyearbyen",
+  "lat": 78.2233,
+  "lng": 15.6469,
+  "radius_km": 25,
+  "currency": "NOK",
+  "auto": true,
+  "created": "2026-12-11",
+  "sources": {
+    "allevents.in": {
+      "city": "hammerfest",
+      "countries": [
+        "svalbard and jan mayen",
+        "svalbard",
+        "jan mayen"
+      ],
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Svalbard and Jan Mayen events tickets",
+        "probe_events": 5,
+        "from": ""
+      }
+    },
+    "html-cards#visitsvalbard": {
+      "urls": [
+        "https://www.visitsvalbard.com/en/things-to-do/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Longyearbyen, Svalbard and Jan Mayen",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Longyearbyen Svalbard and Jan Mayen events calendar",
+        "probe_events": 7,
+        "from": "https://www.visitsvalbard.com/en/things-to-do/events"
+      }
+    },
+    "html-cards#en": {
+      "urls": [
+        "https://en.visitsvalbard.com/whats-on"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Longyearbyen, Svalbard and Jan Mayen",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Longyearbyen Svalbard and Jan Mayen events calendar",
+        "probe_events": 7,
+        "from": "https://en.visitsvalbard.com/whats-on"
+      }
+    },
+    "html-cards#skiddle": {
+      "urls": [
+        "https://www.skiddle.com/whats-on/Svalbard And Jan Mayen/"
+      ],
+      "href_marker": "/whats-on/",
+      "venue_default": "Longyearbyen, Svalbard and Jan Mayen",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Svalbard and Jan Mayen events tickets",
+        "probe_events": 3,
+        "from": "https://www.skiddle.com/whats-on/Svalbard And Jan Mayen/"
+      }
+    },
+    "community": {}
+  }
+}

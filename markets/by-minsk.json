@@ -16,12 +16,74 @@
         "belarus"
       ],
       "_auto": {
-        "adopted": "2026-11-30",
-        "via": "guess",
-        "probe_events": 6,
+        "adopted": "2026-12-11",
+        "via": "search:Minsk Belarus events calendar",
+        "probe_events": 5,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "ics#hubl": {
+      "urls": [
+        "https://hubl.by/minsk/afisha.ics"
+      ],
+      "venue_default": "Minsk, Belarus",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Minsk Belarus events calendar",
+        "probe_events": 100,
+        "from": "https://hubl.by/minsk/afisha"
+      }
+    },
+    "html-cards#allevents": {
+      "urls": [
+        "https://all-events.ru/events/calendar/city-is-minsk/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Minsk, Belarus",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Minsk Belarus events calendar",
+        "probe_events": 3,
+        "from": "https://all-events.ru/events/calendar/city-is-minsk/"
+      }
+    },
+    "jsonld#howdidimissthat": {
+      "urls": [
+        "https://howdidimissthat.com/en/minsk/this-week"
+      ],
+      "venue_default": "Minsk, Belarus",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Minsk Belarus what's on this week",
+        "probe_events": 19,
+        "from": "https://howdidimissthat.com/en/minsk/this-week"
+      }
+    },
+    "jsonld#startickets": {
+      "urls": [
+        "https://www.startickets.com/events"
+      ],
+      "venue_default": "Minsk, Belarus",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Belarus events tickets",
+        "probe_events": 25,
+        "from": "https://www.startickets.com/belarus-tickets"
+      }
+    },
+    "jsonld#bezkassira": {
+      "urls": [
+        "https://bezkassira.by/events/concert-minsk/"
+      ],
+      "venue_default": "Minsk, Belarus",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Minsk Belarus concerts parties tickets",
+        "probe_events": 45,
+        "from": "https://bezkassira.by/events/concert-minsk/"
+      }
+    }
   }
 }

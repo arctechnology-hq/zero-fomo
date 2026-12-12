@@ -30,6 +30,54 @@
         "grenada"
       ]
     },
-    "community": {}
+    "community": {},
+    "allevents.in": {
+      "city": "st-georges",
+      "countries": [
+        "grenada"
+      ],
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:St. George's Grenada events calendar",
+        "probe_events": 14,
+        "from": ""
+      }
+    },
+    "jsonld#salsavida": {
+      "urls": [
+        "https://www.salsavida.com/guides/grenada/saint-georges/"
+      ],
+      "venue_default": "St. George's, Grenada",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:St. George's Grenada events calendar",
+        "probe_events": 16,
+        "from": "https://www.salsavida.com/guides/grenada/saint-georges/"
+      }
+    },
+    "jsonld#rockhopping": {
+      "urls": [
+        "https://rockhopping.com/grenada/this-weekend"
+      ],
+      "venue_default": "St. George's, Grenada",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:St. George's Grenada what's on this week",
+        "probe_events": 5,
+        "from": "https://rockhopping.com/grenada/this-weekend"
+      }
+    },
+    "jsonld#startickets": {
+      "urls": [
+        "https://www.startickets.com/events"
+      ],
+      "venue_default": "St. George's, Grenada",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Grenada events tickets",
+        "probe_events": 25,
+        "from": "https://www.startickets.com/cityguides/gd-gd"
+      }
+    }
   }
 }

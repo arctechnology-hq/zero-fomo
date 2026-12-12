@@ -1,0 +1,51 @@
+{
+  "id": "xk-pristina",
+  "name": "Pristina, Kosovo",
+  "country": "XK",
+  "tz": "Europe/Belgrade",
+  "lat": 42.6727,
+  "lng": 21.1669,
+  "radius_km": 40,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-12-11",
+  "sources": {
+    "jsonld#salsavida": {
+      "urls": [
+        "https://www.salsavida.com/guides/kosovo/pristina/"
+      ],
+      "venue_default": "Pristina, Kosovo",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Pristina Kosovo events calendar",
+        "probe_events": 5,
+        "from": "https://www.salsavida.com/guides/kosovo/pristina/"
+      }
+    },
+    "jsonld#startickets": {
+      "urls": [
+        "https://www.startickets.com/events"
+      ],
+      "venue_default": "Pristina, Kosovo",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Kosovo events tickets",
+        "probe_events": 25,
+        "from": "https://www.startickets.com/kosovo-tickets"
+      }
+    },
+    "jsonld#koobit": {
+      "urls": [
+        "https://www.koobit.com/calendar/"
+      ],
+      "venue_default": "Pristina, Kosovo",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Kosovo events tickets",
+        "probe_events": 39,
+        "from": "https://www.koobit.com/kosovo-l1163"
+      }
+    },
+    "community": {}
+  }
+}

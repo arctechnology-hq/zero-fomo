@@ -21,6 +21,42 @@
         "dominica"
       ]
     },
-    "community": {}
+    "community": {},
+    "allevents.in": {
+      "city": "roseau-go",
+      "countries": [
+        "dominica"
+      ],
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Roseau Dominica events calendar",
+        "probe_events": 8,
+        "from": ""
+      }
+    },
+    "jsonld#happeningnext": {
+      "urls": [
+        "https://happeningnext.com/roseau-go"
+      ],
+      "venue_default": "Roseau, Dominica",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Roseau Dominica events calendar",
+        "probe_events": 8,
+        "from": "https://happeningnext.com/roseau-go"
+      }
+    },
+    "dated-list#dominicavisit": {
+      "urls": [
+        "https://www.dominicavisit.com/dominica-carnival-2027"
+      ],
+      "venue_default": "Roseau, Dominica",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Dominica events tickets",
+        "probe_events": 8,
+        "from": "https://www.dominicavisit.com/dominica-carnival-2027"
+      }
+    }
   }
 }

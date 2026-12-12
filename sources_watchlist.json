@@ -277,9 +277,9 @@
       "kind": "status",
       "url": "https://meetup",
       "alert_when_alive": false,
-      "adopt": "mc-monaco: meetup {\"location\": \"mc--Monaco\", \"countries\": [\"monaco\"]}",
+      "adopt": "al-tirana: meetup {\"location\": \"al--Tirana\", \"countries\": [\"albania\"]}",
       "_auto": {
-        "seen": "2026-12-05",
+        "seen": "2026-12-11",
         "probe_events": 2
       }
     },
@@ -356,7 +356,7 @@
       "alert_when_alive": false,
       "adopt": "al-tirana: html-cards#visittirana {\"urls\": [\"https://www.visit-tirana.com/\"], \"href_marker\": \"/events/\", \"venue_default\": \"Tirana, Albania\", \"detail_cap\": 20}",
       "_auto": {
-        "seen": "2026-11-19",
+        "seen": "2026-12-11",
         "probe_events": 1
       }
     },
@@ -380,17 +380,6 @@
       "_auto": {
         "retired": "2026-11-30",
         "reason": "dead/failed"
-      }
-    },
-    {
-      "name": "ai-the-valley html-cards#anguillaferrytimes (pruned, 0 upcoming)",
-      "kind": "status",
-      "url": "https://www.anguillaferrytimes.com/events",
-      "alert_when_alive": false,
-      "adopt": "ai-the-valley: html-cards#anguillaferrytimes {\"urls\": [\"https://www.anguillaferrytimes.com/events\"], \"href_marker\": \"/events/\", \"venue_default\": \"The Valley, Anguilla\", \"detail_cap\": 20}",
-      "_auto": {
-        "pruned": "2026-11-30",
-        "probe_events": 0
       }
     },
     {
@@ -442,9 +431,9 @@
       "kind": "status",
       "url": "https://eventbrite",
       "alert_when_alive": false,
-      "adopt": "gt-guatemala-city: eventbrite {\"slug\": \"guatemala\"}",
+      "adopt": "xk-pristina: eventbrite {\"slug\": \"kosovo--pristina\"}",
       "_auto": {
-        "seen": "2026-12-05",
+        "seen": "2026-12-11",
         "probe_events": 2
       }
     },
@@ -533,6 +522,94 @@
       "adopt": "uy-montevideo: html-cards#loveuruguay {\"urls\": [\"https://loveuruguay.com/events\"], \"href_marker\": \"/events/\", \"venue_default\": \"Montevideo, Uruguay\", \"detail_cap\": 20}",
       "_auto": {
         "seen": "2026-12-05",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "bs-alice-town html-cards#bahamaslocal (retired)",
+      "kind": "status",
+      "url": "https://www.bahamaslocal.com/events/",
+      "alert_when_alive": true,
+      "adopt": "bs-marsh-harbour: html-cards#bahamaslocal {\"urls\": [\"https://www.bahamaslocal.com/events/\"], \"href_marker\": \"/event/\", \"venue_default\": \"Marsh Harbour, Abaco\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-12-11",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "aw-oranjestad rss#jambase (2 upcoming)",
+      "kind": "status",
+      "url": "https://www.jambase.com/concerts/aw/~/concerts-in-oranjestad",
+      "alert_when_alive": false,
+      "adopt": "aw-oranjestad: rss#jambase {\"urls\": [\"https://www.jambase.com/feed\"], \"venue_default\": \"Oranjestad, Aruba\"}",
+      "_auto": {
+        "seen": "2026-12-11",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "dm-roseau wp-posts#xperiencedominica (1 upcoming)",
+      "kind": "status",
+      "url": "https://xperiencedominica.com/dominica-festivals-calendar-2026-2027/",
+      "alert_when_alive": false,
+      "adopt": "dm-roseau: wp-posts#xperiencedominica {\"base\": \"https://xperiencedominica.com\", \"type\": \"xdm_event\", \"venue_default\": \"Roseau, Dominica\"}",
+      "_auto": {
+        "seen": "2026-12-11",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "lv-riga jsonld#theticketers (1 upcoming)",
+      "kind": "status",
+      "url": "https://theticketers.com/latvia/events",
+      "alert_when_alive": false,
+      "adopt": "lv-riga: jsonld#theticketers {\"urls\": [\"https://theticketers.com/latvia/events\"], \"venue_default\": \"Riga, Latvia\"}",
+      "_auto": {
+        "seen": "2026-12-11",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "lv-riga jsonld#stayrigalatvia (1 upcoming)",
+      "kind": "status",
+      "url": "https://stayrigalatvia.com/riga-events-calendar",
+      "alert_when_alive": false,
+      "adopt": "lv-riga: jsonld#stayrigalatvia {\"urls\": [\"https://stayrigalatvia.com/riga-events-calendar\"], \"venue_default\": \"Riga, Latvia\"}",
+      "_auto": {
+        "seen": "2026-12-11",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "sx-philipsburg jsonld#djsnakesxm (1 upcoming)",
+      "kind": "status",
+      "url": "https://djsnakesxm.com/",
+      "alert_when_alive": false,
+      "adopt": "sx-philipsburg: jsonld#djsnakesxm {\"urls\": [\"https://djsnakesxm.com/\"], \"venue_default\": \"Philipsburg, Sint Maarten\"}",
+      "_auto": {
+        "seen": "2026-12-11",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "al-tirana dated-list#tiranatimes (2 upcoming)",
+      "kind": "status",
+      "url": "https://www.tiranatimes.com/",
+      "alert_when_alive": false,
+      "adopt": "al-tirana: dated-list#tiranatimes {\"urls\": [\"https://www.tiranatimes.com/\"], \"venue_default\": \"Tirana, Albania\"}",
+      "_auto": {
+        "seen": "2026-12-11",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "xk-pristina allevents.in (1 upcoming)",
+      "kind": "status",
+      "url": "https://allevents.in",
+      "alert_when_alive": false,
+      "adopt": "xk-pristina: allevents.in {\"city\": \"pristina\", \"countries\": [\"kosovo\"]}",
+      "_auto": {
+        "seen": "2026-12-11",
         "probe_events": 1
       }
     }

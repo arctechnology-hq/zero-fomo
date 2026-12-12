@@ -1,0 +1,76 @@
+{
+  "id": "al-tirana",
+  "name": "Tirana, Albania",
+  "country": "AL",
+  "tz": "Europe/Tirane",
+  "lat": 41.3274,
+  "lng": 19.8187,
+  "radius_km": 40,
+  "currency": "ALL",
+  "auto": true,
+  "created": "2026-12-11",
+  "sources": {
+    "eventbrite": {
+      "slug": "albania--tirana",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Tirana Albania what's on this week",
+        "probe_events": 10,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "tirane",
+      "countries": [
+        "albania"
+      ],
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Tirana Albania what's on this week",
+        "probe_events": 20,
+        "from": ""
+      }
+    },
+    "dated-list#albaniaguidebook": {
+      "urls": [
+        "https://albaniaguidebook.com/entertainment/albania-events-calendar/"
+      ],
+      "venue_default": "Tirana, Albania",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Tirana Albania what's on this week",
+        "probe_events": 12,
+        "from": "https://albaniaguidebook.com/entertainment/albania-events-calendar/"
+      }
+    },
+    "html-cards#sphere": {
+      "urls": [
+        "https://sphere.al/en"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Tirana, Albania",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Albania events tickets",
+        "probe_events": 7,
+        "from": "https://sphere.al/en"
+      }
+    },
+    "html-cards#albgate": {
+      "urls": [
+        "https://albgate.com/events"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Tirana, Albania",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Albania events tickets",
+        "probe_events": 35,
+        "from": "https://albgate.com/events"
+      }
+    },
+    "community": {}
+  }
+}

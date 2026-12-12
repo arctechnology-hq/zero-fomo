@@ -16,12 +16,47 @@
         "gibraltar"
       ],
       "_auto": {
-        "adopted": "2026-11-19",
-        "via": "guess",
-        "probe_events": 16,
+        "adopted": "2026-12-11",
+        "via": "search:Gibraltar Gibraltar events calendar",
+        "probe_events": 10,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "eventbrite": {
+      "slug": "united-kingdom--gibraltar",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Gibraltar events tickets",
+        "probe_events": 3,
+        "from": ""
+      }
+    },
+    "jsonld#rockhopping": {
+      "urls": [
+        "https://rockhopping.com/gibraltar"
+      ],
+      "venue_default": "Gibraltar",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Gibraltar Gibraltar what's on this week",
+        "probe_events": 4,
+        "from": "https://rockhopping.com/gibraltar"
+      }
+    },
+    "html-cards#skiddle": {
+      "urls": [
+        "https://www.skiddle.com/whats-on/Gibraltar/whats-on-in-gibraltar-this-weekend/"
+      ],
+      "href_marker": "/whats-on/",
+      "venue_default": "Gibraltar",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Gibraltar Gibraltar things to do this weekend",
+        "probe_events": 3,
+        "from": "https://www.skiddle.com/whats-on/Gibraltar/whats-on-in-gibraltar-this-weekend/"
+      }
+    }
   }
 }

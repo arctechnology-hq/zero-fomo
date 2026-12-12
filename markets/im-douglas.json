@@ -1,0 +1,48 @@
+{
+  "id": "im-douglas",
+  "name": "Douglas, Isle of Man",
+  "country": "IM",
+  "tz": "Europe/Isle_of_Man",
+  "lat": 54.15,
+  "lng": -4.4833,
+  "radius_km": 25,
+  "currency": "GBP",
+  "auto": true,
+  "created": "2026-12-11",
+  "sources": {
+    "eventbrite": {
+      "slug": "isle-of-man",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Isle of Man events tickets",
+        "probe_events": 41,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "douglas-im",
+      "countries": [
+        "isle of man"
+      ],
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Douglas Isle of Man concerts parties tickets",
+        "probe_events": 32,
+        "from": ""
+      }
+    },
+    "dated-list#jambase": {
+      "urls": [
+        "https://www.jambase.com/concerts/im/~/concerts-in-douglas"
+      ],
+      "venue_default": "Douglas, Isle of Man",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Douglas Isle of Man concerts parties tickets",
+        "probe_events": 13,
+        "from": "https://www.jambase.com/concerts/im/~/concerts-in-douglas"
+      }
+    },
+    "community": {}
+  }
+}

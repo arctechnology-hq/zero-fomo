@@ -1,0 +1,104 @@
+{
+  "id": "me-podgorica",
+  "name": "Podgorica, Montenegro",
+  "country": "ME",
+  "tz": "Europe/Podgorica",
+  "lat": 42.4412,
+  "lng": 19.2631,
+  "radius_km": 40,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-12-11",
+  "sources": {
+    "html-cards#traveltomontenegro": {
+      "urls": [
+        "https://traveltomontenegro.com/en/destinations/cities/podgorica"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Podgorica, Montenegro",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Podgorica Montenegro events calendar",
+        "probe_events": 4,
+        "from": "https://traveltomontenegro.com/en/destinations/cities/podgorica"
+      }
+    },
+    "jsonld#emontenegro": {
+      "urls": [
+        "https://emontenegro.com/en/events/"
+      ],
+      "venue_default": "Podgorica, Montenegro",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Podgorica Montenegro what's on this week",
+        "probe_events": 97,
+        "from": "https://emontenegro.com/en/events/"
+      }
+    },
+    "wp-posts#podgorica": {
+      "base": "https://podgorica.travel",
+      "type": "pt_event",
+      "venue_default": "Podgorica, Montenegro",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Podgorica Montenegro what's on this week",
+        "probe_events": 8,
+        "from": "https://podgorica.travel/en/events-calendar/"
+      }
+    },
+    "jsonld#rockhopping": {
+      "urls": [
+        "https://rockhopping.com/montenegro"
+      ],
+      "venue_default": "Podgorica, Montenegro",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Podgorica Montenegro what's on this week",
+        "probe_events": 3,
+        "from": "https://rockhopping.com/montenegro"
+      }
+    },
+    "dated-list#montenegroguidebook": {
+      "urls": [
+        "https://montenegroguidebook.com/entertainment/montenegro-events-calendar/"
+      ],
+      "venue_default": "Podgorica, Montenegro",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Podgorica Montenegro what's on this week",
+        "probe_events": 3,
+        "from": "https://montenegroguidebook.com/entertainment/montenegro-events-calendar/"
+      }
+    },
+    "html-cards#gigstix": {
+      "urls": [
+        "https://www.gigstix.me/en"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Podgorica, Montenegro",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Montenegro events tickets",
+        "probe_events": 8,
+        "from": "https://www.gigstix.me/en"
+      }
+    },
+    "html-cards#primaseats": {
+      "urls": [
+        "https://www.primaseats.com/events/country/1126"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Podgorica, Montenegro",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Montenegro events tickets",
+        "probe_events": 8,
+        "from": "https://www.primaseats.com/events/country/1126"
+      }
+    },
+    "community": {}
+  }
+}

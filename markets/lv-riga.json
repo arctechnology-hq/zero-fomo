@@ -16,12 +16,57 @@
         "latvia"
       ],
       "_auto": {
-        "adopted": "2026-11-12",
+        "adopted": "2026-12-11",
         "via": "guess",
-        "probe_events": 9,
+        "probe_events": 8,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "eventbrite": {
+      "slug": "latvia",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Latvia events tickets",
+        "probe_events": 14,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "riga-lv",
+      "countries": [
+        "latvia"
+      ],
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Riga Latvia things to do this weekend",
+        "probe_events": 70,
+        "from": ""
+      }
+    },
+    "jsonld#lv": {
+      "urls": [
+        "https://lv.mticket.eu/en"
+      ],
+      "venue_default": "Riga, Latvia",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Latvia events tickets",
+        "probe_events": 9,
+        "from": "https://lv.mticket.eu/en"
+      }
+    },
+    "dated-list#jambase": {
+      "urls": [
+        "https://www.jambase.com/concerts/lv/~/concerts-in-riga"
+      ],
+      "venue_default": "Riga, Latvia",
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Riga Latvia concerts parties tickets",
+        "probe_events": 17,
+        "from": "https://www.jambase.com/concerts/lv/~/concerts-in-riga"
+      }
+    }
   }
 }

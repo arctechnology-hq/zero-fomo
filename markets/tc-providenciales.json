@@ -21,6 +21,34 @@
         "turks and caicos"
       ]
     },
-    "community": {}
+    "community": {},
+    "html-cards#turkstogo": {
+      "urls": [
+        "https://turkstogo.com/events/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Providenciales, Turks & Caicos",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Turks and Caicos Islands events tickets",
+        "probe_events": 4,
+        "from": "https://turkstogo.com/events/"
+      }
+    },
+    "html-cards#skiddle": {
+      "urls": [
+        "https://www.skiddle.com/whats-on/turks-and-caicos-islands/"
+      ],
+      "href_marker": "/whats-on/",
+      "venue_default": "Providenciales, Turks & Caicos",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-11",
+        "via": "search:Turks and Caicos Islands events tickets",
+        "probe_events": 3,
+        "from": "https://www.skiddle.com/whats-on/turks-and-caicos-islands/"
+      }
+    }
   }
 }

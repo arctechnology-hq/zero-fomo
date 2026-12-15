@@ -68,6 +68,11 @@ def append_approved(market: str, event: dict, sid: str):
     event["submission"] = sid
     event["approved_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     event.pop("confidence", None)
+    # An event read from a news article (inbox/news_bridge.py) says so: the
+    # pipeline scores a newspaper report as a listing, not as a forwarded post.
+    sub = load(os.path.join(DATA, market, sid, "submission.json")) or {}
+    if str(sub.get("device") or "").startswith("news:"):
+        event["via"] = "news"
     rows.append(event)
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(rows, fh, ensure_ascii=False, indent=1)

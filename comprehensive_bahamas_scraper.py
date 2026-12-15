@@ -3414,7 +3414,8 @@ class CommunityEventsScraper(BaseScraper):
                 source_url=clean_text(d.get("source_url"))
                     or f"community://{d.get('submission', '')}",
                 description=clean_text(d.get("description")),
-                source_name=self.name,
+                # Read from a news article rather than forwarded by a person
+                source_name="news" if d.get("via") == "news" else self.name,
                 organiser=organiser_name(d.get("organiser") or d.get("organizer")),
             )
             if ev.is_plausible():

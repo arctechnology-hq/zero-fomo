@@ -88,6 +88,8 @@ fi
 if [ "$EXPORT_ONLY" -eq 0 ]; then
   # 1. Community inbox. Best effort: never blocks the scrape.
   say "--- inbox ---"
+  # Local news feeds -> submissions (inbox/news_sources.json); extract reads them next.
+  "$PY" inbox/news_bridge.py --data "$INBOX_DATA_DIR" || say "news step failed ($?)"
   "$PY" inbox/extract.py --data "$INBOX_DATA_DIR" || say "extract step failed ($?)"
   "$PY" inbox/review.py auto || say "review step failed ($?)"
   "$PY" inbox/review.py purge --days 90 || say "purge step failed ($?)"

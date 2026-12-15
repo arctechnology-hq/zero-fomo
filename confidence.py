@@ -58,6 +58,7 @@ SOURCE_CLASS = {
     "bandsintown": AGGREGATOR, "songkick": AGGREGATOR, "reggaeville": AGGREGATOR,
     "beatstorapon": AGGREGATOR, "meetup": AGGREGATOR, "rss": AGGREGATOR,
     "community": COMMUNITY,
+    "news": AGGREGATOR,        # approved from a local news article (inbox/news_bridge.py)
     "manual": CURATED,
 }
 ALL_CLASSES = (CURATED, OFFICIAL, VENUE, MAJOR_TICKETING, TICKETING, ORGANISATION,

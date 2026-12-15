@@ -112,7 +112,7 @@ def apply_overrides(event: dict, sets: list[str]) -> dict:
     for s in sets or []:
         k, _, v = s.partition("=")
         if k in out or k in ("date", "time_start", "time_end", "venue", "price", "name",
-                             "category", "source_url", "description"):
+                             "category", "source_url", "description", "organiser"):
             out[k] = v or None if k in ("date", "time_start", "time_end") else v
     return out
 

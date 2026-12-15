@@ -109,6 +109,8 @@ from dateutil import parser as dateparser
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+import confidence as CONF
+
 # --- optional accelerators (never required) ---------------------------------
 try:
     from rapidfuzz import fuzz as _rapidfuzz  # type: ignore
@@ -356,6 +358,7 @@ class Event:
     lat: Optional[float] = None   # venue coordinates when the source has them
     lng: Optional[float] = None
     country_text: str = ""    # country name or ISO code the source stated (G5: market gate)
+    organiser: str = ""       # who is putting the event on, when the source says (confidence.py)
 
     def completeness(self) -> int:
         return sum(
@@ -779,7 +782,18 @@ def event_from_json_ld(node: dict, source_name: str, fallback_url: str) -> Event
     ev.source_url = clean_text(node.get("url")) or fallback_url
     ev.description = clean_text(node.get("description"))[:600]
     ev.category = infer_category(ev.name, ev.description, str(node.get("@type", "")))
+    ev.organiser = organiser_name(node.get("organizer"))
     return ev
+
+
+def organiser_name(value) -> str:
+    """Organiser from a schema.org `organizer` / Eventbrite `primary_organizer`
+    value: a string, a {"name": ...} object, or a list of either."""
+    if isinstance(value, list):
+        value = value[0] if value else None
+    if isinstance(value, dict):
+        value = value.get("name")
+    return clean_text(value)[:120] if isinstance(value, str) else ""
 
 
 # ---- Sitemap harvesting -----------------------------------------------------
@@ -911,6 +925,8 @@ def event_from_mined_dict(d: dict, source_name: str, base_url: str) -> Event:
     ev.description = strip_html(d.get("summary") or d.get("description") or "")[:600]
     ev.category = infer_category(ev.name, ev.description,
                                  str(d.get("category") or d.get("tags") or ""))
+    ev.organiser = organiser_name(d.get("primary_organizer") or d.get("organizer")
+                                  or d.get("organiser"))
     return ev
 
 
@@ -3355,6 +3371,7 @@ class CommunityEventsScraper(BaseScraper):
                     or f"community://{d.get('submission', '')}",
                 description=clean_text(d.get("description")),
                 source_name=self.name,
+                organiser=organiser_name(d.get("organiser") or d.get("organizer")),
             )
             if ev.is_plausible():
                 events.append(ev)
@@ -3499,6 +3516,7 @@ class Deduplicator:
             master.name = other.name
         if master.lat is None and other.lat is not None:
             master.lat, master.lng = other.lat, other.lng
+        master.organiser = master.organiser or other.organiser
 
 
 # =============================================================================
@@ -3517,6 +3535,25 @@ class TransformEngine:
                            + pd.Timedelta(days=horizon_days)).strftime("%Y-%m-%d")
         self.strict_island_filter = strict_island_filter
         self.market = market or DEFAULT_MARKET
+        # Event confidence (confidence.py): registry per country, and per
+        # market the earliest date each title was listed for.
+        self.registry = CONF.load_registry(self.market.country)
+        self.history = CONF.History(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "feeds", "health", "seen",
+            f"{self.market.id}.json"))
+        self.place_words = set(re.findall(r"[a-z0-9]+", self.market.name.lower()))
+
+    def confidence(self, ev: Event, sources: list[str]) -> dict:
+        """Score one deduplicated event; `sources` are "name: url" strings."""
+        names = [s.split(": ", 1)[0] for s in sources]
+        return CONF.score(
+            name=ev.name, date_iso=ev.date, time_label=ev.time, venue=ev.venue,
+            price_label=ev.price, description=ev.description, source_url=ev.source_url,
+            organiser=ev.organiser,
+            source_classes=[CONF.source_class(n, self.market.sources.get(n)) for n in names],
+            source_names=names, registry=self.registry, history=self.history,
+            norm_title=normalize_title(ev.name), today=self.window_start,
+            place_words=self.place_words)
 
     def build_frames(
         self, clusters: list[tuple[Event, list[str], int]]
@@ -3557,6 +3594,14 @@ class TransformEngine:
             if wrong_island and self.strict_island_filter:
                 continue  # confidently another island — drop
             if in_window and not wrong_island and not is_online:
+                conf = self.confidence(ev, sources)
+                row["Confidence"] = conf["level"]
+                row["Confidence Track"] = conf["track"]
+                row["Confidence Score"] = conf["score"]
+                row["Confidence Reasons"] = ",".join(conf["reasons"])
+                row["Organiser"] = conf["organiser"]
+                # Recorded after scoring, so an event never vouches for itself.
+                self.history.record(normalize_title(ev.name), ev.date)
                 master_rows.append(row)
             else:
                 reason = []
@@ -3573,6 +3618,10 @@ class TransformEngine:
                 row["Review Reason"] = "; ".join(reason) or "unclassified"
                 review_rows.append(row)
 
+        try:
+            self.history.save()
+        except OSError as exc:      # bookkeeping never fails a run
+            log.warning("confidence history not saved: %s", exc)
         master = pd.DataFrame(master_rows)
         review = pd.DataFrame(review_rows)
         if not master.empty:
@@ -3622,7 +3671,7 @@ def _split_price_label(label) -> tuple[Optional[float], Optional[float], bool]:
 FEED_COUNTRY = "BS"
 FEED_MARKET = "bs-nassau"
 FEED_TZ = "America/Nassau"
-FEED_SCHEMA_VERSION = 2
+FEED_SCHEMA_VERSION = 3
 
 
 def _feed_record(row: dict) -> dict:
@@ -3640,6 +3689,16 @@ def _feed_record(row: dict) -> dict:
             return None if v is None or pd.isna(v) else round(float(v), 5)
         except (TypeError, ValueError):
             return None
+    def _text(key: str) -> str:
+        v = row.get(key)
+        return "" if v is None or (isinstance(v, float) and pd.isna(v)) else str(v).strip()
+
+    level = _text("Confidence")
+    confidence = ({
+        "track": _text("Confidence Track"),
+        "level": level,
+        "reasons": [c for c in _text("Confidence Reasons").split(",") if c],
+    } if level else None)
     return {
         "id": hashlib.sha1(f"{normalize_title(name)}|{date}".encode()).hexdigest()[:12],
         "name": name,
@@ -3665,6 +3724,10 @@ def _feed_record(row: dict) -> dict:
         "country": FEED_COUNTRY,
         "market": FEED_MARKET,
         "tz": FEED_TZ,
+        # schema_version 3: event confidence (docs/EVENT_CONFIDENCE.md). Older
+        # clients ignore both keys.
+        "organiser": _text("Organiser"),
+        "confidence": confidence,
     }
 
 

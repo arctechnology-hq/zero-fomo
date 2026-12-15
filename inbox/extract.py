@@ -80,10 +80,12 @@ Today is {today}. Return ONLY a JSON object: {{"events": [...], "notes": "..."}}
 Each event: {{"name": str, "date": "YYYY-MM-DD" or null, "time_start": "HH:MM" 24h or null,
 "time_end": "HH:MM" or null, "venue": str, "price": str (e.g. "$20", "$20 - $40", "Free", ""),
 "category": one of {categories}, "source_url": str or "", "description": str (<= 300 chars, plain),
+"organiser": str (the person, group, church, company or promoter putting the event on, exactly as
+the material names them; "" when it names nobody),
 "confidence": 0.0-1.0}}.
 Rules: dates without a year are the next occurrence on or after today; a date range or
 multi-day event becomes one event per day only if explicitly listed, otherwise the first day;
-never invent a venue or price; leave unknown fields null/empty and lower the confidence;
+never invent a venue, price or organiser; leave unknown fields null/empty and lower the confidence;
 ignore anything that is not an event (ads, memes, chat). If nothing is an event, return
 {{"events": [], "notes": "why"}}."""
 
@@ -224,6 +226,10 @@ def normalise(ev: dict, submission: dict | None = None) -> dict:
         # a known ticketing host (inbox/links.py), never what the text asks for.
         "source_url": safe_source_url(ev.get("source_url"), submission or {}),
         "description": str(ev.get("description") or "").strip()[:600],
+        # Who is putting it on, as the post names them (event confidence:
+        # ../confidence.py). Not the same thing as "confidence" below, which
+        # is only how sure the model is that it read the post correctly.
+        "organiser": str(ev.get("organiser") or ev.get("organizer") or "").strip()[:120],
         "confidence": round(conf, 2),
     }
 

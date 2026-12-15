@@ -44,6 +44,7 @@ enum class ConfidenceReason(val code: String, @StringRes val textRes: Int, val s
     VENUE_NAMED("venue_named", R.string.confidence_reason_venue_named, true),
     VENUE_KNOWN("venue_known", R.string.confidence_reason_venue_known, true),
     ORGANISER_KNOWN("organiser_known", R.string.confidence_reason_organiser_known, true),
+    ORGANISER_NAMED("organiser_named", R.string.confidence_reason_organiser_named, true),
     ANNUAL_KNOWN("annual_known", R.string.confidence_reason_annual_known, true),
     TRACK_RECORD("track_record", R.string.confidence_reason_track_record, true),
     ANNUAL_CLAIMED("annual_claimed", R.string.confidence_reason_annual_claimed, true),
@@ -67,10 +68,11 @@ data class Confidence(
     val track: PriceTrack,
     val reasons: List<ConfidenceReason>,
 ) {
-    /** Low confidence where money is, or may be, involved: the detail page
-     *  shows a caution above the ticket link. */
+    /** Low confidence on a listing known to cost money: the detail page
+     *  shows a caution above the ticket link. Not for free events, and not
+     *  where the feed has no sign that money is involved. */
     val warnBeforePaying: Boolean
-        get() = level == ConfidenceLevel.LOW && track != PriceTrack.FREE
+        get() = level == ConfidenceLevel.LOW && track == PriceTrack.PAID
 
     companion object {
         /** From the stored columns; null when the feed carried no level (an

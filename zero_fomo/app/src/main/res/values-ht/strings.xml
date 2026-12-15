@@ -388,7 +388,8 @@
 <string name="confidence_reason_details_complete">Lè ak detay yo bay</string>
 <string name="confidence_reason_venue_undisclosed">Kote a pa divilge</string>
 <string name="confidence_reason_venue_missing">Pa gen kote ki mansyone</string>
-<string name="confidence_reason_organiser_unknown">Nou pa konnen òganizatè a</string>
+<string name="confidence_reason_organiser_named">Non òganizatè a mansyone</string>
+<string name="confidence_reason_organiser_unknown">Pa gen òganizatè ki mansyone</string>
 <string name="confidence_reason_pay_direct">Peman an ale dirèkteman bay yon moun</string>
 <string name="confidence_reason_first_edition">Se premye fwa evènman an fèt</string>
 <string name="confidence_reason_price_unknown">Pri a pa mansyone</string>

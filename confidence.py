@@ -88,6 +88,7 @@ POINTS = {
     "venue_named":         (10, 10),
     "venue_known":         (8, 8),     # on top of venue_named: venue is in the registry
     "organiser_known":     (20, 24),
+    "organiser_named":     (5, 5),     # an organiser is stated, but not one we know
     "annual_known":        (18, 18),   # a registered annual event
     "track_record":        (12, 18),   # seen in this feed in an earlier year
     "annual_claimed":      (5, 10),    # the listing says "annual" / "12th"
@@ -107,7 +108,8 @@ SOURCE_REASON = {
 }
 # Every code score() can emit; the app maps each to one sentence.
 REASON_CODES = tuple(SOURCE_REASON.values()) + (
-    "multi_source", "venue_named", "venue_known", "organiser_known", "annual_known",
+    "multi_source", "venue_named", "venue_known", "organiser_known", "organiser_named",
+    "annual_known",
     "track_record", "annual_claimed", "ticket_platform", "details_complete",
     "venue_undisclosed", "venue_missing", "organiser_unknown", "pay_direct",
     "first_edition", "price_unknown",
@@ -371,6 +373,8 @@ def score(*, name: str, date_iso: str = "", time_label: str = "", venue: str = "
     org_name = org_by_host or org_by_name
     if org_known or (org_by_name and track == FREE):
         add("organiser_known", "organiser_known")
+    elif str(organiser or "").strip():
+        add("organiser_named", "organiser_named")
 
     # 4. Track record
     annual = registry.annual_event(name)
@@ -433,7 +437,8 @@ def score(*, name: str, date_iso: str = "", time_label: str = "", venue: str = "
         flags.append("pay_direct")
         if capped and top in OPEN_CLASSES:
             level = LOW
-    if "organiser_known" not in reasons and top not in ANCHOR_CLASSES and top != ORGANISATION:
+    if "organiser_known" not in reasons and "organiser_named" not in reasons \
+            and top not in ANCHOR_CLASSES and top != ORGANISATION:
         flags.append("organiser_unknown")
     if first_edition:
         flags.append("first_edition")

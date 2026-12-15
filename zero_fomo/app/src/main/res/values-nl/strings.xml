@@ -388,7 +388,8 @@
 <string name="confidence_reason_details_complete">Tijd en details zijn vermeld</string>
 <string name="confidence_reason_venue_undisclosed">De locatie wordt niet bekendgemaakt</string>
 <string name="confidence_reason_venue_missing">Geen locatie vermeld</string>
-<string name="confidence_reason_organiser_unknown">De organisator is bij ons niet bekend</string>
+<string name="confidence_reason_organiser_named">De organisator is genoemd</string>
+<string name="confidence_reason_organiser_unknown">Geen organisator vermeld</string>
 <string name="confidence_reason_pay_direct">Betaling gaat rechtstreeks naar een persoon</string>
 <string name="confidence_reason_first_edition">Dit is de eerste keer dat het evenement plaatsvindt</string>
 <string name="confidence_reason_price_unknown">De prijs is niet vermeld</string>

@@ -125,6 +125,17 @@ class Caps(unittest.TestCase):
                   source_classes=[C.COMMUNITY], source_names=["community"])
         self.assertEqual(r["level"], C.LOW)
         self.assertNotIn("organiser_known", r["reasons"])
+        self.assertIn("organiser_named", r["reasons"])
+        self.assertNotIn("organiser_unknown", r["reasons"])
+
+    def test_a_stated_organiser_we_do_not_know_earns_a_little(self):
+        kw = dict(name="Women of Influence Talk", venue="Gladstone Road Hall",
+                  source_classes=[C.AGGREGATOR], source_names=["jsonld#stayhappening"])
+        bare, named = score(**kw), score(organiser="Esther Foundation", **kw)
+        self.assertEqual(named["score"] - bare["score"], C.POINTS["organiser_named"][0])
+        self.assertIn("organiser_unknown", bare["reasons"])
+        self.assertEqual((bare["level"], named["level"]), (C.LOW, C.MEDIUM))
+        self.assertEqual(named["organiser"], "Esther Foundation")
 
     def test_borrowed_festival_name_does_not_lift_a_paid_forwarded_post(self):
         r = score(name="Boxing Day Junkanoo After Party", price_label="$50", venue="Club Luna, Bay Street",

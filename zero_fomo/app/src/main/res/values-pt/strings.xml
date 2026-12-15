@@ -388,7 +388,8 @@
 <string name="confidence_reason_details_complete">Horário e detalhes são fornecidos</string>
 <string name="confidence_reason_venue_undisclosed">O local não é divulgado</string>
 <string name="confidence_reason_venue_missing">Nenhum local é informado</string>
-<string name="confidence_reason_organiser_unknown">O organizador não é conhecido por nós</string>
+<string name="confidence_reason_organiser_named">O organizador é informado</string>
+<string name="confidence_reason_organiser_unknown">Nenhum organizador é informado</string>
 <string name="confidence_reason_pay_direct">O pagamento vai diretamente para uma pessoa</string>
 <string name="confidence_reason_first_edition">É a primeira vez que o evento acontece</string>
 <string name="confidence_reason_price_unknown">O preço não é informado</string>

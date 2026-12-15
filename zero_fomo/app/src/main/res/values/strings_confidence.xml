@@ -31,7 +31,8 @@
     <string name="confidence_reason_details_complete">Time and details are provided</string>
     <string name="confidence_reason_venue_undisclosed">The location is not disclosed</string>
     <string name="confidence_reason_venue_missing">No venue is given</string>
-    <string name="confidence_reason_organiser_unknown">The organiser is not known to us</string>
+    <string name="confidence_reason_organiser_named">The organiser is named</string>
+    <string name="confidence_reason_organiser_unknown">No organiser is named</string>
     <string name="confidence_reason_pay_direct">Payment goes directly to a person</string>
     <string name="confidence_reason_first_edition">This is the first time the event is being held</string>
     <string name="confidence_reason_price_unknown">The price is not stated</string>

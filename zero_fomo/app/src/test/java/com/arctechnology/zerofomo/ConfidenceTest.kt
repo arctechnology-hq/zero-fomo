@@ -73,13 +73,13 @@ class ConfidenceTest {
             entity.toDomain().confidence!!.reasons)
     }
 
-    @Test fun `low confidence warns before paying unless the event is free`() {
+    @Test fun `low confidence warns before paying only on a paid event`() {
         fun c(track: String, level: String) = Confidence.of(level, track, "")!!
         assertTrue(c("paid", "low").warnBeforePaying)
-        assertTrue(c("unknown", "low").warnBeforePaying)
+        assertFalse(c("unknown", "low").warnBeforePaying)
         assertFalse(c("free", "low").warnBeforePaying)
         assertFalse(c("paid", "medium").warnBeforePaying)
-        // A track this build does not know is treated as possibly paid
+        // A track this build does not know reads as unknown
         assertEquals(PriceTrack.UNKNOWN, c("barter", "low").track)
     }
 

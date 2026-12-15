@@ -42,6 +42,7 @@ events onto the right track; it does not need a change here.
 | Two / three independent sources | `multi_source` | 8 / 12 | 8 / 12 |
 | Only listing sites agree with each other | `multi_source` | 4 | 4 |
 | Organiser is in the registry | `organiser_known` | 20 | 24 |
+| An organiser is named, but not one in the registry | `organiser_named` | 5 | 5 |
 | A registered annual event | `annual_known` | 18 | 18 |
 | Same title seen in this feed 300+ days earlier | `track_record` | 12 | 18 |
 | The listing itself says "annual" / "12th" | `annual_claimed` | 5 | 10 |
@@ -136,8 +137,8 @@ Spain) until a registry or a year of history exists.
   confidence. Tap to see why."; tapping lists the reasons and the fixed line
   "Based on public information about this listing. 0 FOMO does not verify
   events or organisers."
-- Low confidence on a paid or unknown-price event: a caution above the ticket
-  link. Free events never show it.
+- Low confidence on a paid event: a caution above the ticket link. Free events
+  and events with no price information never show it.
 - "Hosted by <organiser>" when the feed names one.
 - Feed order is unchanged (by date and time). Events are not hidden or moved
   on confidence.

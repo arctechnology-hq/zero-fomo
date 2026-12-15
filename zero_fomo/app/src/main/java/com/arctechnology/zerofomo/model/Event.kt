@@ -28,6 +28,8 @@ data class Event(
     val countryCode: String = "BS",
     val timezone: String? = null,     // IANA zone of the listing; null = market default
     val isSaved: Boolean = false,
+    val organiser: String = "",       // who is putting it on, when the feed says
+    val confidence: Confidence? = null,   // null = the feed carried no level
 ) {
     /** Localised country name from the ISO code, no gazetteer needed. */
     val countryName: String

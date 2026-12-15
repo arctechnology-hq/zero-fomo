@@ -127,10 +127,29 @@ venue and details decide, and track record builds up from the first scrape
 run onward. Expect mostly medium in ticketing-only markets (Kingston, Port of
 Spain) until a registry or a year of history exists.
 
+## In the app (v0.11.0, Room v5)
+
+- Feed card: three bars in a small pill (3 filled = high, 2 = medium, 1 = low),
+  read out by screen readers as "High confidence" and so on. No text on the
+  card, so a day of listings stays quiet.
+- Detail page: "High / Medium / Low confidence" with the caption "Listing
+  confidence. Tap to see why."; tapping lists the reasons and the fixed line
+  "Based on public information about this listing. 0 FOMO does not verify
+  events or organisers."
+- Low confidence on a paid or unknown-price event: a caution above the ticket
+  link. Free events never show it.
+- "Hosted by <organiser>" when the feed names one.
+- Feed order is unchanged (by date and time). Events are not hidden or moved
+  on confidence.
+- Wording lives in `res/values/strings_confidence.xml`; es, fr, pt, ht and nl
+  are machine drafts (native review owed, like the rest of those locales).
+- An event from a feed without the block shows no bars at all.
+
 ## Not built yet
 
-- App: badge, reasons sheet, warning above Get Tickets, filter.
+- A filter or sort by confidence in the feed.
 - Reports from the app's "Report this listing" lowering a level.
 - Organisers earning registry standing automatically from repeat listings.
 - Inbox auto-approval (`inbox/review.py`) using the level instead of the
   extraction score alone.
+- Registries for countries other than the Bahamas.

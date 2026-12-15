@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
@@ -68,6 +69,8 @@ import com.arctechnology.zerofomo.R
 import com.arctechnology.zerofomo.data.EventRepository
 import com.arctechnology.zerofomo.model.Event
 import com.arctechnology.zerofomo.ui.calendar.CalendarExporter
+import com.arctechnology.zerofomo.ui.confidence.ConfidenceCaution
+import com.arctechnology.zerofomo.ui.confidence.ConfidenceSection
 import com.arctechnology.zerofomo.ui.theme.Gold
 import com.arctechnology.zerofomo.ui.theme.accent
 import com.arctechnology.zerofomo.ui.theme.emoji
@@ -168,6 +171,15 @@ fun DetailScreen(
                         fontWeight = FontWeight.Bold,
                     )
                 }
+            }
+
+            if (ev.organiser.isNotBlank()) {
+                InfoRow(ev, Icons.Default.Person,
+                    stringResource(R.string.detail_hosted_by, ev.organiser))
+            }
+            ev.confidence?.let { confidence ->
+                ConfidenceSection(confidence)
+                if (confidence.warnBeforePaying) ConfidenceCaution()
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

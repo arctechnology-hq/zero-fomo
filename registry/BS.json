@@ -2,6 +2,7 @@
  "_note": "Bahamas confidence registry (confidence.py, docs/EVENT_CONFIDENCE.md). DRAFT seeds of 15 Dec 2026 for the owner to edit: add, remove or rename freely. 'aliases' match whole words in an event's organiser or title; 'hosts' are the organiser's own website, where every event listed is its own (never a general calendar such as bahamas.com, which lists other people's events). Keep aliases specific: a short or common word matches too much.",
  "place_words": ["Nassau", "New Providence", "Paradise Island", "The Bahamas", "Bahamas", "Freeport", "Grand Bahama", "N.P.", "NP", "BS"],
  "organisers": [
+  {"name": "McCafferty Enterprises", "kind": "amusements", "aliases": ["McCafferty Enterprises", "Midways by McCafferty"], "hosts": ["nassaucarnival.com"]},
   {"name": "Bahamas Ministry of Tourism", "kind": "government", "aliases": ["Ministry of Tourism", "Bahamas Ministry of Tourism, Investments & Aviation"]},
   {"name": "Ministry of Youth, Sports and Culture", "kind": "government", "aliases": ["Ministry of Youth Sports and Culture", "Division of Culture"]},
   {"name": "Nassau Paradise Island Promotion Board", "kind": "tourism", "aliases": ["Nassau Paradise Island Promotion Board"]},
@@ -45,6 +46,7 @@
   {"name": "Doongalik Studios", "kind": "culture", "aliases": ["Doongalik"]}
  ],
  "venues": [
+  {"name": "Clifford Park", "aliases": ["Clifford Park"]},
   {"name": "Thomas A. Robinson National Stadium", "aliases": ["Thomas A Robinson", "National Stadium"]},
   {"name": "Kendal G. L. Isaacs National Gymnasium", "aliases": ["Kendal Isaacs", "Kendal G L Isaacs"]},
   {"name": "Queen Elizabeth Sports Centre", "aliases": ["Queen Elizabeth Sports Centre", "Queen Elizabeth Sports Center"]},
@@ -86,6 +88,7 @@
   {"name": "Annunciation Greek Orthodox Church", "aliases": ["Annunciation Greek Orthodox", "Greek Orthodox Church"]}
  ],
  "annual_events": [
+  {"name": "McCafferty's Christmas Carnival", "aliases": ["Christmas Carnival"]},
   {"name": "Junkanoo parades", "aliases": ["Boxing Day Junkanoo", "New Year's Day Junkanoo", "New Years Day Junkanoo", "Junkanoo Parade", "Junior Junkanoo"]},
   {"name": "Junkanoo Summer Festival", "aliases": ["Junkanoo Summer Festival", "Goombay Summer Festival"]},
   {"name": "Independence celebrations", "aliases": ["Independence Day", "Independence Celebrations", "Independence Anniversary"]},

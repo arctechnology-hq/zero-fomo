@@ -53,7 +53,7 @@ SOURCE_CLASS = {
     "islandetickets": TICKETING, "ticketsplus": TICKETING, "trinijunglejuice": TICKETING,
     "bahaevents": TICKETING, "bid-bahamas": TICKETING, "luma": TICKETING,
     "tribe": ORGANISATION, "wp-posts": ORGANISATION, "ics": ORGANISATION,
-    "dated-list": ORGANISATION, "html-cards": ORGANISATION,
+    "dated-list": ORGANISATION, "html-cards": ORGANISATION, "season-page": ORGANISATION,
     "allevents.in": AGGREGATOR, "bahamaslocal": AGGREGATOR, "jsonld": AGGREGATOR,
     "bandsintown": AGGREGATOR, "songkick": AGGREGATOR, "reggaeville": AGGREGATOR,
     "beatstorapon": AGGREGATOR, "meetup": AGGREGATOR, "rss": AGGREGATOR,

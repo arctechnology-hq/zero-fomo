@@ -201,3 +201,36 @@ share-to-0 FOMO inbox and the bridges remain the path for those; the markets
 above give the app a dated backbone (regattas, homecomings, tournaments,
 festivals) on each island so a visitor opening it in Hope Town or George Town
 no longer sees an empty screen.
+
+## Seasonal attractions and multi-day runs (15 Dec 2026)
+
+The owner found the annual Christmas carnival at Fort Charlotte missing from
+the app. Two causes, both fixed in the pipeline:
+
+1. **Nobody listed it.** McCafferty's Christmas Carnival (Clifford Park, 4 Dec
+   2026 to 17 Jan 2027) is announced on Facebook only. Its own site,
+   nassaucarnival.com, is a single page that states the season as one date
+   range. New config-only reader `season-page` reads such a page:
+   `"season-page#christmascarnival": {"url", "name", "venue", "category",
+   "organiser", "description"}` in `markets/bs-nassau.json`. It emits one event
+   for the run, and nothing once the season is over or before the new dates
+   are posted. The site drops browser-looking clients, so the reader falls back
+   to a plainly identified fetch (`ZeroFomo/1.0 (+https://0fomo.app)`).
+2. **A run was listed on its opening day only.** The feed had one date per
+   event, so a six-week carnival vanished after day one. Events now carry an
+   end date (`Event.end_date`, from the season page, schema.org `endDate`,
+   The Events Calendar `end_date`, iCalendar `DTEND` and `date_end` in
+   `manual_events.json`). While a run is under way its feed `date` is today,
+   `date_start` / `date_end` hold the run, the description opens with
+   "Runs 4 Dec 2026 to 17 Jan 2027." (for app versions that do not read
+   `date_end`), and the id hangs on the opening day so a saved event stays
+   saved. A party that ends after midnight is still one night; runs over 120
+   days are treated as standing attractions and ignored.
+
+First full Nassau run with this: 141 events, 17 multi-day runs, 5 of them under
+way and previously invisible.
+
+Still not covered: events announced only on Facebook or Instagram with no page
+of their own (forwarding through the app remains the route), and local news
+coverage (Tribune, ZNS, Our News and Magnetic Media have working RSS feeds;
+EW News answers 403, the Nassau Guardian feed 404).

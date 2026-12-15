@@ -6,6 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.arctechnology.zerofomo.data.db.ZeroFomoDatabase
+import com.arctechnology.zerofomo.data.db.toDomain
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -107,5 +108,30 @@ class DatabaseMigrationTest {
         val queued = runBlocking { db.submissionDao().byId("s1") }
         assertNotNull(queued)
         assertEquals("QUEUED", queued!!.status)
+    }
+
+    @Test fun `v4 database gains the organiser and confidence columns, empty`() {
+        writeOld(4, listOf(
+            v1Events[0].replace(", PRIMARY KEY(`id`))",
+                ", `countryCode` TEXT NOT NULL, `market` TEXT, `tz` TEXT, PRIMARY KEY(`id`))"),
+        ) + v1Events.drop(1) + listOf(
+            "CREATE INDEX IF NOT EXISTS `index_events_countryCode` ON `events` (`countryCode`)",
+            "CREATE TABLE IF NOT EXISTS `submissions` (`id` TEXT NOT NULL, `market` TEXT NOT NULL, " +
+                "`kind` TEXT NOT NULL, `text` TEXT NOT NULL, `url` TEXT NOT NULL, `imagePath` TEXT, " +
+                "`sourceHint` TEXT NOT NULL, `createdAtEpochMs` INTEGER NOT NULL, " +
+                "`status` TEXT NOT NULL, `attempts` INTEGER NOT NULL, `remoteId` TEXT, " +
+                "`error` TEXT, PRIMARY KEY(`id`))",
+            "INSERT INTO events VALUES ('e3','Regatta','2026-12-26',$day,NULL,NULL," +
+                "'Montagu Beach',NULL,NULL,NULL,NULL,NULL,0,'REGATTA_MARITIME','','','BS','bs-nassau'," +
+                "'America/Nassau')",
+            "INSERT INTO favorites VALUES ('e3', 1)",
+        ))
+        val db = openCurrent()
+        val saved = runBlocking { db.eventDao().favoritesOnDay(day) }.single()
+        assertEquals("e3", saved.id)
+        assertEquals("America/Nassau", saved.tz)
+        assertNull(saved.organiser)
+        assertNull(saved.confidenceLevel)
+        assertNull(saved.toDomain().confidence)
     }
 }

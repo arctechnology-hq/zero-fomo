@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- model/Confidence.kt, ui/confidence/ConfidenceUi.kt (docs/EVENT_CONFIDENCE.md).
+         The level describes the listing. Never use "verified" or "trusted":
+         0 FOMO does not verify events. -->
+    <string name="confidence_high">High confidence</string>
+    <string name="confidence_medium">Medium confidence</string>
+    <string name="confidence_low">Low confidence</string>
+    <string name="confidence_section_caption">Listing confidence. Tap to see why.</string>
+    <string name="confidence_why_action">Show why</string>
+    <string name="confidence_disclaimer">Based on public information about this listing. 0 FOMO does not verify events or organisers.</string>
+    <string name="confidence_caution_paid">Little public information supports this listing. Check the organiser and the venue yourself before you pay.</string>
+    <string name="detail_hosted_by">Hosted by %1$s</string>
+
+    <string name="confidence_reason_src_curated">Added by the 0 FOMO team</string>
+    <string name="confidence_reason_src_official">Listed on an official tourism or government calendar</string>
+    <string name="confidence_reason_src_venue">Listed on the venue\'s own calendar</string>
+    <string name="confidence_reason_src_major_ticketing">Sold through a major ticketing company</string>
+    <string name="confidence_reason_src_ticketing">Listed on a ticketing site where anyone can post an event</string>
+    <string name="confidence_reason_src_organiser_site">Listed on the organiser\'s own website</string>
+    <string name="confidence_reason_src_listing_site">Found on an events listing site</string>
+    <string name="confidence_reason_src_community">Shared by a 0 FOMO user</string>
+    <string name="confidence_reason_multi_source">Listed by more than one source</string>
+    <string name="confidence_reason_venue_named">The venue is named</string>
+    <string name="confidence_reason_venue_known">Held at an established venue</string>
+    <string name="confidence_reason_organiser_known">The organiser is established</string>
+    <string name="confidence_reason_annual_known">A recognised annual event</string>
+    <string name="confidence_reason_track_record">Listed here in earlier years</string>
+    <string name="confidence_reason_annual_claimed">Described as an annual event</string>
+    <string name="confidence_reason_ticket_platform">Tickets are sold through a ticketing site</string>
+    <string name="confidence_reason_details_complete">Time and details are provided</string>
+    <string name="confidence_reason_venue_undisclosed">The location is not disclosed</string>
+    <string name="confidence_reason_venue_missing">No venue is given</string>
+    <string name="confidence_reason_organiser_named">The organiser is named</string>
+    <string name="confidence_reason_organiser_unknown">No organiser is named</string>
+    <string name="confidence_reason_pay_direct">Payment goes directly to a person</string>
+    <string name="confidence_reason_first_edition">This is the first time the event is being held</string>
+    <string name="confidence_reason_price_unknown">The price is not stated</string>
+</resources>

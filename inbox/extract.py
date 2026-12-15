@@ -80,12 +80,20 @@ Today is {today}. Return ONLY a JSON object: {{"events": [...], "notes": "..."}}
 Each event: {{"name": str, "date": "YYYY-MM-DD" or null, "time_start": "HH:MM" 24h or null,
 "time_end": "HH:MM" or null, "venue": str, "price": str (e.g. "$20", "$20 - $40", "Free", ""),
 "category": one of {categories}, "source_url": str or "", "description": str (<= 300 chars, plain),
+"organiser": str (the person, group, church, company or promoter putting the event on, exactly as
+the material names them; "" when it names nobody),
 "confidence": 0.0-1.0}}.
 Rules: dates without a year are the next occurrence on or after today; a date range or
 multi-day event becomes one event per day only if explicitly listed, otherwise the first day;
-never invent a venue or price; leave unknown fields null/empty and lower the confidence;
+never invent a venue, price or organiser; leave unknown fields null/empty and lower the confidence;
 ignore anything that is not an event (ads, memes, chat). If nothing is an event, return
 {{"events": [], "notes": "why"}}."""
+
+# Articles filed by inbox/news_bridge.py: a report, not a flyer.
+NEWS_NOTE = ("This is a news article, not a flyer. List only events that are still to come and "
+             "that the public can attend. Ignore reports of things that already happened, and "
+             "crime, court, political and business news. If the article gives no date for a "
+             "coming event, return no events. Write the description in your own words.")
 
 MARKET_NAMES = {}
 
@@ -98,7 +106,12 @@ def market_meta(market_id: str) -> tuple[str, str]:
                 if fn.endswith(".json"):
                     with open(os.path.join(mdir, fn), encoding="utf-8") as fh:
                         d = json.load(fh)
-                    MARKET_NAMES[d["id"]] = (d["name"], d["tz"])
+                    # markets/regions.json is not a market: skipping it here
+                    # matters, because a KeyError on it failed the first
+                    # submission of every run and left the markets sorted
+                    # after it without their name and time zone.
+                    if isinstance(d, dict) and d.get("id") and d.get("name"):
+                        MARKET_NAMES[d["id"]] = (d["name"], d.get("tz") or "UTC")
     return MARKET_NAMES.get(market_id, (market_id, "UTC"))
 
 
@@ -224,6 +237,10 @@ def normalise(ev: dict, submission: dict | None = None) -> dict:
         # a known ticketing host (inbox/links.py), never what the text asks for.
         "source_url": safe_source_url(ev.get("source_url"), submission or {}),
         "description": str(ev.get("description") or "").strip()[:600],
+        # Who is putting it on, as the post names them (event confidence:
+        # ../confidence.py). Not the same thing as "confidence" below, which
+        # is only how sure the model is that it read the post correctly.
+        "organiser": str(ev.get("organiser") or ev.get("organizer") or "").strip()[:120],
         "confidence": round(conf, 2),
     }
 
@@ -236,6 +253,8 @@ def extract_one(sdir: str, api_key: str) -> dict:
         market_name=name, market_tz=tz, today=date.today().isoformat(),
         categories=", ".join(CATEGORIES))}]
     context = []
+    if str(sub.get("device") or "").startswith("news:"):
+        context.append(NEWS_NOTE)
     if sub.get("text"):
         context.append("Shared text:\n" + sub["text"])
     if sub.get("url"):

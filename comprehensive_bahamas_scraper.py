@@ -109,6 +109,8 @@ from dateutil import parser as dateparser
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+import confidence as CONF
+
 # --- optional accelerators (never required) ---------------------------------
 try:
     from rapidfuzz import fuzz as _rapidfuzz  # type: ignore
@@ -356,6 +358,8 @@ class Event:
     lat: Optional[float] = None   # venue coordinates when the source has them
     lng: Optional[float] = None
     country_text: str = ""    # country name or ISO code the source stated (G5: market gate)
+    organiser: str = ""       # who is putting the event on, when the source says (confidence.py)
+    end_date: str = ""        # ISO last day of a multi-day run; "" = one-day event (run_end)
 
     def completeness(self) -> int:
         return sum(
@@ -779,7 +783,58 @@ def event_from_json_ld(node: dict, source_name: str, fallback_url: str) -> Event
     ev.source_url = clean_text(node.get("url")) or fallback_url
     ev.description = clean_text(node.get("description"))[:600]
     ev.category = infer_category(ev.name, ev.description, str(node.get("@type", "")))
+    ev.organiser = organiser_name(node.get("organizer"))
+    end = node.get("endDate") or ""
+    if end and ev.date:
+        zoned_end = zoned_start_local(end)        # market-local (date, "3:00 AM")
+        if zoned_end:
+            end_iso, end_hour = zoned_end[0], _hour_of(zoned_end[1])
+        else:
+            end_iso, end_hour = parse_date_iso(str(end))[0], _hour_of(end)
+        ev.end_date = run_end(ev.date, end_iso, end_hour)
     return ev
+
+
+def organiser_name(value) -> str:
+    """Organiser from a schema.org `organizer` / Eventbrite `primary_organizer`
+    value: a string, a {"name": ...} object, or a list of either."""
+    if isinstance(value, list):
+        value = value[0] if value else None
+    if isinstance(value, dict):
+        value = value.get("name")
+    return clean_text(value)[:120] if isinstance(value, str) else ""
+
+
+# ---- Multi-day runs ----------------------------------------------------------
+MAX_RUN_DAYS = 120   # anything longer is a standing attraction, not a run
+
+
+def _hour_of(value) -> Optional[int]:
+    """Hour of a date-time string, or None when it carries no time."""
+    text = str(value or "")
+    if ":" not in text:
+        return None
+    try:
+        return dateparser.parse(text).hour
+    except (ValueError, OverflowError, AttributeError):
+        return None
+
+
+def run_end(start_iso: str, end_iso: str, end_hour: Optional[int] = None) -> str:
+    """Last day of a multi-day run ("" for a one-day event). A party that ends
+    after midnight is still one night, so an end on the next calendar day
+    before 08:00 does not count; runs over MAX_RUN_DAYS are ignored."""
+    try:
+        start = datetime.strptime(str(start_iso)[:10], "%Y-%m-%d")
+        end = datetime.strptime(str(end_iso)[:10], "%Y-%m-%d")
+    except ValueError:
+        return ""
+    days = (end - start).days
+    if days <= 0 or days > MAX_RUN_DAYS:
+        return ""
+    if days == 1 and end_hour is not None and end_hour < 8:
+        return ""
+    return end.strftime("%Y-%m-%d")
 
 
 # ---- Sitemap harvesting -----------------------------------------------------
@@ -911,6 +966,8 @@ def event_from_mined_dict(d: dict, source_name: str, base_url: str) -> Event:
     ev.description = strip_html(d.get("summary") or d.get("description") or "")[:600]
     ev.category = infer_category(ev.name, ev.description,
                                  str(d.get("category") or d.get("tags") or ""))
+    ev.organiser = organiser_name(d.get("primary_organizer") or d.get("organizer")
+                                  or d.get("organiser"))
     return ev
 
 
@@ -2554,6 +2611,9 @@ class TribeEventsScraper(BaseScraper):
                         ev.time += " - " + edt.strftime("%I:%M %p").lstrip("0")
             except (ValueError, OverflowError):
                 pass
+        if end and ev.date:
+            ev.end_date = run_end(ev.date, parse_date_iso(end)[0],
+                                  None if r.get("all_day") else _hour_of(end))
         venue = r.get("venue")
         if isinstance(venue, dict):
             bits = [clean_text(venue.get(k)) for k in ("venue", "address", "city", "country")]
@@ -3354,7 +3414,9 @@ class CommunityEventsScraper(BaseScraper):
                 source_url=clean_text(d.get("source_url"))
                     or f"community://{d.get('submission', '')}",
                 description=clean_text(d.get("description")),
-                source_name=self.name,
+                # Read from a news article rather than forwarded by a person
+                source_name="news" if d.get("via") == "news" else self.name,
+                organiser=organiser_name(d.get("organiser") or d.get("organizer")),
             )
             if ev.is_plausible():
                 events.append(ev)
@@ -3399,7 +3461,9 @@ class ManualEventsScraper(BaseScraper):
                     or f"manual://{normalize_title(str(d.get('name', ''))).replace(' ', '-')}",
                 description=clean_text(d.get("description")),
                 source_name=self.name,
+                organiser=organiser_name(d.get("organiser")),
             )
+            ev.end_date = run_end(ev.date, parse_date_iso(str(d.get("date_end") or ""))[0])
             if ev.is_plausible():
                 events.append(ev)
         return events
@@ -3499,6 +3563,8 @@ class Deduplicator:
             master.name = other.name
         if master.lat is None and other.lat is not None:
             master.lat, master.lng = other.lat, other.lng
+        master.organiser = master.organiser or other.organiser
+        master.end_date = master.end_date or other.end_date
 
 
 # =============================================================================
@@ -3517,6 +3583,25 @@ class TransformEngine:
                            + pd.Timedelta(days=horizon_days)).strftime("%Y-%m-%d")
         self.strict_island_filter = strict_island_filter
         self.market = market or DEFAULT_MARKET
+        # Event confidence (confidence.py): registry per country, and per
+        # market the earliest date each title was listed for.
+        self.registry = CONF.load_registry(self.market.country)
+        self.history = CONF.History(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "feeds", "health", "seen",
+            f"{self.market.id}.json"))
+        self.place_words = set(re.findall(r"[a-z0-9]+", self.market.name.lower()))
+
+    def confidence(self, ev: Event, sources: list[str]) -> dict:
+        """Score one deduplicated event; `sources` are "name: url" strings."""
+        names = [s.split(": ", 1)[0] for s in sources]
+        return CONF.score(
+            name=ev.name, date_iso=ev.date, time_label=ev.time, venue=ev.venue,
+            price_label=ev.price, description=ev.description, source_url=ev.source_url,
+            organiser=ev.organiser,
+            source_classes=[CONF.source_class(n, self.market.sources.get(n)) for n in names],
+            source_names=names, registry=self.registry, history=self.history,
+            norm_title=normalize_title(ev.name), today=self.window_start,
+            place_words=self.place_words)
 
     def build_frames(
         self, clusters: list[tuple[Event, list[str], int]]
@@ -3526,11 +3611,16 @@ class TransformEngine:
         for ev, sources, count in clusters:
             # The New Providence verdict only makes sense for the Bahamas
             # market; API-sourced markets are geo-bounded at the source.
+            running = bool(ev.end_date) and ev.date < self.window_start <= ev.end_date
             verdict = (location_verdict(ev.venue, ev.description, ev.name)
                        if self.market.island_filter else "np")
             row = {
                 "Event Name": ev.name,
-                "Date": ev.date,
+                # A run under way is listed under today (the next day a
+                # reader can go); Start Date keeps the opening day.
+                "Date": self.window_start if running else ev.date,
+                "Start Date": ev.date,
+                "End Date": ev.end_date,
                 "Time": ev.time,
                 "Venue/Location": ev.venue,
                 "Ticket Price (USD)": ev.price,
@@ -3551,12 +3641,21 @@ class TransformEngine:
                        else self.market.lng,
             }
             # ISO date strings compare lexicographically == chronologically
-            in_window = bool(ev.date) and self.window_start <= ev.date <= self.window_end
+            in_window = bool(ev.date) and (
+                running or self.window_start <= ev.date <= self.window_end)
             wrong_island = verdict == "other"
             is_online = bool(ONLINE_EVENT_RX.search(f"{ev.name} {ev.description}"))
             if wrong_island and self.strict_island_filter:
                 continue  # confidently another island — drop
             if in_window and not wrong_island and not is_online:
+                conf = self.confidence(ev, sources)
+                row["Confidence"] = conf["level"]
+                row["Confidence Track"] = conf["track"]
+                row["Confidence Score"] = conf["score"]
+                row["Confidence Reasons"] = ",".join(conf["reasons"])
+                row["Organiser"] = conf["organiser"]
+                # Recorded after scoring, so an event never vouches for itself.
+                self.history.record(normalize_title(ev.name), ev.date)
                 master_rows.append(row)
             else:
                 reason = []
@@ -3573,6 +3672,10 @@ class TransformEngine:
                 row["Review Reason"] = "; ".join(reason) or "unclassified"
                 review_rows.append(row)
 
+        try:
+            self.history.save()
+        except OSError as exc:      # bookkeeping never fails a run
+            log.warning("confidence history not saved: %s", exc)
         master = pd.DataFrame(master_rows)
         review = pd.DataFrame(review_rows)
         if not master.empty:
@@ -3622,7 +3725,7 @@ def _split_price_label(label) -> tuple[Optional[float], Optional[float], bool]:
 FEED_COUNTRY = "BS"
 FEED_MARKET = "bs-nassau"
 FEED_TZ = "America/Nassau"
-FEED_SCHEMA_VERSION = 2
+FEED_SCHEMA_VERSION = 3
 
 
 def _feed_record(row: dict) -> dict:
@@ -3640,8 +3743,30 @@ def _feed_record(row: dict) -> dict:
             return None if v is None or pd.isna(v) else round(float(v), 5)
         except (TypeError, ValueError):
             return None
+    def _text(key: str) -> str:
+        v = row.get(key)
+        return "" if v is None or (isinstance(v, float) and pd.isna(v)) else str(v).strip()
+
+    # Multi-day run: the id hangs on the opening day so it stays the same
+    # (and a saved event stays saved) while "date" moves forward each day.
+    start = _text("Start Date")[:10] or date
+    end = _text("End Date")[:10]
+    description = "" if pd.isna(row.get("Description", "")) else strip_html(
+        row.get("Description") or "")
+    if end:
+        def _day(iso: str) -> str:
+            d = datetime.strptime(iso, "%Y-%m-%d")
+            return f"{d.day} {d.strftime('%b %Y')}"
+        # Clients that do not read date_end still tell the reader the run.
+        description = f"Runs {_day(start)} to {_day(end)}. {description}".strip()
+    level = _text("Confidence")
+    confidence = ({
+        "track": _text("Confidence Track"),
+        "level": level,
+        "reasons": [c for c in _text("Confidence Reasons").split(",") if c],
+    } if level else None)
     return {
-        "id": hashlib.sha1(f"{normalize_title(name)}|{date}".encode()).hexdigest()[:12],
+        "id": hashlib.sha1(f"{normalize_title(name)}|{start}".encode()).hexdigest()[:12],
         "name": name,
         "date": date,
         "time_start": t_start,
@@ -3659,12 +3784,18 @@ def _feed_record(row: dict) -> dict:
         # the Get Tickets button crash on an unresolvable scheme)
         "source_url": (str(row.get("Source URL") or "")
                        if str(row.get("Source URL") or "").startswith("http") else ""),
-        "description": "" if pd.isna(row.get("Description", "")) else strip_html(
-            row.get("Description") or ""),
+        "description": description,
         # schema_version 2: market identity (docs/GLOBAL_DESIGN.md)
         "country": FEED_COUNTRY,
         "market": FEED_MARKET,
         "tz": FEED_TZ,
+        # schema_version 3: event confidence (docs/EVENT_CONFIDENCE.md). Older
+        # clients ignore both keys.
+        "organiser": _text("Organiser"),
+        # A multi-day run: opening day and last day (null for one-day events)
+        "date_start": start if end else None,
+        "date_end": end or None,
+        "confidence": confidence,
     }
 
 
@@ -3815,6 +3946,17 @@ def _ics_to_event(props: dict, source_name: str, fallback_url: str,
     ev.time = t_start
     if t_start and t_end and end_date == date:
         ev.time = f"{t_start} - {t_end}"
+    if end_date and end_date != date and "RRULE" not in props:
+        end_hour = None
+        try:
+            if t_end:
+                end_hour = datetime.strptime(t_end, "%I:%M %p").hour
+            elif not t_start:       # all-day: DTEND is the day after the last day
+                end_date = (datetime.strptime(end_date, "%Y-%m-%d")
+                            - timedelta(days=1)).strftime("%Y-%m-%d")
+            ev.end_date = run_end(date, end_date, end_hour)
+        except ValueError:
+            pass
     ev.venue = clean_text(_ics_unescape(props.get("LOCATION", ("", ""))[1]))
     ev.description = clean_text(_ics_unescape(props.get("DESCRIPTION", ("", ""))[1]))[:600]
     url = clean_text(props.get("URL", ("", ""))[1])
@@ -4485,6 +4627,110 @@ class LumaScraper(BaseScraper):
         return ev
 
 
+
+# -----------------------------------------------------------------------------
+# G6. SEASON-PAGE  (one seasonal attraction with its own page and a date range
+#     in the text: a Christmas carnival, a holiday village, an exhibition run.
+#     nassaucarnival.com: "Dec 4 2026 - through Jan 17 2027".)
+# -----------------------------------------------------------------------------
+_SP_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
+_SP_DAY = r"(\d{1,2})(?:st|nd|rd|th)?"
+_SP_RANGE_RX = re.compile(
+    rf"\b({_SP_MONTH})\s+{_SP_DAY},?\s*(20\d{{2}})?\s*"
+    rf"(?:[^\w\s]{{1,3}}|to|through|thru|until)\s*(?:through\s+|thru\s+|to\s+|until\s+)?"
+    rf"({_SP_MONTH})\s+{_SP_DAY},?\s*(20\d{{2}})?", re.IGNORECASE)
+
+
+def season_range(text: str, today_iso: str) -> tuple[str, str, str]:
+    """First "<month> <day> [year] - <month> <day> [year]" in the text as
+    (start_iso, end_iso, raw). A missing year is taken from the other end of
+    the range, else from today (a range that has fully passed rolls a year)."""
+    for m in _SP_RANGE_RX.finditer(text or ""):
+        m1, d1, y1, m2, d2, y2 = m.groups()
+        mo1, mo2 = _dl_month_number(m1), _dl_month_number(m2)
+        if not mo1 or not mo2:
+            continue
+        try:
+            if y1 or y2:
+                end_year = int(y2) if y2 else int(y1) + (1 if mo2 < mo1 else 0)
+                start_year = int(y1) if y1 else end_year - (1 if mo2 < mo1 else 0)
+                start = datetime(start_year, mo1, int(d1))
+                end = datetime(end_year, mo2, int(d2))
+            else:
+                year = int(today_iso[:4])
+                start = datetime(year, mo1, int(d1))
+                end = datetime(year + (1 if mo2 < mo1 else 0), mo2, int(d2))
+                if end.strftime("%Y-%m-%d") < today_iso:
+                    start, end = _plus_year(start), _plus_year(end)
+        except ValueError:
+            continue
+        if end < start:
+            continue
+        return start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d"), clean_text(m.group(0))
+    return "", "", ""
+
+
+class SeasonPageScraper(BaseScraper):
+    """`season-page`: params: url, name (default: the page <title> up to the
+    first '|'), venue, category, price, time, description. Emits one event
+    for the run; nothing once the run is over or when the page shows no
+    date range (the organiser has not posted the new season yet)."""
+    name = "season-page"
+
+    def scrape(self) -> list[Event]:
+        url = clean_text(self.params.get("url") or "")
+        if not url:
+            self.status.note = "params.url required"
+            return []
+        soup = self.engine.soup(url)
+        if soup is None:
+            # Some small hosts drop browser-looking clients and answer a
+            # plainly identified one (nassaucarnival.com does).
+            try:
+                resp = requests.get(url, timeout=20, headers={
+                    "User-Agent": "ZeroFomo/1.0 (+https://0fomo.app)"})
+                if resp.status_code == 200:
+                    # No charset header: requests would assume Latin-1 and
+                    # turn every dash in a date range into mojibake.
+                    resp.encoding = resp.apparent_encoding or "utf-8"
+                    soup = make_soup(resp.text)
+                    self.status.note = "plain fetch"
+            except requests.RequestException as exc:
+                log.debug("[%s] plain fetch failed: %s", self.name, exc)
+        if soup is None:
+            return []
+        self.status.pages_fetched += 1
+        title_el = soup.find("title")
+        title = clean_text(title_el.get_text(" ")) if title_el else ""
+        for junk in soup(["script", "style", "noscript"]):
+            junk.decompose()
+        today = _today_iso()
+        start, end, raw = season_range(soup.get_text(" "), today)
+        if not start:
+            self.status.note = "no date range on the page"
+            return []
+        if end < today:
+            self.status.note = f"season over ({raw})"
+            return []
+        name = clean_text(self.params.get("name") or "") or title.split("|")[0].strip()
+        meta = soup.find("meta", attrs={"name": "description"})
+        description = clean_text(self.params.get("description") or "") or \
+            clean_text(meta.get("content") if meta else "")
+        ev = Event(
+            source_name=self.name, name=name[:200], date=start, raw_date=raw,
+            time=clean_text(self.params.get("time") or ""),
+            venue=clean_text(self.params.get("venue") or self.params.get("venue_default") or "")
+                or self.market.name,
+            price=parse_price(str(self.params.get("price") or "")),
+            source_url=url, description=description[:600],
+            organiser=clean_text(self.params.get("organiser") or ""),
+        )
+        ev.end_date = run_end(start, end)
+        ev.category = clean_text(self.params.get("category") or "") or \
+            infer_category(ev.name, ev.description)
+        return [ev] if ev.is_plausible() else []
+
+
 # =============================================================================
 # PIPELINE ORCHESTRATION
 # =============================================================================
@@ -4494,6 +4740,7 @@ SCRAPER_REGISTRY: dict[str, type[BaseScraper]] = {
     "rss": RssFeedScraper,
     "html-cards": HtmlCardsScraper,
     "dated-list": DatedListScraper,
+    "season-page": SeasonPageScraper,
     "meetup": MeetupScraper,
     "luma": LumaScraper,
     "ticket-flare": TicketFlareScraper,

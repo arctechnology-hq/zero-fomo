@@ -53,7 +53,16 @@
       "_note": "Cancer Society of The Bahamas fundraisers (Events Calendar REST, 3 upcoming at adoption). Added 2026-10-06."
     },
     "manual": {},
-    "community": {}
+    "community": {},
+    "season-page#christmascarnival": {
+      "url": "https://nassaucarnival.com/",
+      "name": "McCafferty's Christmas Carnival",
+      "organiser": "McCafferty Enterprises",
+      "venue": "Clifford Park, Fort Charlotte, West Bay Street, Nassau",
+      "category": "Fair / Popup",
+      "description": "The annual Christmas carnival at Clifford Park, below Fort Charlotte: midway rides, games and food. Tickets at the gate, cash or card. Gate hours are posted daily on the carnival's Facebook page.",
+      "_note": "The operator announces on Facebook only; its site states the season as one date range. Added 2026-12-15 after the owner found the carnival missing from the app."
+    }
   },
   "discovery": {
     "_doc": "Seeds: sites discovery probes every run alongside its search hits (churches, schools, charities, museums, radio). A seed is adopted only when its reader yields >= adopt_min_events upcoming; the rest stay here so a site that starts publishing is picked up automatically.",

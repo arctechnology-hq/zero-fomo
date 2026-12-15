@@ -201,3 +201,88 @@ share-to-0 FOMO inbox and the bridges remain the path for those; the markets
 above give the app a dated backbone (regattas, homecomings, tournaments,
 festivals) on each island so a visitor opening it in Hope Town or George Town
 no longer sees an empty screen.
+
+## Seasonal attractions and multi-day runs (15 Dec 2026)
+
+The owner found the annual Christmas carnival at Fort Charlotte missing from
+the app. Two causes, both fixed in the pipeline:
+
+1. **Nobody listed it.** McCafferty's Christmas Carnival (Clifford Park, 4 Dec
+   2026 to 17 Jan 2027) is announced on Facebook only. Its own site,
+   nassaucarnival.com, is a single page that states the season as one date
+   range. New config-only reader `season-page` reads such a page:
+   `"season-page#christmascarnival": {"url", "name", "venue", "category",
+   "organiser", "description"}` in `markets/bs-nassau.json`. It emits one event
+   for the run, and nothing once the season is over or before the new dates
+   are posted. The site drops browser-looking clients, so the reader falls back
+   to a plainly identified fetch (`ZeroFomo/1.0 (+https://0fomo.app)`).
+2. **A run was listed on its opening day only.** The feed had one date per
+   event, so a six-week carnival vanished after day one. Events now carry an
+   end date (`Event.end_date`, from the season page, schema.org `endDate`,
+   The Events Calendar `end_date`, iCalendar `DTEND` and `date_end` in
+   `manual_events.json`). While a run is under way its feed `date` is today,
+   `date_start` / `date_end` hold the run, the description opens with
+   "Runs 4 Dec 2026 to 17 Jan 2027." (for app versions that do not read
+   `date_end`), and the id hangs on the opening day so a saved event stays
+   saved. A party that ends after midnight is still one night; runs over 120
+   days are treated as standing attractions and ignored.
+
+First full Nassau run with this: 141 events, 17 multi-day runs, 5 of them under
+way and previously invisible.
+
+Still not covered: events announced only on Facebook or Instagram with no page
+of their own (forwarding through the app remains the route).
+
+## Annual-event watch (15 Dec 2026)
+
+`annual_watch.py` asks, every day, whether a known annual event is due and
+missing. An entry in `registry/BS.json` `annual_events` that carries `months`
+(the months it usually runs in, in order: `[12, 1]`) is watched from 45 days
+before the first month to the end of the last. It counts as listed when any
+Bahamas feed carries a matching title, and stays listed for that season after
+it leaves the feed. A missing one appears in the daily health report
+(`source_health.py --report`, file `feeds/health/annual_watch.json`) and in
+the phone alert: on the first day, then weekly, and no repeats once the season
+is ten days old (the event may be over by then). Nothing needs installing on
+the scrape server: `source_health.py` calls it.
+
+What to do with an alert: find where the event is announced and add a source
+(a `season-page` entry if it has its own page), or a hand entry in
+`manual_events.json` (`date_end` for a run).
+
+The months in the registry are draft values for the owner to confirm. Eight
+entries have none and are not watched, because their timing is unsure or
+irregular: Bahamas International Film Festival, Bahamas Bowl, Bahamas Red
+Cross Fair, Ride for Hope, Eleuthera All That Jazz, Bahamas Games, National
+Arts Festival, Royal Bahamas Police Force Beat Retreat.
+
+## Local news reader (15 Dec 2026)
+
+`inbox/news_bridge.py` reads the RSS feeds in `inbox/news_sources.json` and
+files each article that announces something still to come as an inbox
+submission (`device` `news:<paper>`). From there it follows the path forwarded
+flyers take: `inbox/extract.py` (told it is a news report: coming public
+events only) then `inbox/review.py auto`. The daily run calls it first
+(`infra/node/scrape_and_publish.sh`). An approved event carries `via: news`,
+links to the article, and is scored as a listing site (class aggregator), not
+as a forwarded post. The article text is never published.
+
+| Paper | Feed | State |
+|---|---|---|
+| The Tribune | tribune242.com/rss/headlines/ | read (summary feed; the article page is read when the summary names an event) |
+| ZNS Bahamas | znsbahamas.com/feed/ | read |
+| Our News | ournews.bs/feed/ | read |
+| The Bahamas Chronicle | bahamaschronicle.com/feed/ | read, for Freeport |
+| The Nassau Guardian | search RSS works | not read: robots.txt bars AI readers |
+| EW News | ewnews.com/feed | not read: answers 403 |
+| Magnetic Media | magneticmediatv.com/feed/ | not read: Turks and Caicos based, mixed islands |
+
+Limits: robots.txt is obeyed under the name `zerofomo-bridge`; an article must
+name a kind of event and point to the future before any model sees it; at most
+8 articles a feed a run. First live test: one Tribune article became "36th
+Annual Bahamas Business Outlook, 21 Jan 2027, Baha Mar Convention Centre".
+
+Found on the way: `inbox/extract.py` crashed on `markets/regions.json` (not a
+market) when building its market list. The first submission of every run
+failed and markets sorted after "regions" lost their name and time zone in the
+prompt. Fixed.

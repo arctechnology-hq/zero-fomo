@@ -150,6 +150,13 @@ def report() -> dict:
             alerts.append({"market": market, "source": "*", "state": "drop",
                            "last_events": last, "baseline_median": median})
     rep = {"generated_at": _utcnow(), "alerts": alerts, "markets": markets, "sources": sources}
+    # Known annual events that are due and not in any feed (annual_watch.py).
+    try:
+        import annual_watch
+        rep["annual"] = annual_watch.check()
+    except Exception as exc:  # noqa: BLE001 - the watch never breaks the report
+        print(f"annual watch failed: {type(exc).__name__}: {exc}")
+        rep["annual"] = []
     os.makedirs(HEALTH_DIR, exist_ok=True)
     with open(REPORT, "w", encoding="utf-8") as fh:
         json.dump(rep, fh, ensure_ascii=False, indent=1)
@@ -158,6 +165,9 @@ def report() -> dict:
     for a in alerts:
         print(f"  [{a['state'].upper():7}] {a['market']}/{a['source']}: "
               f"last={a['last_events']} baseline={a['baseline_median']}")
+    for a in rep["annual"]:
+        if a["status"] == "missing":
+            print("  " + a["line"])
     return rep
 
 
@@ -239,6 +249,9 @@ def notify(rep: dict, probe_results: list[dict] | None) -> int:
     for r in probe_results or []:
         if r.get("alive") and r.get("alert_when_alive", True):
             lines.append(f"ALIVE {r['name']} ({r['detail']})")
+    # Missing annual events: on the first day, then weekly (annual_watch.py).
+    annual = [a for a in rep.get("annual", []) if a.get("status") == "missing" and a.get("remind")]
+    lines += [a["line"] for a in annual]
     if not lines:
         print("notify: nothing to report")
         return 0
@@ -255,6 +268,9 @@ def notify(rep: dict, probe_results: list[dict] | None) -> int:
                       headers={"Title": "0 FOMO source health", "Priority": "default",
                                "Tags": "satellite"})
         print("notify: sent")
+        if annual and len(lines) <= 20:
+            import annual_watch
+            annual_watch.mark_notified([a["key"] for a in annual])
     except requests.RequestException as exc:
         print(f"notify failed: {exc}")
     return 0

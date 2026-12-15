@@ -3,7 +3,9 @@ package com.arctechnology.zerofomo.data.network
 import com.arctechnology.zerofomo.data.db.EventEntity
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import com.arctechnology.zerofomo.model.ConfidenceLevel
 import com.arctechnology.zerofomo.model.Market
+import com.arctechnology.zerofomo.model.PriceTrack
 import com.arctechnology.zerofomo.model.MarketSize
 import com.arctechnology.zerofomo.model.Region
 import retrofit2.http.GET
@@ -92,6 +94,16 @@ data class EventDto(
     val country: String? = null,                         // ISO 3166-1 alpha-2
     val market: String? = null,                          // e.g. "bs-nassau"
     val tz: String? = null,                              // IANA zone
+    // schema_version 3 (optional): docs/EVENT_CONFIDENCE.md
+    val organiser: String? = null,
+    val confidence: ConfidenceDto? = null,
+)
+
+@Serializable
+data class ConfidenceDto(
+    val track: String? = null,                           // paid | free | unknown
+    val level: String? = null,                           // high | medium | low
+    val reasons: List<String> = emptyList(),             // reason codes
 )
 
 /** Defensive mapping: a single malformed feed row must never poison a sync,
@@ -134,5 +146,15 @@ fun EventDto.toEntity(
         tz = listOf(tz, feedTz).firstNotNullOfOrNull { z ->
             z?.trim()?.takeIf { it.isNotEmpty() && runCatching { java.time.ZoneId.of(it) }.isSuccess }
         },
+        organiser = organiser?.trim()?.take(120)?.ifBlank { null },
+        // Stored only when the level is one this build knows; reason codes
+        // are kept as sent, so a newer build can show ones this one cannot.
+        confidenceLevel = ConfidenceLevel.fromKey(confidence?.level)?.key,
+        confidenceTrack = confidence?.takeIf { ConfidenceLevel.fromKey(it.level) != null }
+            ?.let { PriceTrack.fromKey(it.track).key },
+        confidenceReasons = confidence?.takeIf { ConfidenceLevel.fromKey(it.level) != null }
+            ?.reasons?.map { it.trim().lowercase() }
+            ?.filter { code -> code.isNotEmpty() && code.all { it.isLetterOrDigit() || it == '_' } }
+            ?.take(16)?.joinToString(","),
     )
 }

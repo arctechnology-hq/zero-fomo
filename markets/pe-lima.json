@@ -16,12 +16,26 @@
         "peru"
       ],
       "_auto": {
-        "adopted": "2026-11-19",
+        "adopted": "2026-12-17",
         "via": "guess",
-        "probe_events": 10,
+        "probe_events": 11,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "html-cards#nationalgeographic": {
+      "urls": [
+        "https://www.nationalgeographic.com/events/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Lima, Peru",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Peru events tickets",
+        "probe_events": 5,
+        "from": "https://www.nationalgeographic.com/travel/destination/peru"
+      }
+    }
   }
 }

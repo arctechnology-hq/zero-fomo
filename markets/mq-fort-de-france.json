@@ -16,12 +16,21 @@
         "martinique"
       ],
       "_auto": {
-        "adopted": "2026-11-19",
-        "via": "guess",
-        "probe_events": 8,
+        "adopted": "2026-12-17",
+        "via": "search:Fort-de-France Martinique what's on this week",
+        "probe_events": 12,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "eventbrite": {
+      "slug": "france--martinique",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Martinique events tickets",
+        "probe_events": 6,
+        "from": ""
+      }
+    }
   }
 }

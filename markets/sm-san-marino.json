@@ -1,0 +1,59 @@
+{
+  "id": "sm-san-marino",
+  "name": "San Marino",
+  "country": "SM",
+  "tz": "Europe/San_Marino",
+  "lat": 43.9367,
+  "lng": 12.4464,
+  "radius_km": 25,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-12-17",
+  "sources": {
+    "eventbrite": {
+      "slug": "san-marino",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:San Marino San Marino eventi calendario",
+        "probe_events": 18,
+        "from": ""
+      }
+    },
+    "html-cards#visitsanmarino": {
+      "urls": [
+        "https://www.visitsanmarino.com/pub1/VisitSM/eventi.html"
+      ],
+      "href_marker": "/evento/",
+      "venue_default": "San Marino",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:San Marino San Marino eventi calendario",
+        "probe_events": 24,
+        "from": "https://www.visitsanmarino.com/pub1/VisitSM/eventi.html"
+      }
+    },
+    "jsonld#sanmarino": {
+      "urls": [
+        "https://sanmarino.is/it/events/"
+      ],
+      "venue_default": "San Marino",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:San Marino San Marino eventi calendario",
+        "probe_events": 5,
+        "from": "https://sanmarino.is/it/events/"
+      }
+    },
+    "tribe#usc": {
+      "base": "https://www.usc.sm",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:San Marino San Marino eventi calendario",
+        "probe_events": 100,
+        "from": "https://www.usc.sm/eventi/elenco/"
+      }
+    },
+    "community": {}
+  }
+}

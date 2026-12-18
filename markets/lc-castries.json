@@ -40,10 +40,22 @@
         "sainte-lucie"
       ],
       "_auto": {
-        "adopted": "2026-11-19",
-        "via": "guess",
-        "probe_events": 11,
+        "adopted": "2026-12-17",
+        "via": "search:Castries Saint Lucia events calendar",
+        "probe_events": 8,
         "from": ""
+      }
+    },
+    "jsonld#happeningnext": {
+      "urls": [
+        "https://happeningnext.com/castries"
+      ],
+      "venue_default": "Castries, Saint Lucia",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Castries Saint Lucia events calendar",
+        "probe_events": 6,
+        "from": "https://happeningnext.com/castries"
       }
     }
   }

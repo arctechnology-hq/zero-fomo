@@ -1,0 +1,79 @@
+{
+  "id": "md-chisinau",
+  "name": "Chisinau, Moldova",
+  "country": "MD",
+  "tz": "Europe/Chisinau",
+  "lat": 47.009,
+  "lng": 28.8594,
+  "radius_km": 40,
+  "currency": "MDL",
+  "auto": true,
+  "created": "2026-12-17",
+  "sources": {
+    "allevents.in": {
+      "city": "chisinau",
+      "countries": [
+        "moldova"
+      ],
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Chisinau Moldova what's on this week",
+        "probe_events": 47,
+        "from": ""
+      }
+    },
+    "html-cards#fest": {
+      "urls": [
+        "https://www.fest.md/en/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Chisinau, Moldova",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Chisinau Moldova events calendar",
+        "probe_events": 123,
+        "from": "https://www.fest.md/en/events"
+      }
+    },
+    "html-cards#iticket": {
+      "urls": [
+        "https://iticket.md/events"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Chisinau, Moldova",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Chisinau Moldova events calendar",
+        "probe_events": 23,
+        "from": "https://iticket.md/events"
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/chisinau"
+      ],
+      "venue_default": "Chisinau, Moldova",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Chisinau Moldova events calendar",
+        "probe_events": 96,
+        "from": "https://stayhappening.com/chisinau"
+      }
+    },
+    "jsonld#ticketmd": {
+      "urls": [
+        "https://ticket-md.com/en/events"
+      ],
+      "venue_default": "Chisinau, Moldova",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Chisinau Moldova events calendar",
+        "probe_events": 5,
+        "from": "https://ticket-md.com/en/events"
+      }
+    },
+    "community": {}
+  }
+}

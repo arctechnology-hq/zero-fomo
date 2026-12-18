@@ -1,0 +1,72 @@
+{
+  "id": "bg-sofia",
+  "name": "Sofia, Bulgaria",
+  "country": "BG",
+  "tz": "Europe/Sofia",
+  "lat": 42.6975,
+  "lng": 23.3241,
+  "radius_km": 50,
+  "currency": "BGN",
+  "auto": true,
+  "created": "2026-12-17",
+  "sources": {
+    "eventbrite": {
+      "slug": "bulgaria",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Bulgaria events tickets",
+        "probe_events": 16,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "sofia",
+      "countries": [
+        "bulgaria"
+      ],
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Sofia Bulgaria concerts parties tickets",
+        "probe_events": 69,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "bg--Sofia",
+      "countries": [
+        "bulgaria"
+      ],
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "guess",
+        "probe_events": 4,
+        "from": ""
+      }
+    },
+    "dated-list#jambase": {
+      "urls": [
+        "https://www.jambase.com/concerts/bg/~/concerts-in-sofia"
+      ],
+      "venue_default": "Sofia, Bulgaria",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Sofia Bulgaria concerts parties tickets",
+        "probe_events": 14,
+        "from": "https://www.jambase.com/concerts/bg/~/concerts-in-sofia"
+      }
+    },
+    "dated-list#bulgariaguidebook": {
+      "urls": [
+        "https://bulgariaguidebook.com/entertainment/bulgaria-events-calendar/"
+      ],
+      "venue_default": "Sofia, Bulgaria",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Sofia Bulgaria church festival fun fair",
+        "probe_events": 16,
+        "from": "https://bulgariaguidebook.com/entertainment/bulgaria-events-calendar/"
+      }
+    },
+    "community": {}
+  }
+}

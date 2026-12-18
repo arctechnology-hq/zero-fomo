@@ -11,6 +11,32 @@
     "tribe": {
       "base": "https://www.visitmontserrat.com"
     },
-    "community": {}
+    "community": {},
+    "jsonld#rockhopping": {
+      "urls": [
+        "https://rockhopping.com/montserrat"
+      ],
+      "venue_default": "Montserrat",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Montserrat Montserrat what's on this week",
+        "probe_events": 8,
+        "from": "https://rockhopping.com/montserrat"
+      }
+    },
+    "html-cards#skiddle": {
+      "urls": [
+        "https://www.skiddle.com/whats-on/montserrat/"
+      ],
+      "href_marker": "/whats-on/",
+      "venue_default": "Montserrat",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Montserrat Montserrat what's on this week",
+        "probe_events": 3,
+        "from": "https://www.skiddle.com/whats-on/montserrat/"
+      }
+    }
   }
 }

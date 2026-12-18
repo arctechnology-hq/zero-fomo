@@ -41,20 +41,6 @@
         "from": "https://www.salsavida.com/guides/cuba/havana/"
       }
     },
-    "html-cards#matticket": {
-      "urls": [
-        "https://www.matticket.com/en/events"
-      ],
-      "href_marker": "/events/",
-      "venue_default": "Havana",
-      "detail_cap": 20,
-      "_auto": {
-        "adopted": "2026-12-05",
-        "via": "search:Havana Cuba what's on this week",
-        "probe_events": 20,
-        "from": "https://www.matticket.com/en/events"
-      }
-    },
     "dated-list#jambase": {
       "urls": [
         "https://www.jambase.com/concerts/cu/~/concerts-in-havana"

@@ -1,0 +1,39 @@
+{
+  "id": "va-vatican-city",
+  "name": "Vatican City, Vatican",
+  "country": "VA",
+  "tz": "Europe/Vatican",
+  "lat": 41.9027,
+  "lng": 12.4541,
+  "radius_km": 25,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-12-17",
+  "sources": {
+    "allevents.in": {
+      "city": "vatican",
+      "countries": [
+        "vatican"
+      ],
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Vatican City Vatican events calendar",
+        "probe_events": 66,
+        "from": ""
+      }
+    },
+    "jsonld#it": {
+      "urls": [
+        "https://it.vatican-city.it/biglietti-udienza-papale/"
+      ],
+      "venue_default": "Vatican City, Vatican",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Vatican City Vatican eventi questa settimana biglietti",
+        "probe_events": 21,
+        "from": "https://it.vatican-city.it/biglietti-udienza-papale/"
+      }
+    },
+    "community": {}
+  }
+}

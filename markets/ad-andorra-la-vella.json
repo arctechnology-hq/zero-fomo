@@ -10,18 +10,6 @@
   "auto": true,
   "created": "2026-11-19",
   "sources": {
-    "meetup": {
-      "location": "ad--Andorra%20La%20Vella",
-      "countries": [
-        "andorra"
-      ],
-      "_auto": {
-        "adopted": "2026-12-05",
-        "via": "guess",
-        "probe_events": 3,
-        "from": ""
-      }
-    },
     "community": {},
     "dated-list#andorrainsiders": {
       "urls": [

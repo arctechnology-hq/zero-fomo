@@ -16,12 +16,99 @@
         "el salvador"
       ],
       "_auto": {
-        "adopted": "2026-11-12",
-        "via": "guess",
-        "probe_events": 14,
+        "adopted": "2026-12-17",
+        "via": "search:San Salvador El Salvador events calendar",
+        "probe_events": 9,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "eventbrite": {
+      "slug": "el-salvador--san-salvador",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:San Salvador El Salvador events calendar",
+        "probe_events": 8,
+        "from": ""
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/san+salvador"
+      ],
+      "venue_default": "San Salvador, El Salvador",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:San Salvador El Salvador events calendar",
+        "probe_events": 9,
+        "from": "https://stayhappening.com/san+salvador"
+      }
+    },
+    "html-cards#todaentrada": {
+      "urls": [
+        "https://todaentrada.com/elsalvador/"
+      ],
+      "href_marker": "/evento/",
+      "venue_default": "San Salvador, El Salvador",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:San Salvador El Salvador events calendar",
+        "probe_events": 46,
+        "from": "https://todaentrada.com/elsalvador/"
+      }
+    },
+    "html-cards#elsalvador": {
+      "urls": [
+        "https://elsalvador.travel/esp/en/agenda/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "San Salvador, El Salvador",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:San Salvador El Salvador events calendar",
+        "probe_events": 20,
+        "from": "https://elsalvador.travel/esp/en/agenda/"
+      }
+    },
+    "dated-list#sv": {
+      "urls": [
+        "https://sv.usecroma.com/tourism/events"
+      ],
+      "venue_default": "San Salvador, El Salvador",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:San Salvador El Salvador events calendar",
+        "probe_events": 17,
+        "from": "https://sv.usecroma.com/tourism/events"
+      }
+    },
+    "rss#jambase": {
+      "urls": [
+        "https://www.jambase.com/feed"
+      ],
+      "venue_default": "San Salvador, El Salvador",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:San Salvador El Salvador concerts parties tickets",
+        "probe_events": 3,
+        "from": "https://www.jambase.com/concerts/sv"
+      }
+    },
+    "html-cards#meticket": {
+      "urls": [
+        "https://me-ticket.com/catalog/el-salvador/san-salvador"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "San Salvador, El Salvador",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:San Salvador El Salvador concerts parties tickets",
+        "probe_events": 14,
+        "from": "https://me-ticket.com/catalog/el-salvador/san-salvador"
+      }
+    }
   }
 }

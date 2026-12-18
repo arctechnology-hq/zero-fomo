@@ -16,12 +16,85 @@
         "liechtenstein"
       ],
       "_auto": {
-        "adopted": "2026-10-27",
-        "via": "guess",
-        "probe_events": 20,
+        "adopted": "2026-12-17",
+        "via": "search:Vaduz Liechtenstein what's on this week",
+        "probe_events": 16,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "eventbrite": {
+      "slug": "liechtenstein--vaduz",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Vaduz Liechtenstein what's on this week",
+        "probe_events": 6,
+        "from": ""
+      }
+    },
+    "html-cards#myswitzerland": {
+      "urls": [
+        "https://www.myswitzerland.com/en/destinations/vaduz/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Vaduz, Liechtenstein",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Vaduz Liechtenstein events calendar",
+        "probe_events": 5,
+        "from": "https://www.myswitzerland.com/en/destinations/vaduz/"
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/vaduz"
+      ],
+      "venue_default": "Vaduz, Liechtenstein",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Vaduz Liechtenstein what's on this week",
+        "probe_events": 29,
+        "from": "https://stayhappening.com/vaduz"
+      }
+    },
+    "jsonld#rockhopping": {
+      "urls": [
+        "https://rockhopping.com/liechtenstein/this-weekend"
+      ],
+      "venue_default": "Vaduz, Liechtenstein",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Vaduz Liechtenstein what's on this week",
+        "probe_events": 5,
+        "from": "https://rockhopping.com/liechtenstein/this-weekend"
+      }
+    },
+    "jsonld#startickets": {
+      "urls": [
+        "https://www.startickets.com/events"
+      ],
+      "venue_default": "Vaduz, Liechtenstein",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Liechtenstein events tickets",
+        "probe_events": 25,
+        "from": "https://www.startickets.com/liechtenstein-tickets"
+      }
+    },
+    "html-cards#meticket": {
+      "urls": [
+        "https://me-ticket.com/catalog/liechtenstein/vaduz"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Vaduz, Liechtenstein",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Vaduz Liechtenstein concerts parties tickets",
+        "probe_events": 9,
+        "from": "https://me-ticket.com/catalog/liechtenstein/vaduz"
+      }
+    }
   }
 }

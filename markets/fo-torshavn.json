@@ -16,12 +16,64 @@
         "faroe islands"
       ],
       "_auto": {
-        "adopted": "2026-11-30",
-        "via": "guess",
-        "probe_events": 16,
+        "adopted": "2026-12-17",
+        "via": "search:Tórshavn Faroe Islands events calendar",
+        "probe_events": 10,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "html-cards#visitfaroeislands": {
+      "urls": [
+        "https://visitfaroeislands.fo/fo/whatson/events"
+      ],
+      "href_marker": "/whatson/",
+      "venue_default": "Tórshavn, Faroe Islands",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Tórshavn Faroe Islands events calendar",
+        "probe_events": 9,
+        "from": "https://visitfaroeislands.fo/fo/whatson/events"
+      }
+    },
+    "html-cards#skiddle": {
+      "urls": [
+        "https://www.skiddle.com/whats-on/faroeislands/"
+      ],
+      "href_marker": "/whats-on/",
+      "venue_default": "Tórshavn, Faroe Islands",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Faroe Islands events tickets",
+        "probe_events": 3,
+        "from": "https://www.skiddle.com/whats-on/faroeislands/"
+      }
+    },
+    "jsonld#startickets": {
+      "urls": [
+        "https://www.startickets.com/events"
+      ],
+      "venue_default": "Tórshavn, Faroe Islands",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Faroe Islands events tickets",
+        "probe_events": 25,
+        "from": "https://www.startickets.com/faroe-islands-tickets"
+      }
+    },
+    "rss#jambase": {
+      "urls": [
+        "https://www.jambase.com/feed"
+      ],
+      "venue_default": "Tórshavn, Faroe Islands",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Tórshavn Faroe Islands concerts parties tickets",
+        "probe_events": 3,
+        "from": "https://www.jambase.com/concerts/fo/~/concerts-in-torshavn"
+      }
+    }
   }
 }

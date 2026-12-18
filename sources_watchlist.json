@@ -277,10 +277,10 @@
       "kind": "status",
       "url": "https://meetup",
       "alert_when_alive": false,
-      "adopt": "al-tirana: meetup {\"location\": \"al--Tirana\", \"countries\": [\"albania\"]}",
+      "adopt": "md-chisinau: meetup {\"location\": \"md--Chisinau\", \"countries\": [\"moldova\"]}",
       "_auto": {
-        "seen": "2026-12-11",
-        "probe_events": 2
+        "seen": "2026-12-17",
+        "probe_events": 1
       }
     },
     {
@@ -611,6 +611,94 @@
       "_auto": {
         "seen": "2026-12-11",
         "probe_events": 1
+      }
+    },
+    {
+      "name": "cu-havana html-cards#matticket (retired)",
+      "kind": "status",
+      "url": "https://www.matticket.com/en/events",
+      "alert_when_alive": true,
+      "adopt": "cu-havana: html-cards#matticket {\"urls\": [\"https://www.matticket.com/en/events\"], \"href_marker\": \"/events/\", \"venue_default\": \"Havana\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-12-17",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "fo-torshavn wp-posts#tjarnir (1 upcoming)",
+      "kind": "status",
+      "url": "https://tjarnir.fo/en/concerts/",
+      "alert_when_alive": false,
+      "adopt": "fo-torshavn: wp-posts#tjarnir {\"base\": \"https://tjarnir.fo\", \"type\": \"event\", \"venue_default\": \"T\\u00f3rshavn, Faroe Islands\"}",
+      "_auto": {
+        "seen": "2026-12-17",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "lc-castries dated-list#stlucianewsnow (2 upcoming)",
+      "kind": "status",
+      "url": "https://stlucianewsnow.net/holy-family-childrens-home-host-fundraising-dinner-build-forever-home/",
+      "alert_when_alive": false,
+      "adopt": "lc-castries: dated-list#stlucianewsnow {\"urls\": [\"https://stlucianewsnow.net/holy-family-childrens-home-host-fundraising-dinner-build-forever-home/\"], \"venue_default\": \"Castries, Saint Lucia\"}",
+      "_auto": {
+        "seen": "2026-12-17",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "ba-sarajevo tribe#visitsarajevo (2 upcoming)",
+      "kind": "status",
+      "url": "https://www.visitsarajevo.ba/",
+      "alert_when_alive": false,
+      "adopt": "ba-sarajevo: tribe#visitsarajevo {\"base\": \"https://www.visitsarajevo.ba\"}",
+      "_auto": {
+        "seen": "2026-12-17",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "sm-san-marino rss#altarimini (2 upcoming)",
+      "kind": "status",
+      "url": "https://altarimini.it/san-marino-il-gospel-torna-al-teatro-titano-con-great-good-friends-musica-e-solidarieta.php",
+      "alert_when_alive": false,
+      "adopt": "sm-san-marino: rss#altarimini {\"urls\": [\"https://altarimini.it/feed.xml\"], \"venue_default\": \"San Marino\"}",
+      "_auto": {
+        "seen": "2026-12-17",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "va-vatican-city rss#museivaticani (2 upcoming)",
+      "kind": "status",
+      "url": "https://www.museivaticani.va/content/museivaticani/en/info/calendario-eventi.html",
+      "alert_when_alive": false,
+      "adopt": "va-vatican-city: rss#museivaticani {\"urls\": [\"https://www.museivaticani.va/content/museivaticani/en/eventi-e-novita/notizie.rss.xml\", \"https://www.museivaticani.va/content/museivaticani/en/eventi-e-novita/iniziative.rss.xml\"], \"venue_default\": \"Vatican City, Vatican\"}",
+      "_auto": {
+        "seen": "2026-12-17",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "bg-sofia rss#sofiacityguide (1 upcoming)",
+      "kind": "status",
+      "url": "https://www.sofiacityguide.com/events-sofia-this-weekend/",
+      "alert_when_alive": false,
+      "adopt": "bg-sofia: rss#sofiacityguide {\"urls\": [\"https://www.sofiacityguide.com/feed/\"], \"venue_default\": \"Sofia, Bulgaria\"}",
+      "_auto": {
+        "seen": "2026-12-17",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "hu-budapest luma (2 upcoming)",
+      "kind": "status",
+      "url": "https://luma",
+      "alert_when_alive": false,
+      "adopt": "hu-budapest: luma {\"slug\": \"budapest\", \"countries\": [\"hungary\"]}",
+      "_auto": {
+        "seen": "2026-12-17",
+        "probe_events": 2
       }
     }
   ]

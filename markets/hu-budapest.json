@@ -1,0 +1,138 @@
+{
+  "id": "hu-budapest",
+  "name": "Budapest, Hungary",
+  "country": "HU",
+  "tz": "Europe/Budapest",
+  "lat": 47.4984,
+  "lng": 19.0404,
+  "radius_km": 50,
+  "currency": "HUF",
+  "auto": true,
+  "created": "2026-12-17",
+  "sources": {
+    "eventbrite": {
+      "slug": "hungary--budapest",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Budapest Hungary events calendar",
+        "probe_events": 69,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "budapest",
+      "countries": [
+        "hungary"
+      ],
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Budapest Hungary concerts parties tickets",
+        "probe_events": 75,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "hu--Budapest",
+      "countries": [
+        "hungary"
+      ],
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "guess",
+        "probe_events": 12,
+        "from": ""
+      }
+    },
+    "jsonld#hungaryunlocked": {
+      "urls": [
+        "https://hungaryunlocked.com/events/"
+      ],
+      "venue_default": "Budapest, Hungary",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Budapest Hungary events calendar",
+        "probe_events": 42,
+        "from": "https://hungaryunlocked.com/events/"
+      }
+    },
+    "html-cards#visitcity": {
+      "urls": [
+        "https://visitcity.travel/en/budapest/events/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Budapest, Hungary",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Budapest Hungary events calendar",
+        "probe_events": 18,
+        "from": "https://visitcity.travel/en/budapest/events/"
+      }
+    },
+    "dated-list#budapesttourism": {
+      "urls": [
+        "https://www.budapesttourism.org/budapest-festivals-events/"
+      ],
+      "venue_default": "Budapest, Hungary",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Budapest Hungary events calendar",
+        "probe_events": 6,
+        "from": "https://www.budapesttourism.org/budapest-festivals-events/"
+      }
+    },
+    "html-cards#walksofbudapest": {
+      "urls": [
+        "https://walksofbudapest.com/events/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Budapest, Hungary",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Budapest Hungary events calendar",
+        "probe_events": 5,
+        "from": "https://walksofbudapest.com/events/"
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/budapest"
+      ],
+      "venue_default": "Budapest, Hungary",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Budapest Hungary events calendar",
+        "probe_events": 93,
+        "from": "https://stayhappening.com/budapest"
+      }
+    },
+    "html-cards#yourcitybudapest": {
+      "urls": [
+        "https://yourcitybudapest.com/things-to-do/this-week/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Budapest, Hungary",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Budapest Hungary what's on this week",
+        "probe_events": 16,
+        "from": "https://yourcitybudapest.com/things-to-do/this-week/"
+      }
+    },
+    "jsonld#hungarybudapestguide": {
+      "urls": [
+        "https://www.hungarybudapestguide.com/whats/"
+      ],
+      "venue_default": "Budapest, Hungary",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Budapest Hungary what's on this week",
+        "probe_events": 15,
+        "from": "https://www.hungarybudapestguide.com/whats/"
+      }
+    },
+    "community": {}
+  }
+}

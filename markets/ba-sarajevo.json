@@ -18,9 +18,9 @@
         "herzegovina"
       ],
       "_auto": {
-        "adopted": "2026-11-19",
-        "via": "guess",
-        "probe_events": 20,
+        "adopted": "2026-12-17",
+        "via": "search:Sarajevo Bosnia and Herzegovina concerts parties tickets",
+        "probe_events": 18,
         "from": ""
       }
     },
@@ -36,8 +36,32 @@
         "via": "guess",
         "probe_events": 3,
         "from": ""
+      },
+      "_misses": 1
+    },
+    "community": {},
+    "eventbrite": {
+      "slug": "bosnia-and-herzegovina--sarajevo",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Bosnia and Herzegovina events tickets",
+        "probe_events": 4,
+        "from": ""
       }
     },
-    "community": {}
+    "html-cards#meticket": {
+      "urls": [
+        "https://me-ticket.com/catalog/bosnia-and-herzegovina"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Sarajevo, Bosnia and Herzegovina",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Bosnia and Herzegovina events tickets",
+        "probe_events": 13,
+        "from": "https://me-ticket.com/catalog/bosnia-and-herzegovina"
+      }
+    }
   }
 }

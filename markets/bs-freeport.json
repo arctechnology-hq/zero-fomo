@@ -69,6 +69,46 @@
         "port lucaya"
       ],
       "_note": "allevents.in/freeport: no JSON-LD on 2026-10-15 (no local inventory; the page pads with worldwide picks, which the reader ignores in city mode). Kept so the day it lists Freeport events they flow."
+    },
+    "html-cards#eticketslive": {
+      "urls": [
+        "https://eticketslive.com/event_loc/bahamas/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Freeport, Grand Bahama",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Bahamas events tickets",
+        "probe_events": 5,
+        "from": "https://eticketslive.com/event_loc/bahamas/"
+      }
+    },
+    "jsonld#242whatshappening": {
+      "urls": [
+        "https://242whatshappening.com/events"
+      ],
+      "venue_default": "Freeport, Grand Bahama",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Freeport Bahamas concerts parties tickets",
+        "probe_events": 16,
+        "from": "https://242whatshappening.com/events"
+      }
+    },
+    "html-cards#tribune242": {
+      "urls": [
+        "https://www.tribune242.com/events/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Freeport, Grand Bahama",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Freeport Bahamas church bazaar tea party fundraiser",
+        "probe_events": 3,
+        "from": "https://www.tribune242.com/news/2026/dec/11/chapter-closed-freeports-bazaar-owners-get-payout/?news"
+      }
     }
   },
   "discovery": {

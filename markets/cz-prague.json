@@ -1,0 +1,144 @@
+{
+  "id": "cz-prague",
+  "name": "Prague, Czechia",
+  "country": "CZ",
+  "tz": "Europe/Prague",
+  "lat": 50.088,
+  "lng": 14.4208,
+  "radius_km": 50,
+  "currency": "CZK",
+  "auto": true,
+  "created": "2026-12-17",
+  "sources": {
+    "ticketmaster": {},
+    "eventbrite": {
+      "slug": "czech-republic--praha",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Prague Czechia what's on this week",
+        "probe_events": 54,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "prague",
+      "countries": [
+        "czechia",
+        "czech"
+      ],
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Prague Czechia concerts parties tickets",
+        "probe_events": 74,
+        "from": ""
+      }
+    },
+    "luma": {
+      "slug": "prague",
+      "countries": [
+        "czechia",
+        "czech"
+      ],
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "guess",
+        "probe_events": 5,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "cz--Prague",
+      "countries": [
+        "czechia",
+        "czech"
+      ],
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "guess",
+        "probe_events": 12,
+        "from": ""
+      }
+    },
+    "html-cards#aroundprague": {
+      "urls": [
+        "https://aroundprague.cz/events/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Prague, Czechia",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Prague Czechia what's on this week",
+        "probe_events": 6,
+        "from": "https://aroundprague.cz/en/guides/whats-on-in-prague-this-week"
+      }
+    },
+    "jsonld#goout": {
+      "urls": [
+        "https://goout.net/en/prague/events/leznyvlkk/?scheduleTag=week"
+      ],
+      "venue_default": "Prague, Czechia",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Prague Czechia what's on this week",
+        "probe_events": 8,
+        "from": "https://goout.net/en/prague/events/leznyvlkk/?scheduleTag=week"
+      }
+    },
+    "html-cards#theexpatcity": {
+      "urls": [
+        "https://theexpatcity.com/prague/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Prague, Czechia",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Prague Czechia what's on this week",
+        "probe_events": 9,
+        "from": "https://theexpatcity.com/prague/events"
+      }
+    },
+    "html-cards#pragueexperience": {
+      "urls": [
+        "https://www.pragueexperience.com/events/events.asp"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Prague, Czechia",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Prague Czechia what's on this week",
+        "probe_events": 5,
+        "from": "https://www.pragueexperience.com/events/events.asp"
+      }
+    },
+    "jsonld#theticketers": {
+      "urls": [
+        "https://theticketers.com/czechia"
+      ],
+      "venue_default": "Prague, Czechia",
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Czechia events tickets",
+        "probe_events": 12,
+        "from": "https://theticketers.com/czechia"
+      }
+    },
+    "html-cards#ticketboom": {
+      "urls": [
+        "https://www.ticketboom.cz/en"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Prague, Czechia",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-17",
+        "via": "search:Czechia events tickets",
+        "probe_events": 12,
+        "from": "https://www.ticketboom.cz/en"
+      }
+    },
+    "community": {}
+  }
+}

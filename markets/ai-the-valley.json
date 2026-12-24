@@ -11,18 +11,6 @@
   "created": "2026-10-01",
   "sources": {
     "community": {},
-    "allevents.in": {
-      "city": "the-valley",
-      "countries": [
-        "anguilla"
-      ],
-      "_auto": {
-        "adopted": "2026-12-11",
-        "via": "search:The Valley Anguilla what's on this week",
-        "probe_events": 7,
-        "from": ""
-      }
-    },
     "eventbrite": {
       "slug": "ms--anguilla",
       "_auto": {

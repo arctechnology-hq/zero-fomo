@@ -35,10 +35,89 @@
         "cayman"
       ],
       "_auto": {
-        "adopted": "2026-11-12",
-        "via": "guess",
-        "probe_events": 16,
+        "adopted": "2026-12-23",
+        "via": "search:George Town Cayman Islands events calendar",
+        "probe_events": 21,
         "from": ""
+      }
+    },
+    "html-cards#blink": {
+      "urls": [
+        "https://blink.ky/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "George Town",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:George Town Cayman Islands events calendar",
+        "probe_events": 22,
+        "from": "https://blink.ky/events"
+      }
+    },
+    "html-cards#eventsincayman": {
+      "urls": [
+        "https://www.eventsincayman.com/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "George Town",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:George Town Cayman Islands events calendar",
+        "probe_events": 25,
+        "from": "https://www.eventsincayman.com/"
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/george+town"
+      ],
+      "venue_default": "George Town",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:George Town Cayman Islands events calendar",
+        "probe_events": 31,
+        "from": "https://stayhappening.com/george+town"
+      }
+    },
+    "wp-posts#eventpro": {
+      "base": "https://eventpro.ky",
+      "type": "tc_events",
+      "venue_default": "George Town",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:George Town Cayman Islands events calendar",
+        "probe_events": 5,
+        "from": "https://eventpro.ky/cayman-islands-event-calendar/"
+      }
+    },
+    "html-cards#caymanresident": {
+      "urls": [
+        "https://caymanresident.com/things-to-do/events/events-calendar"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "George Town",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:George Town Cayman Islands events calendar",
+        "probe_events": 24,
+        "from": "https://caymanresident.com/things-to-do/events/events-calendar"
+      }
+    },
+    "html-cards#ticketgateway": {
+      "urls": [
+        "https://www.ticketgateway.com/events/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "George Town",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:George Town Cayman Islands concerts parties tickets",
+        "probe_events": 19,
+        "from": "https://www.ticketgateway.com/venues/george-town-yacht-club"
       }
     }
   }

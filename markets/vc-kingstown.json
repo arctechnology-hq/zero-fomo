@@ -41,9 +41,9 @@
         "grenadines"
       ],
       "_auto": {
-        "adopted": "2026-10-21",
+        "adopted": "2026-12-23",
         "via": "guess",
-        "probe_events": 6,
+        "probe_events": 7,
         "from": ""
       }
     }

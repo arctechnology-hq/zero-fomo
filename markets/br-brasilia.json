@@ -17,25 +17,108 @@
         "brasil"
       ],
       "_auto": {
-        "adopted": "2026-10-21",
+        "adopted": "2026-12-23",
         "via": "guess",
-        "probe_events": 18,
+        "probe_events": 14,
         "from": ""
       }
     },
-    "meetup": {
-      "location": "br--Brasilia",
-      "countries": [
-        "brazil",
-        "brasil"
-      ],
+    "community": {},
+    "eventbrite": {
+      "slug": "brazil",
       "_auto": {
-        "adopted": "2026-10-21",
-        "via": "guess",
-        "probe_events": 5,
+        "adopted": "2026-12-23",
+        "via": "search:Brasília Brazil what's on this week",
+        "probe_events": 3,
         "from": ""
       }
     },
-    "community": {}
+    "html-cards#guiabsb": {
+      "urls": [
+        "https://guiabsb.digital/eventos"
+      ],
+      "href_marker": "/evento/",
+      "venue_default": "Brasília, Brazil",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Brasília Brazil events calendar",
+        "probe_events": 15,
+        "from": "https://guiabsb.digital/eventos"
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/brasília"
+      ],
+      "venue_default": "Brasília, Brazil",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Brasília Brazil events calendar",
+        "probe_events": 11,
+        "from": "https://stayhappening.com/brasília"
+      }
+    },
+    "wp-posts#brasilia": {
+      "base": "https://brasilia.deboa.com",
+      "type": "eventos",
+      "venue_default": "Brasília, Brazil",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Brasília Brazil events calendar",
+        "probe_events": 4,
+        "from": "https://brasilia.deboa.com/eventos/"
+      }
+    },
+    "jsonld#vibeindex": {
+      "urls": [
+        "https://www.vibeindex.com.br/events/brasilia-df"
+      ],
+      "venue_default": "Brasília, Brazil",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Brasília Brazil events calendar",
+        "probe_events": 20,
+        "from": "https://www.vibeindex.com.br/events/brasilia-df"
+      }
+    },
+    "rss#qualaboaembrasilia": {
+      "urls": [
+        "https://qualaboaembrasilia.com.br/feed.xml"
+      ],
+      "venue_default": "Brasília, Brazil",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Brasília Brazil what's on this week",
+        "probe_events": 22,
+        "from": "https://qualaboaembrasilia.com.br/agenda/"
+      }
+    },
+    "html-cards#sympla": {
+      "urls": [
+        "https://www.sympla.com.br/eventos/brasilia-df/esta-semana"
+      ],
+      "href_marker": "/evento/",
+      "venue_default": "Brasília, Brazil",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Brasília Brazil what's on this week",
+        "probe_events": 18,
+        "from": "https://www.sympla.com.br/eventos/brasilia-df/esta-semana"
+      }
+    },
+    "jsonld#theticketers": {
+      "urls": [
+        "https://theticketers.com/brazil/events"
+      ],
+      "venue_default": "Brasília, Brazil",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Brazil events tickets",
+        "probe_events": 20,
+        "from": "https://theticketers.com/brazil/events"
+      }
+    }
   }
 }

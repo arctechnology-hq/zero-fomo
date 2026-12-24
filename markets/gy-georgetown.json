@@ -26,9 +26,9 @@
         "guyana"
       ],
       "_auto": {
-        "adopted": "2026-11-03",
-        "via": "guess",
-        "probe_events": 13,
+        "adopted": "2026-12-23",
+        "via": "search:Guyana events tickets",
+        "probe_events": 8,
         "from": ""
       }
     }

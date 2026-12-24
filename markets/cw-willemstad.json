@@ -31,10 +31,52 @@
         "curaçao"
       ],
       "_auto": {
-        "adopted": "2026-10-21",
-        "via": "guess",
-        "probe_events": 17,
+        "adopted": "2026-12-23",
+        "via": "search:Curacao events tickets",
+        "probe_events": 14,
         "from": ""
+      }
+    },
+    "html-cards#ticketpointcuracao": {
+      "urls": [
+        "https://www.ticketpointcuracao.com/events-all"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Willemstad, Curaçao",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Curacao events tickets",
+        "probe_events": 3,
+        "from": "https://www.ticketpointcuracao.com/events-all"
+      }
+    },
+    "html-cards#destinito": {
+      "urls": [
+        "https://destinito.com/curacao/events/this-weekend"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Willemstad, Curaçao",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Willemstad Curacao things to do this weekend",
+        "probe_events": 16,
+        "from": "https://destinito.com/curacao/events/this-weekend"
+      }
+    },
+    "html-cards#curalink": {
+      "urls": [
+        "https://curalink.com/nl/curacao-events-calendar/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Willemstad, Curaçao",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Willemstad Curacao evenementen agenda",
+        "probe_events": 12,
+        "from": "https://curalink.com/nl/curacao-events-calendar/"
       }
     }
   }

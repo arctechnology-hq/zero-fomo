@@ -1,0 +1,84 @@
+{
+  "id": "sk-bratislava",
+  "name": "Bratislava, Slovakia",
+  "country": "SK",
+  "tz": "Europe/Bratislava",
+  "lat": 48.1482,
+  "lng": 17.1067,
+  "radius_km": 40,
+  "currency": "EUR",
+  "auto": true,
+  "created": "2026-12-23",
+  "sources": {
+    "eventbrite": {
+      "slug": "slovakia--bratislava",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Bratislava Slovakia events calendar",
+        "probe_events": 16,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "bratislava",
+      "countries": [
+        "slovakia"
+      ],
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Bratislava Slovakia events calendar",
+        "probe_events": 65,
+        "from": ""
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/bratislava"
+      ],
+      "venue_default": "Bratislava, Slovakia",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Bratislava Slovakia events calendar",
+        "probe_events": 97,
+        "from": "https://stayhappening.com/bratislava"
+      }
+    },
+    "dated-list#lovebratislava": {
+      "urls": [
+        "https://lovebratislava.com/events"
+      ],
+      "venue_default": "Bratislava, Slovakia",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Bratislava Slovakia events calendar",
+        "probe_events": 10,
+        "from": "https://lovebratislava.com/events"
+      }
+    },
+    "jsonld#goout": {
+      "urls": [
+        "https://goout.net/en/bratislava/events/lezxefnnne/?scheduleTag=week"
+      ],
+      "venue_default": "Bratislava, Slovakia",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Bratislava Slovakia what's on this week",
+        "probe_events": 4,
+        "from": "https://goout.net/en/bratislava/events/lezxefnnne/?scheduleTag=week"
+      }
+    },
+    "jsonld#long": {
+      "urls": [
+        "https://long.events/city/bratislava"
+      ],
+      "venue_default": "Bratislava, Slovakia",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Bratislava Slovakia what's on this week",
+        "probe_events": 25,
+        "from": "https://long.events/city/bratislava"
+      }
+    },
+    "community": {}
+  }
+}

@@ -70,20 +70,6 @@
         "probe_events": 4,
         "from": "https://events.europa.tips/north-macedonia?lang=en"
       }
-    },
-    "html-cards#meticket": {
-      "urls": [
-        "https://me-ticket.com/catalog/north-macedonia"
-      ],
-      "href_marker": "/event/",
-      "venue_default": "Skopje, North Macedonia",
-      "detail_cap": 20,
-      "_auto": {
-        "adopted": "2026-12-17",
-        "via": "search:North Macedonia events tickets",
-        "probe_events": 8,
-        "from": "https://me-ticket.com/catalog/north-macedonia"
-      }
     }
   }
 }

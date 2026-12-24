@@ -1,0 +1,102 @@
+{
+  "id": "ru-moscow",
+  "name": "Moscow, Russia",
+  "country": "RU",
+  "tz": "Europe/Moscow",
+  "lat": 55.752,
+  "lng": 37.6178,
+  "radius_km": 50,
+  "currency": "RUB",
+  "auto": true,
+  "created": "2026-12-23",
+  "sources": {
+    "eventbrite": {
+      "slug": "russia",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Russia events tickets",
+        "probe_events": 3,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "moscow",
+      "countries": [
+        "russia"
+      ],
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Moscow Russia events calendar",
+        "probe_events": 24,
+        "from": ""
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/moscow"
+      ],
+      "venue_default": "Moscow, Russia",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Moscow Russia events calendar",
+        "probe_events": 40,
+        "from": "https://stayhappening.com/moscow"
+      }
+    },
+    "html-cards#russpass": {
+      "urls": [
+        "https://russpass.ru/concerts/en/all"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Moscow, Russia",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Russia events tickets",
+        "probe_events": 3,
+        "from": "https://russpass.ru/concerts/en/all"
+      }
+    },
+    "html-cards#tickethaul": {
+      "urls": [
+        "https://tickethaul.com/events/russia/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Moscow, Russia",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Russia events tickets",
+        "probe_events": 4,
+        "from": "https://tickethaul.com/events/russia/"
+      }
+    },
+    "jsonld#worldstarsconcerts": {
+      "urls": [
+        "https://worldstarsconcerts.ru/events/"
+      ],
+      "venue_default": "Moscow, Russia",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Moscow Russia concerts parties tickets",
+        "probe_events": 25,
+        "from": "https://worldstarsconcerts.ru/en/moskva"
+      }
+    },
+    "html-cards#nowmoscow": {
+      "urls": [
+        "https://nowmoscow.ru/en/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Moscow, Russia",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Moscow Russia things to do this weekend",
+        "probe_events": 9,
+        "from": "https://nowmoscow.ru/en/events"
+      }
+    },
+    "community": {}
+  }
+}

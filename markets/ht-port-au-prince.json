@@ -17,20 +17,6 @@
       ]
     },
     "community": {},
-    "allevents.in": {
-      "city": "port-au-prince",
-      "countries": [
-        "haiti",
-        "haïti",
-        "ayiti"
-      ],
-      "_auto": {
-        "adopted": "2026-12-05",
-        "via": "search:Port-au-Prince Haiti events calendar",
-        "probe_events": 6,
-        "from": ""
-      }
-    },
     "jsonld#stayhappening": {
       "urls": [
         "https://stayhappening.com/port+au+prince"

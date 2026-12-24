@@ -43,20 +43,6 @@
         "probe_events": 4,
         "from": "https://rockhopping.com/gibraltar"
       }
-    },
-    "html-cards#skiddle": {
-      "urls": [
-        "https://www.skiddle.com/whats-on/Gibraltar/whats-on-in-gibraltar-this-weekend/"
-      ],
-      "href_marker": "/whats-on/",
-      "venue_default": "Gibraltar",
-      "detail_cap": 20,
-      "_auto": {
-        "adopted": "2026-12-11",
-        "via": "search:Gibraltar Gibraltar things to do this weekend",
-        "probe_events": 3,
-        "from": "https://www.skiddle.com/whats-on/Gibraltar/whats-on-in-gibraltar-this-weekend/"
-      }
     }
   }
 }

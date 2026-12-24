@@ -1,0 +1,90 @@
+{
+  "id": "ro-bucharest",
+  "name": "Bucharest, Romania",
+  "country": "RO",
+  "tz": "Europe/Bucharest",
+  "lat": 44.4323,
+  "lng": 26.1063,
+  "radius_km": 50,
+  "currency": "RON",
+  "auto": true,
+  "created": "2026-12-23",
+  "sources": {
+    "eventbrite": {
+      "slug": "romania--bucharest",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Bucharest Romania things to do this weekend",
+        "probe_events": 27,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "bucharest",
+      "countries": [
+        "romania"
+      ],
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Bucharest Romania concerts parties tickets",
+        "probe_events": 65,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "ro--Bucharest",
+      "countries": [
+        "romania"
+      ],
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "guess",
+        "probe_events": 10,
+        "from": ""
+      }
+    },
+    "html-cards#nationalgeographic": {
+      "urls": [
+        "https://www.nationalgeographic.com/events/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Bucharest, Romania",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Bucharest Romania events calendar",
+        "probe_events": 5,
+        "from": "https://www.nationalgeographic.com/travel/article/guide-to-bucharest-romania-underrated-capital"
+      }
+    },
+    "html-cards#euphorictickets": {
+      "urls": [
+        "https://euphorictickets.ro/cities/bucharest"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Bucharest, Romania",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Bucharest Romania concerts parties tickets",
+        "probe_events": 3,
+        "from": "https://euphorictickets.ro/cities/bucharest"
+      }
+    },
+    "html-cards#bucharestparty": {
+      "urls": [
+        "https://bucharestparty.com/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Bucharest, Romania",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Bucharest Romania concerts parties tickets",
+        "probe_events": 5,
+        "from": "https://bucharestparty.com/"
+      }
+    },
+    "community": {}
+  }
+}

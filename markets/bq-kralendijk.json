@@ -11,6 +11,20 @@
     "tribe": {
       "base": "https://www.bonaireisland.com"
     },
-    "community": {}
+    "community": {},
+    "html-cards#bonaire": {
+      "urls": [
+        "https://bonaire.com/events/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Kralendijk, Bonaire",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Kralendijk Bonaire, Saint Eustatius and Saba events calendar",
+        "probe_events": 19,
+        "from": "https://bonaire.com/en/sightseeing/kralendijk-waterfront/"
+      }
+    }
   }
 }

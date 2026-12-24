@@ -30,25 +30,60 @@
         "rep. dom"
       ],
       "_auto": {
-        "adopted": "2026-11-03",
-        "via": "guess",
-        "probe_events": 19,
+        "adopted": "2026-12-23",
+        "via": "search:Santo Domingo Dominican Republic events calendar",
+        "probe_events": 18,
         "from": ""
       }
     },
-    "meetup": {
-      "location": "do--Santo%20Domingo",
-      "countries": [
-        "dominican republic",
-        "república dominicana",
-        "republica dominicana",
-        "rep. dom"
+    "dated-list#dominicanrepublic365": {
+      "urls": [
+        "https://dominicanrepublic365.com/events"
       ],
+      "venue_default": "Santo Domingo",
       "_auto": {
-        "adopted": "2026-11-03",
-        "via": "guess",
-        "probe_events": 3,
-        "from": ""
+        "adopted": "2026-12-23",
+        "via": "search:Santo Domingo Dominican Republic events calendar",
+        "probe_events": 5,
+        "from": "https://dominicanrepublic365.com/events"
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/santo+domingo"
+      ],
+      "venue_default": "Santo Domingo",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Santo Domingo Dominican Republic events calendar",
+        "probe_events": 21,
+        "from": "https://stayhappening.com/santo+domingo"
+      }
+    },
+    "html-cards#smartticket": {
+      "urls": [
+        "https://smartticket.com.do/"
+      ],
+      "href_marker": "/evento/",
+      "venue_default": "Santo Domingo",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Dominican Republic events tickets",
+        "probe_events": 12,
+        "from": "https://smartticket.com.do/"
+      }
+    },
+    "dated-list#jambase": {
+      "urls": [
+        "https://www.jambase.com/concerts/do/~/concerts-in-santo-domingo"
+      ],
+      "venue_default": "Santo Domingo",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Santo Domingo Dominican Republic concerts parties tickets",
+        "probe_events": 8,
+        "from": "https://www.jambase.com/concerts/do/~/concerts-in-santo-domingo"
       }
     }
   }

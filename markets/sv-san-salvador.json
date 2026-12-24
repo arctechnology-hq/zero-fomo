@@ -95,20 +95,6 @@
         "probe_events": 3,
         "from": "https://www.jambase.com/concerts/sv"
       }
-    },
-    "html-cards#meticket": {
-      "urls": [
-        "https://me-ticket.com/catalog/el-salvador/san-salvador"
-      ],
-      "href_marker": "/event/",
-      "venue_default": "San Salvador, El Salvador",
-      "detail_cap": 20,
-      "_auto": {
-        "adopted": "2026-12-17",
-        "via": "search:San Salvador El Salvador concerts parties tickets",
-        "probe_events": 14,
-        "from": "https://me-ticket.com/catalog/el-salvador/san-salvador"
-      }
     }
   }
 }

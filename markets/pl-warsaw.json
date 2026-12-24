@@ -1,0 +1,122 @@
+{
+  "id": "pl-warsaw",
+  "name": "Warsaw, Poland",
+  "country": "PL",
+  "tz": "Europe/Warsaw",
+  "lat": 52.2298,
+  "lng": 21.0118,
+  "radius_km": 50,
+  "currency": "PLN",
+  "auto": true,
+  "created": "2026-12-23",
+  "sources": {
+    "ticketmaster": {},
+    "eventbrite": {
+      "slug": "poland--warszawa",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Warsaw Poland events calendar",
+        "probe_events": 28,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "warsaw",
+      "countries": [
+        "poland"
+      ],
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Warsaw Poland events calendar",
+        "probe_events": 62,
+        "from": ""
+      }
+    },
+    "meetup": {
+      "location": "pl--Warsaw",
+      "countries": [
+        "poland"
+      ],
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "guess",
+        "probe_events": 12,
+        "from": ""
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/warsaw"
+      ],
+      "venue_default": "Warsaw, Poland",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Warsaw Poland events calendar",
+        "probe_events": 90,
+        "from": "https://stayhappening.com/warsaw"
+      }
+    },
+    "rss#ekompas": {
+      "urls": [
+        "https://ekompas.pl/en/category/events/feed/",
+        "https://ekompas.pl/en/feed/"
+      ],
+      "venue_default": "Warsaw, Poland",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Warsaw Poland events calendar",
+        "probe_events": 22,
+        "from": "https://ekompas.pl/en/category/events/"
+      }
+    },
+    "jsonld#go2warsaw": {
+      "urls": [
+        "https://go2warsaw.pl/en/what-where-when/"
+      ],
+      "venue_default": "Warsaw, Poland",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Warsaw Poland events calendar",
+        "probe_events": 322,
+        "from": "https://go2warsaw.pl/en/what-where-when/"
+      }
+    },
+    "jsonld#inyourpocket": {
+      "urls": [
+        "https://www.inyourpocket.com/poland/warsaw/events"
+      ],
+      "venue_default": "Warsaw, Poland",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Warsaw Poland what's on this week",
+        "probe_events": 5,
+        "from": "https://www.inyourpocket.com/poland/warsaw/events"
+      }
+    },
+    "jsonld#theticketers": {
+      "urls": [
+        "https://theticketers.com/poland"
+      ],
+      "venue_default": "Warsaw, Poland",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Poland events tickets",
+        "probe_events": 12,
+        "from": "https://theticketers.com/poland"
+      }
+    },
+    "jsonld#mticket": {
+      "urls": [
+        "https://mticket.pl/en"
+      ],
+      "venue_default": "Warsaw, Poland",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Poland events tickets",
+        "probe_events": 31,
+        "from": "https://mticket.pl/en"
+      }
+    },
+    "community": {}
+  }
+}

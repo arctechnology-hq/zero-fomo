@@ -18,7 +18,8 @@
         "via": "search:Managua Nicaragua events calendar",
         "probe_events": 9,
         "from": ""
-      }
+      },
+      "_misses": 1
     },
     "jsonld#salsavida": {
       "urls": [
@@ -32,20 +33,6 @@
         "from": "https://www.salsavida.com/guides/nicaragua/managua/"
       }
     },
-    "html-cards#meticket": {
-      "urls": [
-        "https://me-ticket.com/catalog/nicaragua/managua/music"
-      ],
-      "href_marker": "/event/",
-      "venue_default": "Managua, Nicaragua",
-      "detail_cap": 20,
-      "_auto": {
-        "adopted": "2026-10-21",
-        "via": "search:Managua Nicaragua concerts parties tickets",
-        "probe_events": 3,
-        "from": "https://me-ticket.com/catalog/nicaragua/managua/music"
-      }
-    },
     "allevents.in": {
       "city": "managua",
       "countries": [
@@ -56,18 +43,45 @@
         "via": "search:Managua Nicaragua events calendar",
         "probe_events": 8,
         "from": ""
+      },
+      "_misses": 1
+    },
+    "html-cards#quehaynica": {
+      "urls": [
+        "https://quehaynica.com/en/events/managua/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Managua, Nicaragua",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Managua Nicaragua events calendar",
+        "probe_events": 10,
+        "from": "https://quehaynica.com/en/events/managua/"
       }
     },
-    "jsonld#happeningnext": {
+    "jsonld#festdiary": {
       "urls": [
-        "https://happeningnext.com/managua"
+        "https://festdiary.com/nicaragua/city/managua/"
       ],
       "venue_default": "Managua, Nicaragua",
       "_auto": {
-        "adopted": "2026-11-12",
+        "adopted": "2026-12-23",
         "via": "search:Managua Nicaragua events calendar",
-        "probe_events": 10,
-        "from": "https://happeningnext.com/managua"
+        "probe_events": 9,
+        "from": "https://festdiary.com/nicaragua/city/managua/"
+      }
+    },
+    "jsonld#jambase": {
+      "urls": [
+        "https://www.jambase.com/concerts/ni/~/concerts-in-managua"
+      ],
+      "venue_default": "Managua, Nicaragua",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Nicaragua events tickets",
+        "probe_events": 3,
+        "from": "https://www.jambase.com/concerts/ni/~/concerts-in-managua"
       }
     }
   }

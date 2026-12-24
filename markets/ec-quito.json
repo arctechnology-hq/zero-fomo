@@ -16,9 +16,9 @@
         "ecuador"
       ],
       "_auto": {
-        "adopted": "2026-10-21",
-        "via": "guess",
-        "probe_events": 40,
+        "adopted": "2026-12-23",
+        "via": "search:Quito Ecuador events calendar",
+        "probe_events": 16,
         "from": ""
       }
     },
@@ -32,8 +32,80 @@
         "via": "guess",
         "probe_events": 7,
         "from": ""
+      },
+      "_misses": 1
+    },
+    "community": {},
+    "eventbrite": {
+      "slug": "ecuador--quito",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Quito Ecuador events calendar",
+        "probe_events": 13,
+        "from": ""
       }
     },
-    "community": {}
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/quito"
+      ],
+      "venue_default": "Quito, Ecuador",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Quito Ecuador events calendar",
+        "probe_events": 21,
+        "from": "https://stayhappening.com/quito"
+      }
+    },
+    "jsonld#festdiary": {
+      "urls": [
+        "https://festdiary.com/ecuador/city/quito/"
+      ],
+      "venue_default": "Quito, Ecuador",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Quito Ecuador events calendar",
+        "probe_events": 36,
+        "from": "https://festdiary.com/ecuador/city/quito/"
+      }
+    },
+    "html-cards#ecuadorinforma": {
+      "urls": [
+        "https://ecuadorinforma.info/whats-on/?lang=en"
+      ],
+      "href_marker": "/whats-on/",
+      "venue_default": "Quito, Ecuador",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Quito Ecuador what's on this week",
+        "probe_events": 9,
+        "from": "https://ecuadorinforma.info/whats-on/?lang=en"
+      }
+    },
+    "jsonld#belong": {
+      "urls": [
+        "https://belong.events/city/quito"
+      ],
+      "venue_default": "Quito, Ecuador",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Quito Ecuador what's on this week",
+        "probe_events": 25,
+        "from": "https://belong.events/city/quito"
+      }
+    },
+    "jsonld#explore": {
+      "urls": [
+        "https://explore.freeguides.com/ecuador/quito"
+      ],
+      "venue_default": "Quito, Ecuador",
+      "_auto": {
+        "adopted": "2026-12-23",
+        "via": "search:Quito Ecuador what's on this week",
+        "probe_events": 3,
+        "from": "https://explore.freeguides.com/ecuador/quito"
+      }
+    }
   }
 }

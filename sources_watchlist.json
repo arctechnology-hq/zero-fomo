@@ -277,10 +277,10 @@
       "kind": "status",
       "url": "https://meetup",
       "alert_when_alive": false,
-      "adopt": "md-chisinau: meetup {\"location\": \"md--Chisinau\", \"countries\": [\"moldova\"]}",
+      "adopt": "ec-quito: meetup {\"location\": \"ec--Quito\", \"countries\": [\"ecuador\"]}",
       "_auto": {
-        "seen": "2026-12-17",
-        "probe_events": 1
+        "seen": "2026-12-23",
+        "probe_events": 2
       }
     },
     {
@@ -698,6 +698,171 @@
       "adopt": "hu-budapest: luma {\"slug\": \"budapest\", \"countries\": [\"hungary\"]}",
       "_auto": {
         "seen": "2026-12-17",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "ba-sarajevo html-cards#meticket (retired)",
+      "kind": "status",
+      "url": "https://me-ticket.com/catalog/bosnia-and-herzegovina",
+      "alert_when_alive": true,
+      "adopt": "ba-sarajevo: html-cards#meticket {\"urls\": [\"https://me-ticket.com/catalog/bosnia-and-herzegovina\"], \"href_marker\": \"/event/\", \"venue_default\": \"Sarajevo, Bosnia and Herzegovina\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-12-23",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "gi-gibraltar html-cards#skiddle (retired)",
+      "kind": "status",
+      "url": "https://www.skiddle.com/whats-on/Gibraltar/whats-on-in-gibraltar-this-weekend/",
+      "alert_when_alive": true,
+      "adopt": "gi-gibraltar: html-cards#skiddle {\"urls\": [\"https://www.skiddle.com/whats-on/Gibraltar/whats-on-in-gibraltar-this-weekend/\"], \"href_marker\": \"/whats-on/\", \"venue_default\": \"Gibraltar\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-12-23",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "gt-guatemala-city html-cards#livinginguatemala (retired)",
+      "kind": "status",
+      "url": "https://livinginguatemala.com/events/things-to-do-this-weekend-guatemala/",
+      "alert_when_alive": true,
+      "adopt": "gt-guatemala-city: html-cards#livinginguatemala {\"urls\": [\"https://livinginguatemala.com/events/things-to-do-this-weekend-guatemala/\"], \"href_marker\": \"/events/\", \"venue_default\": \"Guatemala City, Guatemala\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-12-23",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "li-vaduz jsonld#rockhopping (retired)",
+      "kind": "status",
+      "url": "https://rockhopping.com/liechtenstein/this-weekend",
+      "alert_when_alive": true,
+      "adopt": "li-vaduz: jsonld#rockhopping {\"urls\": [\"https://rockhopping.com/liechtenstein/this-weekend\"], \"venue_default\": \"Vaduz, Liechtenstein\"}",
+      "_auto": {
+        "retired": "2026-12-23",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "li-vaduz html-cards#meticket (retired)",
+      "kind": "status",
+      "url": "https://me-ticket.com/catalog/liechtenstein/vaduz",
+      "alert_when_alive": true,
+      "adopt": "li-vaduz: html-cards#meticket {\"urls\": [\"https://me-ticket.com/catalog/liechtenstein/vaduz\"], \"href_marker\": \"/event/\", \"venue_default\": \"Vaduz, Liechtenstein\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-12-23",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "mk-skopje html-cards#meticket (retired)",
+      "kind": "status",
+      "url": "https://me-ticket.com/catalog/north-macedonia",
+      "alert_when_alive": true,
+      "adopt": "mk-skopje: html-cards#meticket {\"urls\": [\"https://me-ticket.com/catalog/north-macedonia\"], \"href_marker\": \"/event/\", \"venue_default\": \"Skopje, North Macedonia\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-12-23",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "ni-managua html-cards#meticket (retired)",
+      "kind": "status",
+      "url": "https://me-ticket.com/catalog/nicaragua/managua/music",
+      "alert_when_alive": true,
+      "adopt": "ni-managua: html-cards#meticket {\"urls\": [\"https://me-ticket.com/catalog/nicaragua/managua/music\"], \"href_marker\": \"/event/\", \"venue_default\": \"Managua, Nicaragua\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-12-23",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "ni-managua jsonld#happeningnext (retired)",
+      "kind": "status",
+      "url": "https://happeningnext.com/managua",
+      "alert_when_alive": true,
+      "adopt": "ni-managua: jsonld#happeningnext {\"urls\": [\"https://happeningnext.com/managua\"], \"venue_default\": \"Managua, Nicaragua\"}",
+      "_auto": {
+        "retired": "2026-12-23",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "pm-saint-pierre html-cards#skiddle (retired)",
+      "kind": "status",
+      "url": "https://www.skiddle.com/whats-on/Saint-Pierre-And-Miquelon/",
+      "alert_when_alive": true,
+      "adopt": "pm-saint-pierre: html-cards#skiddle {\"urls\": [\"https://www.skiddle.com/whats-on/Saint-Pierre-And-Miquelon/\"], \"href_marker\": \"/whats-on/\", \"venue_default\": \"Saint-Pierre, Saint Pierre and Miquelon\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-12-23",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "sv-san-salvador html-cards#meticket (retired)",
+      "kind": "status",
+      "url": "https://me-ticket.com/catalog/el-salvador/san-salvador",
+      "alert_when_alive": true,
+      "adopt": "sv-san-salvador: html-cards#meticket {\"urls\": [\"https://me-ticket.com/catalog/el-salvador/san-salvador\"], \"href_marker\": \"/event/\", \"venue_default\": \"San Salvador, El Salvador\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-12-23",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "jm-montego-bay html-cards#womenscentreja (1 upcoming)",
+      "kind": "status",
+      "url": "https://womenscentreja.com/charity-ball-fundraising-dinner/",
+      "alert_when_alive": false,
+      "adopt": "jm-montego-bay: html-cards#womenscentreja {\"urls\": [\"https://womenscentreja.com/events/\"], \"href_marker\": \"/events/\", \"venue_default\": \"Montego Bay\", \"detail_cap\": 20}",
+      "_auto": {
+        "seen": "2026-12-23",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "ni-managua jsonld#eventsrealm (1 upcoming)",
+      "kind": "status",
+      "url": "https://www.eventsrealm.com/nicaragua/events/this-week",
+      "alert_when_alive": false,
+      "adopt": "ni-managua: jsonld#eventsrealm {\"urls\": [\"https://www.eventsrealm.com/nicaragua/events/this-week\"], \"venue_default\": \"Managua, Nicaragua\"}",
+      "_auto": {
+        "seen": "2026-12-23",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "ru-moscow rss#jambase (2 upcoming)",
+      "kind": "status",
+      "url": "https://www.jambase.com/concerts/ru/~/concerts-in-moscow",
+      "alert_when_alive": false,
+      "adopt": "ru-moscow: rss#jambase {\"urls\": [\"https://www.jambase.com/feed\"], \"venue_default\": \"Moscow, Russia\"}",
+      "_auto": {
+        "seen": "2026-12-23",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "sk-bratislava dated-list#travel2bratislava (1 upcoming)",
+      "kind": "status",
+      "url": "https://travel2bratislava.com/events/",
+      "alert_when_alive": false,
+      "adopt": "sk-bratislava: dated-list#travel2bratislava {\"urls\": [\"https://travel2bratislava.com/events/\"], \"venue_default\": \"Bratislava, Slovakia\"}",
+      "_auto": {
+        "seen": "2026-12-23",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "sk-bratislava jsonld#theticketers (2 upcoming)",
+      "kind": "status",
+      "url": "https://theticketers.com/slovakia",
+      "alert_when_alive": false,
+      "adopt": "sk-bratislava: jsonld#theticketers {\"urls\": [\"https://theticketers.com/slovakia\"], \"venue_default\": \"Bratislava, Slovakia\"}",
+      "_auto": {
+        "seen": "2026-12-23",
         "probe_events": 2
       }
     }

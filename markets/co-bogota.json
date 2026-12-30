@@ -16,21 +16,9 @@
         "colombia"
       ],
       "_auto": {
-        "adopted": "2026-10-21",
+        "adopted": "2026-12-29",
         "via": "guess",
         "probe_events": 15,
-        "from": ""
-      }
-    },
-    "luma": {
-      "slug": "bogota",
-      "countries": [
-        "colombia"
-      ],
-      "_auto": {
-        "adopted": "2026-10-21",
-        "via": "guess",
-        "probe_events": 7,
         "from": ""
       }
     },
@@ -40,12 +28,47 @@
         "colombia"
       ],
       "_auto": {
-        "adopted": "2026-10-21",
+        "adopted": "2026-12-29",
         "via": "guess",
         "probe_events": 11,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "eventbrite": {
+      "slug": "colombia",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Colombia events tickets",
+        "probe_events": 29,
+        "from": ""
+      }
+    },
+    "html-cards#colombiamove": {
+      "urls": [
+        "https://colombiamove.com/en/events/bogota"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Bogotá, Colombia",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Bogotá Colombia what's on this week",
+        "probe_events": 9,
+        "from": "https://colombiamove.com/en/events/bogota"
+      }
+    },
+    "jsonld#theticketers": {
+      "urls": [
+        "https://theticketers.com/colombia"
+      ],
+      "venue_default": "Bogotá, Colombia",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Colombia events tickets",
+        "probe_events": 4,
+        "from": "https://theticketers.com/colombia"
+      }
+    }
   }
 }

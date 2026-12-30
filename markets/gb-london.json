@@ -29,23 +29,6 @@
         "from": ""
       }
     },
-    "luma": {
-      "slug": "london",
-      "countries": [
-        "united kingdom",
-        "england",
-        "scotland",
-        "wales",
-        "northern ireland",
-        " uk"
-      ],
-      "_auto": {
-        "adopted": "2026-11-12",
-        "via": "guess",
-        "probe_events": 20,
-        "from": ""
-      }
-    },
     "meetup": {
       "location": "gb--London",
       "countries": [

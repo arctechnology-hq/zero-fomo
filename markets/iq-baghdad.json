@@ -1,0 +1,36 @@
+{
+  "id": "iq-baghdad",
+  "name": "Baghdad, Iraq",
+  "country": "IQ",
+  "tz": "Asia/Baghdad",
+  "lat": 33.3406,
+  "lng": 44.4009,
+  "radius_km": 50,
+  "currency": "IQD",
+  "auto": true,
+  "created": "2026-12-29",
+  "sources": {
+    "eventbrite": {
+      "slug": "iraq",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Baghdad Iraq what's on this week",
+        "probe_events": 5,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "baghdad",
+      "countries": [
+        "iraq"
+      ],
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Baghdad Iraq what's on this week",
+        "probe_events": 15,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

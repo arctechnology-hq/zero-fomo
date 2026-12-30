@@ -1,0 +1,27 @@
+{
+  "id": "ir-tehran",
+  "name": "Tehran, Iran",
+  "country": "IR",
+  "tz": "Asia/Tehran",
+  "lat": 35.6944,
+  "lng": 51.4215,
+  "radius_km": 50,
+  "currency": "IRR",
+  "auto": true,
+  "created": "2026-12-29",
+  "sources": {
+    "allevents.in": {
+      "city": "tehran",
+      "countries": [
+        "iran"
+      ],
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Tehran Iran things to do this weekend",
+        "probe_events": 5,
+        "from": ""
+      }
+    },
+    "community": {}
+  }
+}

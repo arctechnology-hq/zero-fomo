@@ -1,0 +1,76 @@
+{
+  "id": "ua-kyiv",
+  "name": "Kyiv, Ukraine",
+  "country": "UA",
+  "tz": "Europe/Kyiv",
+  "lat": 50.4547,
+  "lng": 30.5238,
+  "radius_km": 50,
+  "currency": "UAH",
+  "auto": true,
+  "created": "2026-12-29",
+  "sources": {
+    "eventbrite": {
+      "slug": "ukraine",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Ukraine events tickets",
+        "probe_events": 3,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "kiev-ua",
+      "countries": [
+        "ukraine"
+      ],
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Kyiv Ukraine what's on this week",
+        "probe_events": 35,
+        "from": ""
+      }
+    },
+    "dated-list#kyivindependent": {
+      "urls": [
+        "https://kyivindependent.com/"
+      ],
+      "venue_default": "Kyiv, Ukraine",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Kyiv Ukraine events calendar",
+        "probe_events": 7,
+        "from": "https://kyivindependent.com/"
+      }
+    },
+    "html-cards#kyivregiontours": {
+      "urls": [
+        "https://kyivregiontours.gov.ua/en/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Kyiv, Ukraine",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Kyiv Ukraine what's on this week",
+        "probe_events": 11,
+        "from": "https://kyivregiontours.gov.ua/en/events"
+      }
+    },
+    "html-cards#ticketsfest": {
+      "urls": [
+        "https://ticketsfest.com.ua/en/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Kyiv, Ukraine",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Ukraine events tickets",
+        "probe_events": 48,
+        "from": "https://ticketsfest.com.ua/en/"
+      }
+    },
+    "community": {}
+  }
+}

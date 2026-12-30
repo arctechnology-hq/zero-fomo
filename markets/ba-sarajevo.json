@@ -24,21 +24,6 @@
         "from": ""
       }
     },
-    "meetup": {
-      "location": "ba--Sarajevo",
-      "countries": [
-        "bosnia and herzegovina",
-        "bosnia",
-        "herzegovina"
-      ],
-      "_auto": {
-        "adopted": "2026-11-19",
-        "via": "guess",
-        "probe_events": 3,
-        "from": ""
-      },
-      "_misses": 1
-    },
     "community": {},
     "eventbrite": {
       "slug": "bosnia-and-herzegovina--sarajevo",

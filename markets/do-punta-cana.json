@@ -32,10 +32,73 @@
         "rep. dom"
       ],
       "_auto": {
-        "adopted": "2026-11-30",
-        "via": "guess",
-        "probe_events": 14,
+        "adopted": "2026-12-29",
+        "via": "search:Punta Cana Dominican Republic events calendar",
+        "probe_events": 15,
         "from": ""
+      }
+    },
+    "rss#puntacanatoday": {
+      "urls": [
+        "https://puntacanatoday.com/en/culture/things-to-do/events/feed/",
+        "https://puntacanatoday.com/en/feed/"
+      ],
+      "venue_default": "Punta Cana",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Punta Cana Dominican Republic events calendar",
+        "probe_events": 6,
+        "from": "https://puntacanatoday.com/en/culture/things-to-do/events/"
+      }
+    },
+    "dated-list#dominicanrepublic365": {
+      "urls": [
+        "https://dominicanrepublic365.com/events"
+      ],
+      "venue_default": "Punta Cana",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Punta Cana Dominican Republic events calendar",
+        "probe_events": 5,
+        "from": "https://dominicanrepublic365.com/events"
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/punta+cana"
+      ],
+      "venue_default": "Punta Cana",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Punta Cana Dominican Republic events calendar",
+        "probe_events": 34,
+        "from": "https://stayhappening.com/punta+cana"
+      }
+    },
+    "html-cards#smartticket": {
+      "urls": [
+        "https://smartticket.com.do/"
+      ],
+      "href_marker": "/evento/",
+      "venue_default": "Punta Cana",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Dominican Republic events tickets",
+        "probe_events": 8,
+        "from": "https://smartticket.com.do/"
+      }
+    },
+    "jsonld#cocobongo": {
+      "urls": [
+        "https://www.cocobongo.com/en/show/punta-cana/"
+      ],
+      "venue_default": "Punta Cana",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Punta Cana Dominican Republic concerts parties tickets",
+        "probe_events": 9,
+        "from": "https://www.cocobongo.com/en/show/punta-cana/"
       }
     }
   }

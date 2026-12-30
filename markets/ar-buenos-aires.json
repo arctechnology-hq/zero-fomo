@@ -22,18 +22,6 @@
         "from": ""
       }
     },
-    "luma": {
-      "slug": "buenos-aires",
-      "countries": [
-        "argentina"
-      ],
-      "_auto": {
-        "adopted": "2026-10-21",
-        "via": "guess",
-        "probe_events": 11,
-        "from": ""
-      }
-    },
     "meetup": {
       "location": "ar--Buenos%20Aires",
       "countries": [

@@ -1,0 +1,48 @@
+{
+  "id": "bh-manama",
+  "name": "Manama, Bahrain",
+  "country": "BH",
+  "tz": "Asia/Bahrain",
+  "lat": 26.2279,
+  "lng": 50.5857,
+  "radius_km": 25,
+  "currency": "BHD",
+  "auto": true,
+  "created": "2026-12-29",
+  "sources": {
+    "eventbrite": {
+      "slug": "bahrain--manama",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Manama Bahrain things to do this weekend",
+        "probe_events": 8,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "manama",
+      "countries": [
+        "bahrain"
+      ],
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Manama Bahrain concerts parties tickets",
+        "probe_events": 4,
+        "from": ""
+      }
+    },
+    "dated-list#iticket": {
+      "urls": [
+        "https://www.iticket.info/?locale=en"
+      ],
+      "venue_default": "Manama, Bahrain",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Bahrain events tickets",
+        "probe_events": 11,
+        "from": "https://www.iticket.info/?locale=en"
+      }
+    },
+    "community": {}
+  }
+}

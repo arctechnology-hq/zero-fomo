@@ -1,0 +1,91 @@
+{
+  "id": "om-muscat",
+  "name": "Muscat, Oman",
+  "country": "OM",
+  "tz": "Asia/Muscat",
+  "lat": 23.5841,
+  "lng": 58.4078,
+  "radius_km": 40,
+  "currency": "OMR",
+  "auto": true,
+  "created": "2026-12-29",
+  "sources": {
+    "allevents.in": {
+      "city": "muscat",
+      "countries": [
+        "oman"
+      ],
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Muscat Oman events calendar",
+        "probe_events": 22,
+        "from": ""
+      }
+    },
+    "html-cards#omanevents": {
+      "urls": [
+        "https://www.oman-events.com/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Muscat, Oman",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Muscat Oman events calendar",
+        "probe_events": 10,
+        "from": "https://www.oman-events.com/"
+      }
+    },
+    "ics#ocec": {
+      "urls": [
+        "https://ocec.om/events/?ical=1"
+      ],
+      "venue_default": "Muscat, Oman",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Muscat Oman events calendar",
+        "probe_events": 7,
+        "from": "https://ocec.om/events-exhibitions/"
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/muscat"
+      ],
+      "venue_default": "Muscat, Oman",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Muscat Oman events calendar",
+        "probe_events": 27,
+        "from": "https://stayhappening.com/muscat"
+      }
+    },
+    "jsonld#almithaq": {
+      "urls": [
+        "https://almithaq.co/travel/oman/whats-on"
+      ],
+      "venue_default": "Muscat, Oman",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Muscat Oman what's on this week",
+        "probe_events": 45,
+        "from": "https://almithaq.co/travel/oman/whats-on"
+      }
+    },
+    "html-cards#voyamate": {
+      "urls": [
+        "https://voyamate.app/en"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Muscat, Oman",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Muscat Oman what's on this week",
+        "probe_events": 3,
+        "from": "https://voyamate.app/en"
+      }
+    },
+    "community": {}
+  }
+}

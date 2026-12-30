@@ -23,18 +23,6 @@
         "from": ""
       }
     },
-    "luma": {
-      "slug": "vienna",
-      "countries": [
-        "austria"
-      ],
-      "_auto": {
-        "adopted": "2026-10-27",
-        "via": "guess",
-        "probe_events": 12,
-        "from": ""
-      }
-    },
     "meetup": {
       "location": "at--Vienna",
       "countries": [

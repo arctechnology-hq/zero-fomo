@@ -1,0 +1,135 @@
+{
+  "id": "lb-beirut",
+  "name": "Beirut, Lebanon",
+  "country": "LB",
+  "tz": "Asia/Beirut",
+  "lat": 33.8933,
+  "lng": 35.5016,
+  "radius_km": 50,
+  "currency": "LBP",
+  "auto": true,
+  "created": "2026-12-29",
+  "sources": {
+    "allevents.in": {
+      "city": "beirut",
+      "countries": [
+        "lebanon"
+      ],
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Beirut Lebanon events calendar",
+        "probe_events": 28,
+        "from": ""
+      }
+    },
+    "html-cards#beiruting": {
+      "urls": [
+        "https://www.beiruting.com/Events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Beirut, Lebanon",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Beirut Lebanon events calendar",
+        "probe_events": 3,
+        "from": "https://www.beiruting.com/Events"
+      }
+    },
+    "html-cards#lebanonvisitor": {
+      "urls": [
+        "https://lebanonvisitor.com/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Beirut, Lebanon",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Beirut Lebanon events calendar",
+        "probe_events": 22,
+        "from": "https://lebanonvisitor.com/events"
+      }
+    },
+    "ics#wherepicks": {
+      "urls": [
+        "https://wherepicks.com/feed/beirut.ics"
+      ],
+      "venue_default": "Beirut, Lebanon",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Beirut Lebanon what's on this week",
+        "probe_events": 200,
+        "from": "https://wherepicks.com/en/lebanon/beirut/week"
+      }
+    },
+    "rss#blendapp": {
+      "urls": [
+        "https://blendapp.ai/feed.xml"
+      ],
+      "venue_default": "Beirut, Lebanon",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Beirut Lebanon what's on this week",
+        "probe_events": 8,
+        "from": "https://blendapp.ai/location/beirut"
+      }
+    },
+    "html-cards#app": {
+      "urls": [
+        "https://app.blendapp.ai/location/beirut"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Beirut, Lebanon",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Beirut Lebanon what's on this week",
+        "probe_events": 3,
+        "from": "https://app.blendapp.ai/location/beirut"
+      }
+    },
+    "html-cards#tickit": {
+      "urls": [
+        "https://tickit.co/events-in/lebanon"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Beirut, Lebanon",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Lebanon events tickets",
+        "probe_events": 66,
+        "from": "https://tickit.co/events-in/lebanon"
+      }
+    },
+    "html-cards#stage": {
+      "urls": [
+        "https://stage.tickit.co/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Beirut, Lebanon",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Lebanon events tickets",
+        "probe_events": 21,
+        "from": "https://stage.tickit.co/"
+      }
+    },
+    "html-cards#ticketingboxoffice": {
+      "urls": [
+        "https://www.ticketingboxoffice.com/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Beirut, Lebanon",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Lebanon events tickets",
+        "probe_events": 18,
+        "from": "https://www.ticketingboxoffice.com/"
+      }
+    },
+    "community": {}
+  }
+}

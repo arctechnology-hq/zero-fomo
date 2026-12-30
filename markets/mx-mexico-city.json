@@ -24,19 +24,6 @@
         "from": ""
       }
     },
-    "luma": {
-      "slug": "mexico-city",
-      "countries": [
-        "mexico",
-        "méxico"
-      ],
-      "_auto": {
-        "adopted": "2026-10-13",
-        "via": "guess",
-        "probe_events": 20,
-        "from": ""
-      }
-    },
     "meetup": {
       "location": "mx--Mexico%20City",
       "countries": [

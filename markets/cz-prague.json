@@ -33,19 +33,6 @@
         "from": ""
       }
     },
-    "luma": {
-      "slug": "prague",
-      "countries": [
-        "czechia",
-        "czech"
-      ],
-      "_auto": {
-        "adopted": "2026-12-17",
-        "via": "guess",
-        "probe_events": 5,
-        "from": ""
-      }
-    },
     "meetup": {
       "location": "cz--Prague",
       "countries": [

@@ -1,0 +1,88 @@
+{
+  "id": "jo-amman",
+  "name": "Amman, Jordan",
+  "country": "JO",
+  "tz": "Asia/Amman",
+  "lat": 31.9552,
+  "lng": 35.945,
+  "radius_km": 50,
+  "currency": "JOD",
+  "auto": true,
+  "created": "2026-12-29",
+  "sources": {
+    "eventbrite": {
+      "slug": "jordan--amman",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Amman Jordan events calendar",
+        "probe_events": 5,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "amman",
+      "countries": [
+        "jordan"
+      ],
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Amman Jordan events calendar",
+        "probe_events": 16,
+        "from": ""
+      }
+    },
+    "jsonld#festdiary": {
+      "urls": [
+        "https://festdiary.com/jordan/city/amman/"
+      ],
+      "venue_default": "Amman, Jordan",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Amman Jordan events calendar",
+        "probe_events": 27,
+        "from": "https://festdiary.com/jordan/city/amman/"
+      }
+    },
+    "jsonld#planjordan": {
+      "urls": [
+        "https://planjordan.com/en/events/"
+      ],
+      "venue_default": "Amman, Jordan",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Amman Jordan events calendar",
+        "probe_events": 4,
+        "from": "https://planjordan.com/en/events/"
+      }
+    },
+    "html-cards#tripletjo": {
+      "urls": [
+        "https://tripletjo.com/en/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Amman, Jordan",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Amman Jordan what's on this week",
+        "probe_events": 41,
+        "from": "https://tripletjo.com/en/events"
+      }
+    },
+    "html-cards#wanderistan": {
+      "urls": [
+        "https://wanderistan.com/events/"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Amman, Jordan",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Amman Jordan what's on this week",
+        "probe_events": 32,
+        "from": "https://wanderistan.com/en/jo"
+      }
+    },
+    "community": {}
+  }
+}

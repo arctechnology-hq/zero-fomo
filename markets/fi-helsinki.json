@@ -23,18 +23,6 @@
         "from": ""
       }
     },
-    "luma": {
-      "slug": "helsinki",
-      "countries": [
-        "finland"
-      ],
-      "_auto": {
-        "adopted": "2026-11-03",
-        "via": "guess",
-        "probe_events": 20,
-        "from": ""
-      }
-    },
     "meetup": {
       "location": "fi--Helsinki",
       "countries": [

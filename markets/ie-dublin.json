@@ -23,18 +23,6 @@
         "from": ""
       }
     },
-    "luma": {
-      "slug": "dublin",
-      "countries": [
-        "ireland"
-      ],
-      "_auto": {
-        "adopted": "2026-11-12",
-        "via": "guess",
-        "probe_events": 12,
-        "from": ""
-      }
-    },
     "meetup": {
       "location": "ie--Dublin",
       "countries": [

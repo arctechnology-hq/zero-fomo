@@ -16,12 +16,69 @@
         "panama"
       ],
       "_auto": {
-        "adopted": "2026-11-03",
-        "via": "guess",
-        "probe_events": 21,
+        "adopted": "2026-12-29",
+        "via": "search:Panama City Panama events calendar",
+        "probe_events": 26,
         "from": ""
       }
     },
-    "community": {}
+    "community": {},
+    "eventbrite": {
+      "slug": "fl--panama-city",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Panama City Panama what's on this week",
+        "probe_events": 18,
+        "from": ""
+      }
+    },
+    "jsonld#visitpanamacitybeach": {
+      "urls": [
+        "https://www.visitpanamacitybeach.com/events/"
+      ],
+      "venue_default": "Panama City, Panama",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Panama City Panama events calendar",
+        "probe_events": 3,
+        "from": "https://www.visitpanamacitybeach.com/events/"
+      }
+    },
+    "jsonld#stayhappening": {
+      "urls": [
+        "https://stayhappening.com/panama+city"
+      ],
+      "venue_default": "Panama City, Panama",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Panama City Panama events calendar",
+        "probe_events": 40,
+        "from": "https://stayhappening.com/panama+city"
+      }
+    },
+    "ics#destinationpanamacity": {
+      "urls": [
+        "https://destinationpanamacity.com/event-calendar/?ical=1"
+      ],
+      "venue_default": "Panama City, Panama",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Panama City Panama events calendar",
+        "probe_events": 3,
+        "from": "https://destinationpanamacity.com/events/"
+      }
+    },
+    "dated-list#panamapropertyexperts": {
+      "urls": [
+        "https://panamapropertyexperts.com/panama-events/"
+      ],
+      "venue_default": "Panama City, Panama",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Panama City Panama what's on this week",
+        "probe_events": 51,
+        "from": "https://panamapropertyexperts.com/panama-events/"
+      }
+    }
   }
 }

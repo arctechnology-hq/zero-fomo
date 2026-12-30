@@ -277,10 +277,10 @@
       "kind": "status",
       "url": "https://meetup",
       "alert_when_alive": false,
-      "adopt": "ec-quito: meetup {\"location\": \"ec--Quito\", \"countries\": [\"ecuador\"]}",
+      "adopt": "ps-east-jerusalem: meetup {\"location\": \"ps--East%20Jerusalem\", \"countries\": [\"palestinian territory\"]}",
       "_auto": {
-        "seen": "2026-12-23",
-        "probe_events": 2
+        "seen": "2026-12-29",
+        "probe_events": 1
       }
     },
     {
@@ -431,9 +431,9 @@
       "kind": "status",
       "url": "https://eventbrite",
       "alert_when_alive": false,
-      "adopt": "xk-pristina: eventbrite {\"slug\": \"kosovo--pristina\"}",
+      "adopt": "om-muscat: eventbrite {\"slug\": \"oman--muscat\"}",
       "_auto": {
-        "seen": "2026-12-11",
+        "seen": "2026-12-29",
         "probe_events": 2
       }
     },
@@ -444,8 +444,8 @@
       "alert_when_alive": false,
       "adopt": "ve-caracas: jsonld#stayhappening {\"urls\": [\"https://stayhappening.com/caracas\"], \"venue_default\": \"Caracas, Venezuela\"}",
       "_auto": {
-        "seen": "2026-12-05",
-        "probe_events": 2
+        "seen": "2026-12-29",
+        "probe_events": 1
       }
     },
     {
@@ -488,7 +488,7 @@
       "alert_when_alive": false,
       "adopt": "ht-port-au-prince: html-cards#passpam {\"urls\": [\"https://passpam.com/\"], \"href_marker\": \"/events/\", \"venue_default\": \"Port-au-Prince\", \"detail_cap\": 20}",
       "_auto": {
-        "seen": "2026-12-05",
+        "seen": "2026-12-29",
         "probe_events": 2
       }
     },
@@ -793,11 +793,11 @@
       "name": "pm-saint-pierre html-cards#skiddle (retired)",
       "kind": "status",
       "url": "https://www.skiddle.com/whats-on/Saint-Pierre-And-Miquelon/",
-      "alert_when_alive": true,
+      "alert_when_alive": false,
       "adopt": "pm-saint-pierre: html-cards#skiddle {\"urls\": [\"https://www.skiddle.com/whats-on/Saint-Pierre-And-Miquelon/\"], \"href_marker\": \"/whats-on/\", \"venue_default\": \"Saint-Pierre, Saint Pierre and Miquelon\", \"detail_cap\": 20}",
       "_auto": {
-        "retired": "2026-12-23",
-        "reason": "dead/failed"
+        "seen": "2026-12-29",
+        "probe_events": 2
       }
     },
     {
@@ -864,6 +864,149 @@
       "_auto": {
         "seen": "2026-12-23",
         "probe_events": 2
+      }
+    },
+    {
+      "name": "ar-buenos-aires luma (retired)",
+      "kind": "status",
+      "url": "luma",
+      "alert_when_alive": true,
+      "adopt": "se-stockholm: luma {\"slug\": \"stockholm\", \"countries\": [\"sweden\"]}",
+      "_auto": {
+        "retired": "2026-12-29",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "bs-freeport html-cards#tribune242 (retired)",
+      "kind": "status",
+      "url": "https://www.tribune242.com/events/",
+      "alert_when_alive": true,
+      "adopt": "bs-freeport: html-cards#tribune242 {\"urls\": [\"https://www.tribune242.com/events/\"], \"href_marker\": \"/events/\", \"venue_default\": \"Freeport, Grand Bahama\", \"detail_cap\": 20}",
+      "_auto": {
+        "retired": "2026-12-29",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "py-asuncion jsonld#asunciontimes (retired)",
+      "kind": "status",
+      "url": "https://asunciontimes.com/event-directory/",
+      "alert_when_alive": true,
+      "adopt": "py-asuncion: jsonld#asunciontimes {\"urls\": [\"https://asunciontimes.com/event-directory/\"], \"venue_default\": \"Asunci\\u00f3n, Paraguay\"}",
+      "_auto": {
+        "retired": "2026-12-29",
+        "reason": "dead/failed"
+      }
+    },
+    {
+      "name": "bo-sucre dated-list#ventik (2 upcoming)",
+      "kind": "status",
+      "url": "https://ventik.com/en",
+      "alert_when_alive": false,
+      "adopt": "bo-sucre: dated-list#ventik {\"urls\": [\"https://ventik.com/en\"], \"venue_default\": \"Sucre, Bolivia\"}",
+      "_auto": {
+        "seen": "2026-12-29",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "bb-bridgetown html-cards#shop (2 upcoming)",
+      "kind": "status",
+      "url": "https://shop.itsbarbados.com/events-upcoming/",
+      "alert_when_alive": false,
+      "adopt": "bb-bridgetown: html-cards#shop {\"urls\": [\"https://shop.itsbarbados.com/events-upcoming/\"], \"href_marker\": \"/events/\", \"venue_default\": \"Bridgetown\", \"detail_cap\": 20}",
+      "_auto": {
+        "seen": "2026-12-29",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "co-bogota rss#visitbogota (2 upcoming)",
+      "kind": "status",
+      "url": "https://visitbogota.co/en/what-to-do-in-bogota/events",
+      "alert_when_alive": false,
+      "adopt": "co-bogota: rss#visitbogota {\"urls\": [\"https://visitbogota.co/en/taxonomy/term/250/feed\"], \"venue_default\": \"Bogot\\u00e1, Colombia\"}",
+      "_auto": {
+        "seen": "2026-12-29",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "pa-panama-city jsonld#jambase (2 upcoming)",
+      "kind": "status",
+      "url": "https://www.jambase.com/concerts/pa/~/concerts-in-panama-city",
+      "alert_when_alive": false,
+      "adopt": "pa-panama-city: jsonld#jambase {\"urls\": [\"https://www.jambase.com/concerts/pa/~/concerts-in-panama-city\"], \"venue_default\": \"Panama City, Panama\"}",
+      "_auto": {
+        "seen": "2026-12-29",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "ua-kyiv rss#kyivpost (1 upcoming)",
+      "kind": "status",
+      "url": "https://www.kyivpost.com/",
+      "alert_when_alive": false,
+      "adopt": "ua-kyiv: rss#kyivpost {\"urls\": [\"https://www.kyivpost.com/feed\"], \"venue_default\": \"Kyiv, Ukraine\"}",
+      "_auto": {
+        "seen": "2026-12-29",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "bh-manama jsonld#theticketers (2 upcoming)",
+      "kind": "status",
+      "url": "https://theticketers.com/bahrain/events",
+      "alert_when_alive": false,
+      "adopt": "bh-manama: jsonld#theticketers {\"urls\": [\"https://theticketers.com/bahrain/events\"], \"venue_default\": \"Manama, Bahrain\"}",
+      "_auto": {
+        "seen": "2026-12-29",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "bh-manama html-cards#bahraingp (2 upcoming)",
+      "kind": "status",
+      "url": "https://www.bahraingp.com/tickets/",
+      "alert_when_alive": false,
+      "adopt": "bh-manama: html-cards#bahraingp {\"urls\": [\"https://www.bahraingp.com/events/\"], \"href_marker\": \"/events/\", \"venue_default\": \"Manama, Bahrain\", \"detail_cap\": 20}",
+      "_auto": {
+        "seen": "2026-12-29",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "bh-manama jsonld#jambase (1 upcoming)",
+      "kind": "status",
+      "url": "https://www.jambase.com/concerts/bh",
+      "alert_when_alive": false,
+      "adopt": "bh-manama: jsonld#jambase {\"urls\": [\"https://www.jambase.com/concerts/bh\"], \"venue_default\": \"Manama, Bahrain\"}",
+      "_auto": {
+        "seen": "2026-12-29",
+        "probe_events": 1
+      }
+    },
+    {
+      "name": "iq-baghdad rss#baghdadbuzz (2 upcoming)",
+      "kind": "status",
+      "url": "https://baghdadbuzz.com/en",
+      "alert_when_alive": false,
+      "adopt": "iq-baghdad: rss#baghdadbuzz {\"urls\": [\"https://baghdadbuzz.com/en/rss.xml\"], \"venue_default\": \"Baghdad, Iraq\"}",
+      "_auto": {
+        "seen": "2026-12-29",
+        "probe_events": 2
+      }
+    },
+    {
+      "name": "iq-baghdad rss#iraqtourism (1 upcoming)",
+      "kind": "status",
+      "url": "https://www.iraqtourism.org/baghdad/",
+      "alert_when_alive": false,
+      "adopt": "iq-baghdad: rss#iraqtourism {\"urls\": [\"https://www.iraqtourism.org/feed/\", \"https://www.iraqtourism.org/baghdad/feed/\"], \"venue_default\": \"Baghdad, Iraq\"}",
+      "_auto": {
+        "seen": "2026-12-29",
+        "probe_events": 1
       }
     }
   ]

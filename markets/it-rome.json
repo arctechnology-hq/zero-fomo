@@ -11,19 +11,6 @@
   "created": "2026-11-19",
   "sources": {
     "ticketmaster": {},
-    "luma": {
-      "slug": "rome",
-      "countries": [
-        "italy",
-        "italia"
-      ],
-      "_auto": {
-        "adopted": "2026-11-19",
-        "via": "guess",
-        "probe_events": 6,
-        "from": ""
-      }
-    },
     "community": {}
   }
 }

@@ -38,10 +38,48 @@
         "barbados"
       ],
       "_auto": {
-        "adopted": "2026-10-27",
-        "via": "guess",
-        "probe_events": 7,
+        "adopted": "2026-12-29",
+        "via": "search:Bridgetown Barbados events calendar",
+        "probe_events": 10,
         "from": ""
+      }
+    },
+    "html-cards#insandoutsbarbados": {
+      "urls": [
+        "https://www.insandoutsbarbados.com/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Bridgetown",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Bridgetown Barbados events calendar",
+        "probe_events": 8,
+        "from": "https://www.insandoutsbarbados.com/events"
+      }
+    },
+    "jsonld#eventsrealm": {
+      "urls": [
+        "https://www.eventsrealm.com/barbados/events/this-week"
+      ],
+      "venue_default": "Bridgetown",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Bridgetown Barbados what's on this week",
+        "probe_events": 10,
+        "from": "https://www.eventsrealm.com/barbados/events/this-week"
+      }
+    },
+    "jsonld#bimtikit": {
+      "urls": [
+        "https://bimtikit.com/"
+      ],
+      "venue_default": "Bridgetown",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Barbados events tickets",
+        "probe_events": 5,
+        "from": "https://bimtikit.com/"
       }
     }
   }

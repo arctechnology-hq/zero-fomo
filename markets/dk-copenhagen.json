@@ -23,18 +23,6 @@
         "from": ""
       }
     },
-    "luma": {
-      "slug": "copenhagen",
-      "countries": [
-        "denmark"
-      ],
-      "_auto": {
-        "adopted": "2026-11-03",
-        "via": "guess",
-        "probe_events": 18,
-        "from": ""
-      }
-    },
     "meetup": {
       "location": "dk--Copenhagen",
       "countries": [

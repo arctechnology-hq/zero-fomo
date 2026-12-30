@@ -1,0 +1,119 @@
+{
+  "id": "il-jerusalem",
+  "name": "Jerusalem, Israel",
+  "country": "IL",
+  "tz": "Asia/Jerusalem",
+  "lat": 31.769,
+  "lng": 35.2163,
+  "radius_km": 40,
+  "currency": "ILS",
+  "auto": true,
+  "created": "2026-12-29",
+  "sources": {
+    "eventbrite": {
+      "slug": "israel",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Jerusalem Israel what's on this week",
+        "probe_events": 7,
+        "from": ""
+      }
+    },
+    "allevents.in": {
+      "city": "jerusalem",
+      "countries": [
+        "israel"
+      ],
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Jerusalem Israel what's on this week",
+        "probe_events": 17,
+        "from": ""
+      }
+    },
+    "ics#jerusalemlocal": {
+      "urls": [
+        "https://www.jerusalemlocal.com/events.ics",
+        "https://www.jerusalemlocal.com/shabbat.ics"
+      ],
+      "venue_default": "Jerusalem, Israel",
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Jerusalem Israel what's on this week",
+        "probe_events": 41,
+        "from": "https://www.jerusalemlocal.com/whats-on"
+      }
+    },
+    "html-cards#livejlm": {
+      "urls": [
+        "https://livejlm.com/en/events"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Jerusalem, Israel",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Jerusalem Israel what's on this week",
+        "probe_events": 59,
+        "from": "https://livejlm.com/en/events"
+      }
+    },
+    "html-cards#atlasone": {
+      "urls": [
+        "https://www.atlas-one.co/en"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Jerusalem, Israel",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Israel events tickets",
+        "probe_events": 14,
+        "from": "https://www.atlas-one.co/en"
+      }
+    },
+    "html-cards#swaptix": {
+      "urls": [
+        "https://swaptix.co.il/en"
+      ],
+      "href_marker": "/events/",
+      "venue_default": "Jerusalem, Israel",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Israel events tickets",
+        "probe_events": 35,
+        "from": "https://swaptix.co.il/en"
+      }
+    },
+    "html-cards#sababa": {
+      "urls": [
+        "https://sababa.events/en/"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Jerusalem, Israel",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Israel events tickets",
+        "probe_events": 20,
+        "from": "https://sababa.events/en/"
+      }
+    },
+    "html-cards#ticketle": {
+      "urls": [
+        "https://www.ticketle.co.il/en"
+      ],
+      "href_marker": "/event/",
+      "venue_default": "Jerusalem, Israel",
+      "detail_cap": 20,
+      "_auto": {
+        "adopted": "2026-12-29",
+        "via": "search:Israel events tickets",
+        "probe_events": 12,
+        "from": "https://www.ticketle.co.il/en"
+      }
+    },
+    "community": {}
+  }
+}

@@ -97,6 +97,7 @@ import com.arctechnology.zerofomo.model.Market
 import com.arctechnology.zerofomo.model.MarketSize
 import com.arctechnology.zerofomo.model.Place
 import com.arctechnology.zerofomo.model.Region
+import com.arctechnology.zerofomo.ui.confidence.ConfidencePill
 import com.arctechnology.zerofomo.ui.theme.AquaDeep
 import com.arctechnology.zerofomo.ui.theme.BrandMark
 import com.arctechnology.zerofomo.ui.theme.LocalCountryAccentsOnDark
@@ -661,7 +662,8 @@ fun EventCard(
                     )
                 }
                 Spacer(Modifier.height(5.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
                     event.timeStart?.let {
                         InfoPill(
                             it.format(DateTimeFormatter.ofPattern("h:mm a")),
@@ -688,6 +690,7 @@ fun EventCard(
                             content = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                    event.confidence?.let { ConfidencePill(it) }
                 }
             }
             IconButton(onClick = onToggleFavorite) {

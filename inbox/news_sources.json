@@ -1,0 +1,11 @@
+{
+ "_note": "Local news feeds read by inbox/news_bridge.py, per market. List a site only when its robots.txt allows automated readers and does not bar AI readers (The Nassau Guardian bars them: not listed. EW News answers 403: not listed). Checked 15 Dec 2026.",
+ "bs-nassau": [
+  {"name": "The Tribune", "feed": "https://www.tribune242.com/rss/headlines/"},
+  {"name": "ZNS Bahamas", "feed": "https://znsbahamas.com/feed/"},
+  {"name": "Our News", "feed": "https://ournews.bs/feed/"}
+ ],
+ "bs-freeport": [
+  {"name": "The Bahamas Chronicle", "feed": "https://www.bahamaschronicle.com/feed/"}
+ ]
+}

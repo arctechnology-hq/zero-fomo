@@ -7,10 +7,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [EventEntity::class, FavoriteEntity::class, SubmissionEntity::class],
-    // v2: countryCode + market; v3: submissions; v4: events.tz.
+    // v2: countryCode + market; v3: submissions; v4: events.tz;
+    // v5: events.organiser + the three confidence columns.
     // favorites and submissions are user data: every bump needs a Migration
     // in [ZeroFomoDatabase.MIGRATIONS], never a destructive fallback.
-    version = 4,
+    version = 5,
     exportSchema = true,
 )
 abstract class ZeroFomoDatabase : RoomDatabase() {
@@ -44,6 +45,15 @@ abstract class ZeroFomoDatabase : RoomDatabase() {
             }
         }
 
-        val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `events` ADD COLUMN `organiser` TEXT")
+                db.execSQL("ALTER TABLE `events` ADD COLUMN `confidenceLevel` TEXT")
+                db.execSQL("ALTER TABLE `events` ADD COLUMN `confidenceTrack` TEXT")
+                db.execSQL("ALTER TABLE `events` ADD COLUMN `confidenceReasons` TEXT")
+            }
+        }
+
+        val MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
     }
 }

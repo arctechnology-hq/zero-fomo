@@ -19,7 +19,7 @@ android {
         // run number, the name from the tag), so a release can never reuse a
         // code Play already holds. Local builds fall back to the last shipped pair.
         versionCode = System.getenv("ZEROFOMO_VERSION_CODE")?.toIntOrNull() ?: 15
-        versionName = System.getenv("ZEROFOMO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.10.2"
+        versionName = System.getenv("ZEROFOMO_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.11.0"
 
         // Live feed: GitHub Pages (arctechnology-hq/zero-fomo) on the custom domain 0fomo.app,
         // republished every 6 hours by
